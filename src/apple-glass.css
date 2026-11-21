@@ -3327,12 +3327,6 @@ textarea::placeholder {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
-.bot-mini-goal {
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.6;
-}
 .bot-mini-active {
   flex-shrink: 0;
   padding-bottom: 12px;

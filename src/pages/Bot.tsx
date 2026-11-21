@@ -13,7 +13,6 @@ import {
   Play,
   RotateCcw,
   Undo2,
-  X,
 } from "lucide-react";
 import { useI18n } from "../lib/i18n";
 import Board, { EvalBar } from "../components/Board";
@@ -130,8 +129,8 @@ export default function BotPage({
   const setupHuman: Color = session.side === "b" ? "b" : "w";
   const chess = useMemo(() => session.started
     ? gameFromPgn(session.pgn)
-    : miniGamePosition(session.miniGame, setupHuman),
-    [session.pgn, session.started, session.miniGame, setupHuman]);
+    : miniGamePosition(session.miniGame, setupHuman, session.miniGamePosition),
+    [session.pgn, session.started, session.miniGame, session.miniGamePosition, setupHuman]);
   const history = useMemo(() => chess.history({ verbose: true }), [chess]);
   const fen = chess.fen();
   const human = session.started ? session.human : setupHuman;
@@ -463,7 +462,7 @@ export default function BotPage({
     };
     analysisQueue.current = analysisQueue.current
       .then(analyzePosition, analyzePosition)
-      .catch(() => {});
+      .catch(() => { });
   }, [
     visibleFen,
     liveAssistance,
@@ -474,6 +473,13 @@ export default function BotPage({
     options.engine,
   ]);
 
+  function selectMiniGame(id: string | null) {
+    setSession((value) => ({
+      ...value,
+      miniGame: id,
+      miniGamePosition: value.miniGame === id ? value.miniGamePosition : 0,
+    }));
+  }
   function start(restart = false) {
     setTab("game");
     warnedClocks.current.clear();
@@ -500,6 +506,7 @@ export default function BotPage({
     setSession((value) => ({
       ...newBotSession(),
       miniGame: value.miniGame,
+      miniGamePosition: value.miniGamePosition,
       level: value.level,
       mode: value.mode,
       side: value.side,
@@ -748,10 +755,10 @@ export default function BotPage({
           ? t("Waktu hitam habis.")
           : chess.isCheckmate()
             ? t(
-                chess.turn() === "w"
-                  ? "Skakmat. Hitam menang!"
-                  : "Skakmat. Putih menang!",
-              )
+              chess.turn() === "w"
+                ? "Skakmat. Hitam menang!"
+                : "Skakmat. Putih menang!",
+            )
             : session.paused && !ended
               ? t("Permainan dijeda")
               : t(gameStatus(chess));
@@ -805,11 +812,11 @@ export default function BotPage({
                 premove={
                   session.started && !ended && atLatest
                     ? {
-                        color: human,
-                        moves: session.premoves,
-                        onQueue: queuePremove,
-                        onCancel: cancelPremoves,
-                      }
+                      color: human,
+                      moves: session.premoves,
+                      onQueue: queuePremove,
+                      onCancel: cancelPremoves,
+                    }
                     : undefined
                 }
                 arrow={
@@ -923,37 +930,6 @@ export default function BotPage({
               </div>
             </>
           )}
-          {session.premoves.length > 0 && !ended && (
-            <div className="bot-premove-panel">
-              <div className="premove-heading">
-                <button className="text-button" onClick={cancelPremoves}>
-                  <X size={13} />
-                  {t("Batalkan premove")}
-                </button>
-              </div>
-              <div
-                className="premove-queue"
-                role="group"
-                aria-label={t("Antrean premove")}
-              >
-                {session.premoves.map((move, i) => (
-                  <button
-                    key={i}
-                    title={t("Batalkan mulai langkah ini")}
-                    onClick={() =>
-                      setSession((value) => ({
-                        ...value,
-                        premoves: value.premoves.slice(0, i),
-                      }))
-                    }
-                  >
-                    <strong>{i + 1}.</strong> {move.from}→{move.to}
-                    {move.promotion?.toUpperCase()}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
         <div className="analysis-sidebar bot-sidebar">
           <aside className="analysis-panel bot-side-panel">
@@ -1018,16 +994,13 @@ export default function BotPage({
                     </div>
                     <div className="config-group bot-mini-games">
                       <Title as="label" htmlFor="bot-mini-category">
-                        {language === "en" ? "Other Mini Games" : "Mini Game Lainnya"}
+                        {language === "en" ? "Games" : "Mini Game Lainnya"}
                       </Title>
                       <div className="bot-mini-selects">
                         <select
                           id="bot-mini-category"
                           value={miniGame?.category ?? "full"}
-                          onChange={(event) => setSession((value) => ({
-                            ...value,
-                            miniGame: BOT_MINI_GAMES.find((game) => game.category === event.target.value)?.id ?? null,
-                          }))}
+                          onChange={(event) => selectMiniGame(BOT_MINI_GAMES.find((game) => game.category === event.target.value)?.id ?? null)}
                         >
                           <option value="full">{language === "en" ? "Full Game" : "Permainan Biasa"}</option>
                           {MINI_GAME_CATEGORIES.map((category) => (
@@ -1039,14 +1012,13 @@ export default function BotPage({
                         {miniGame && <select
                           aria-label={language === "en" ? "Training Position" : "Posisi Latihan"}
                           value={miniGame.id}
-                          onChange={(event) => setSession((value) => ({ ...value, miniGame: event.target.value }))}
+                          onChange={(event) => selectMiniGame(event.target.value)}
                         >
                           {BOT_MINI_GAMES.filter((game) => game.category === miniGame.category).map((game) => (
                             <option key={game.id} value={game.id}>{game.name[language]}</option>
                           ))}
                         </select>}
                       </div>
-                      {miniGame && <p className="bot-mini-goal">{miniGame.goal[language]}</p>}
                     </div>
                     <div className="config-group">
                       <Title as="label">{t("Main sebagai")}</Title>
@@ -1104,7 +1076,7 @@ export default function BotPage({
                             disabled={session.started && !ended}
                             className={
                               session.control.seconds === seconds &&
-                              !session.control.increment
+                                !session.control.increment
                                 ? "active"
                                 : ""
                             }
@@ -1123,10 +1095,10 @@ export default function BotPage({
                           disabled={session.started && !ended}
                           className={
                             session.control.seconds === 0 ||
-                            ![180, 300, 600].includes(
-                              session.control.seconds,
-                            ) ||
-                            session.control.increment > 0
+                              ![180, 300, 600].includes(
+                                session.control.seconds,
+                              ) ||
+                              session.control.increment > 0
                               ? "active"
                               : ""
                           }
@@ -1191,8 +1163,7 @@ export default function BotPage({
                 )}
                 {session.started && (
                   miniGame && <div className="bot-mini-active">
-                    <Title as="strong">{miniGame.name[language]}</Title>
-                    <p className="bot-mini-goal">{miniGame.goal[language]}</p>
+                    <Title as="strong">{miniGame.name[language]} · {session.miniGamePosition + 1}/{miniGame.positions.length}</Title>
                   </div>
                 )}
                 {session.started && (

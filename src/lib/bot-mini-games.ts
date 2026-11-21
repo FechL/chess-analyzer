@@ -1,5 +1,7 @@
 import { Chess } from "chess.js";
 import type { Color, Square } from "chess.js";
+import { EXTRA_MINI_GAME_POSITIONS } from "./bot-mini-game-positions";
+import { ADDITIONAL_MINI_GAMES } from "./bot-mini-game-themes";
 
 type Text = { en: string; id: string };
 export const MINI_GAME_CATEGORIES = [
@@ -17,11 +19,13 @@ export type BotMiniGame = {
   name: Text;
   goal: Text;
   fen: string;
+  positions: readonly string[];
+  target?: "win" | "draw" | "play";
 };
 
 // Original training setups, not copied Chess.com challenges. White is always
 // the trainee in the canonical position; choosing Black mirrors ranks/colors.
-export const BOT_MINI_GAMES: readonly BotMiniGame[] = [
+const MINI_GAME_THEMES: readonly Omit<BotMiniGame, "positions">[] = [
   {
     id: "two-rooks-mate",
     category: "checkmates",
@@ -85,7 +89,7 @@ export const BOT_MINI_GAMES: readonly BotMiniGame[] = [
   {
     id: "key-squares",
     category: "pawn",
-    name: { en: "Key Squares and Opposition", id: "Petak Kunci dan Oposisi" },
+    name: { en: "Winning King and Pawn", id: "Kemenangan Raja dan Pion" },
     goal: {
       en: "Keep your king ahead of the pawn and use opposition to secure promotion. Play on to mate.",
       id: "Jaga raja di depan pion dan gunakan oposisi untuk mengamankan promosi. Lanjutkan hingga skakmat.",
@@ -95,7 +99,7 @@ export const BOT_MINI_GAMES: readonly BotMiniGame[] = [
   {
     id: "pawn-race",
     category: "pawn",
-    name: { en: "Pawn Race", id: "Balapan Pion" },
+    name: { en: "Intermediate Wins", id: "Kemenangan Tingkat Menengah" },
     goal: {
       en: "Count the tempi before pushing. Promote your passer and stop the enemy pawn.",
       id: "Hitung tempo sebelum mendorong pion. Promosikan pion bebas dan hentikan pion lawan.",
@@ -105,7 +109,7 @@ export const BOT_MINI_GAMES: readonly BotMiniGame[] = [
   {
     id: "bishop-passer",
     category: "minor",
-    name: { en: "Bishop and Passed Pawn", id: "Gajah dan Pion Bebas" },
+    name: { en: "Bishop", id: "Gajah" },
     goal: {
       en: "Use your bishop and king to escort the pawn. Protect its promotion square.",
       id: "Gunakan gajah dan raja untuk mengawal pion. Lindungi petak promosinya.",
@@ -115,7 +119,7 @@ export const BOT_MINI_GAMES: readonly BotMiniGame[] = [
   {
     id: "knight-passer",
     category: "minor",
-    name: { en: "Knight and Passed Pawn", id: "Kuda dan Pion Bebas" },
+    name: { en: "Knight", id: "Kuda" },
     goal: {
       en: "Coordinate your knight and king to support promotion without losing the pawn.",
       id: "Koordinasikan kuda dan raja untuk mendukung promosi tanpa kehilangan pion.",
@@ -125,7 +129,7 @@ export const BOT_MINI_GAMES: readonly BotMiniGame[] = [
   {
     id: "lucena",
     category: "rook",
-    name: { en: "Lucena: Build a Bridge", id: "Lucena: Bangun Jembatan" },
+    name: { en: "Winning Rook Endings", id: "Akhir Permainan Benteng Menang" },
     goal: {
       en: "Free your king from the promotion square. Use your rook to shield it from checks.",
       id: "Bebaskan raja dari petak promosi. Gunakan benteng untuk melindunginya dari skak.",
@@ -136,29 +140,32 @@ export const BOT_MINI_GAMES: readonly BotMiniGame[] = [
     id: "rook-passer",
     category: "rook",
     name: {
-      en: "Rook Behind the Passed Pawn",
-      id: "Benteng di Belakang Pion Bebas",
+      en: "Rook vs Pawns",
+      id: "Benteng Melawan Pion",
     },
     goal: {
-      en: "Support your passed pawn from behind and activate your king before advancing.",
-      id: "Dukung pion bebas dari belakang dan aktifkan raja sebelum memajukannya.",
+      en: "Cut off the enemy king and stop the passed pawns with your rook. Bring your king closer before collecting them.",
+      id: "Potong jalur raja lawan dan hentikan pion bebas dengan benteng. Dekatkan raja sebelum mengambil pion-pionnya.",
     },
-    fen: "6k1/8/8/P7/3K4/8/8/R7 w - - 0 1",
+    fen: "6k1/5p1p/8/8/3K4/8/8/R7 w - - 0 1",
   },
   {
     id: "queen-passer",
     category: "queen",
-    name: { en: "Queen and Passed Pawn", id: "Ratu dan Pion Bebas" },
+    name: {
+      en: "Advanced Queen Endings",
+      id: "Akhir Permainan Ratu Tingkat Lanjut",
+    },
     goal: {
       en: "Shelter your king from checks and coordinate the queen with your passed pawn.",
       id: "Lindungi raja dari skak dan koordinasikan ratu dengan pion bebas Anda.",
     },
-    fen: "7k/8/3P4/3K4/8/8/6q1/2Q5 w - - 0 1",
+    fen: "7k/8/3P4/3K4/8/8/7q/2Q5 w - - 0 1",
   },
   {
     id: "queen-vs-pawn",
     category: "queen",
-    name: { en: "Queen vs Advanced Pawn", id: "Ratu Melawan Pion Lanjut" },
+    name: { en: "Queen vs Pawns", id: "Ratu Melawan Pion" },
     goal: {
       en: "Force the king in front of its pawn to gain time for your own king to approach.",
       id: "Paksa raja ke depan pionnya agar raja Anda mendapat waktu untuk mendekat.",
@@ -169,8 +176,8 @@ export const BOT_MINI_GAMES: readonly BotMiniGame[] = [
     id: "rook-vs-bishop",
     category: "imbalances",
     name: {
-      en: "Rook vs Bishop and Pawns",
-      id: "Benteng Melawan Gajah dan Pion",
+      en: "Rook vs Minor Piece",
+      id: "Benteng Melawan Buah Ringan",
     },
     goal: {
       en: "Explore the material imbalance: activate your rook and target pawns while keeping your king safe.",
@@ -190,14 +197,95 @@ export const BOT_MINI_GAMES: readonly BotMiniGame[] = [
   },
 ];
 
+const THEME_ORDER = [
+  "two-rooks-mate",
+  "queen-mate",
+  "rook-mate",
+  "two-bishops-mate",
+  "bishop-knight-mate",
+  "queen-vs-rook",
+  "key-squares",
+  "drawn-king-pawn",
+  "pawn-race",
+  "intermediate-pawn-draws",
+  "advanced-pawn-wins",
+  "advanced-pawn-draws",
+  "bishop-passer",
+  "knight-passer",
+  "knight-vs-bishop",
+  "knight-vs-pawns",
+  "bishop-vs-pawns",
+  "lucena",
+  "drawn-rook-endings",
+  "rook-passer",
+  "basic-queen-endings",
+  "defending-queen-endings",
+  "queen-passer",
+  "queen-vs-pawn",
+  "rook-vs-bishop",
+  "rook-vs-two-minors",
+  "queen-vs-two-rooks",
+  "basic-imbalances",
+  "advanced-imbalances",
+];
+export const BOT_MINI_GAMES: readonly BotMiniGame[] = [
+  ...MINI_GAME_THEMES.map((game) => ({
+    ...game,
+    target:
+      game.category === "checkmates" ||
+      [
+        "key-squares",
+        "pawn-race",
+        "bishop-passer",
+        "knight-passer",
+        "lucena",
+        "queen-vs-pawn",
+      ].includes(game.id)
+        ? ("win" as const)
+        : ("play" as const),
+    positions: [game.fen, ...(EXTRA_MINI_GAME_POSITIONS[game.id] ?? [])],
+  })),
+  ...ADDITIONAL_MINI_GAMES.map((game) => ({ ...game, fen: game.positions[0] })),
+].sort((a, b) => THEME_ORDER.indexOf(a.id) - THEME_ORDER.indexOf(b.id));
+
 export function findMiniGame(id: unknown) {
   return BOT_MINI_GAMES.find((game) => game.id === id);
 }
 
-export function miniGamePosition(id: string | null, human: Color): Chess {
+export function miniGamePositionIndex(id: unknown, index: unknown): number {
+  const count = findMiniGame(id)?.positions.length ?? 0;
+  return typeof index === "number" &&
+    Number.isInteger(index) &&
+    index >= 0 &&
+    index < count
+    ? index
+    : 0;
+}
+
+/** Uniformly choose another setup without immediately repeating the current one. */
+export function nextMiniGamePosition(
+  id: unknown,
+  current: number,
+  random = Math.random,
+): number {
+  const count = findMiniGame(id)?.positions.length ?? 0;
+  if (count < 2) return 0;
+  const previous = miniGamePositionIndex(id, current);
+  const pick = Math.min(
+    count - 2,
+    Math.max(0, Math.floor(random() * (count - 1))),
+  );
+  return pick >= previous ? pick + 1 : pick;
+}
+
+export function miniGamePosition(
+  id: string | null,
+  human: Color,
+  index = 0,
+): Chess {
   const game = findMiniGame(id);
   if (!game) return new Chess();
-  const original = new Chess(game.fen);
+  const original = new Chess(game.positions[miniGamePositionIndex(id, index)]);
   if (human === "w") return original;
   const mirrored = new Chess();
   mirrored.clear();

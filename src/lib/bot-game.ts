@@ -2,7 +2,7 @@ import { Chess } from "chess.js";
 import type { Color, PieceSymbol, Square } from "chess.js";
 import type { Premove } from "./premove";
 import { formatPgnTime } from "./move-time";
-import { findMiniGame, miniGamePosition } from "./bot-mini-games";
+import { findMiniGame, miniGamePosition, miniGamePositionIndex, nextMiniGamePosition } from "./bot-mini-games";
 
 export const BOT_LEVELS = [
   {
@@ -121,6 +121,7 @@ export function botPermissions(mode: BotMode) {
 }
 export type BotSession = {
   miniGame: string | null;
+  miniGamePosition: number;
   mode: BotMode;
   pgn: string;
   level: number;
@@ -141,6 +142,7 @@ export type BotSession = {
 export function newBotSession(): BotSession {
   return {
     miniGame: null,
+    miniGamePosition: 0,
     mode: "assisted",
     pgn: new Chess().pgn(),
     level: 0,
@@ -188,6 +190,7 @@ export function restoreBotSession(value: unknown): BotSession {
       ...fallback,
       ...saved,
       miniGame: findMiniGame(saved.miniGame)?.id ?? null,
+      miniGamePosition: miniGamePositionIndex(saved.miniGame, saved.miniGamePosition),
       mode: BOT_MODES.some((mode) => mode.id === saved.mode)
         ? saved.mode
         : fallback.mode,
@@ -233,12 +236,14 @@ export function restoreBotSession(value: unknown): BotSession {
   }
 }
 
-/** Starts/restarts the selected setup while retaining difficulty, mode and clock. */
-export function startBotSession(session: BotSession, human: Color): BotSession {
+/** Starts a different setup while retaining difficulty, mode and clock. */
+export function startBotSession(session: BotSession, human: Color, random = Math.random): BotSession {
+  const position = nextMiniGamePosition(session.miniGame, session.miniGamePosition, random);
   return {
     ...newBotSession(),
     miniGame: findMiniGame(session.miniGame)?.id ?? null,
-    pgn: miniGamePosition(session.miniGame, human).pgn(),
+    miniGamePosition: position,
+    pgn: miniGamePosition(session.miniGame, human, position).pgn(),
     mode: session.mode,
     level: session.level,
     side: session.side,

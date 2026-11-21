@@ -4,9 +4,13 @@ import {
   BOT_MINI_GAMES,
   MINI_GAME_CATEGORIES,
   miniGamePosition,
+  miniGamePositionIndex,
+  nextMiniGamePosition,
 } from "./bot-mini-games";
 import { newBotSession, restoreBotSession, startBotSession } from "./bot-game";
 import { parseGame, toPgn } from "./chess";
+import tablebaseAudit from "../../docs/mini-game-tablebase-audit.json";
+import engineAudit from "../../docs/mini-game-engine-audit.json";
 
 describe("bot endgame mini games", () => {
   it("covers every requested category and all six checkmate themes", () => {
@@ -32,13 +36,23 @@ describe("bot endgame mini games", () => {
     ]);
   });
 
-  it.each(BOT_MINI_GAMES)(
-    "$id starts legally for either trainee color and survives export",
-    (game) => {
+  it.each(
+    BOT_MINI_GAMES.flatMap((game) =>
+      game.positions.map((fen, index) => ({
+        game,
+        fen,
+        index,
+        label: `${game.id} / ${index + 1}`,
+      })),
+    ),
+  )(
+    "$label starts legally for either trainee color and survives export",
+    ({ game, fen, index }) => {
       for (const color of ["w", "b"] as const) {
-        const chess = miniGamePosition(game.id, color);
+        const chess = miniGamePosition(game.id, color, index);
         expect(chess.turn()).toBe(color);
         expect(chess.isGameOver()).toBe(false);
+        expect(chess.isCheck()).toBe(false);
         const pieces = chess
           .board()
           .flat()
@@ -61,7 +75,7 @@ describe("bot endgame mini games", () => {
           .filter((piece) => piece.color === color)
           .map((piece) => piece.type)
           .sort();
-        const canonical = new Chess(game.fen)
+        const canonical = new Chess(fen)
           .board()
           .flat()
           .filter((piece) => piece?.color === "w")
@@ -80,26 +94,30 @@ describe("bot endgame mini games", () => {
     },
   );
 
-  it("uses opposite-colored bishops in the two-bishop mate", () => {
-    const squares = miniGamePosition("two-bishops-mate", "w")
-      .board()
-      .flat()
-      .filter((piece) => piece?.type === "b")
-      .map((piece) => piece!.square);
-    expect(new Chess().squareColor(squares[0])).not.toBe(
-      new Chess().squareColor(squares[1]),
-    );
-  });
+  it.each([0, 1, 2, 3, 4])(
+    "uses opposite-colored bishops in two-bishop position %s",
+    (index) => {
+      const squares = miniGamePosition("two-bishops-mate", "w", index)
+        .board()
+        .flat()
+        .filter((piece) => piece?.type === "b")
+        .map((piece) => piece!.square);
+      expect(new Chess().squareColor(squares[0])).not.toBe(
+        new Chess().squareColor(squares[1]),
+      );
+    },
+  );
 
-  it("keeps the selected position, clocks and moves across reload and restart", () => {
+  it("keeps the current setup on reload and randomizes it when starting again", () => {
     const selected = {
       ...newBotSession(),
       miniGame: "lucena",
+      miniGamePosition: 3,
       side: "b" as const,
       level: 3,
       control: { seconds: 0, increment: 0 },
     };
-    const session = startBotSession(selected, "b");
+    const session = startBotSession(selected, "b", () => 0.75);
     const chess = new Chess();
     chess.loadPgn(session.pgn);
     const fen = chess.fen();
@@ -110,14 +128,133 @@ describe("bot endgame mini games", () => {
       moveDurations: [4.2],
     });
     expect(restored.miniGame).toBe("lucena");
+    expect(restored.miniGamePosition).toBe(session.miniGamePosition);
     expect(restored.moveDurations).toEqual([4.2]);
-    expect(startBotSession(restored, restored.human)).toMatchObject({
-      ...session,
-      pgn: session.pgn,
+    const restart = startBotSession(restored, restored.human, () => 0.25);
+    expect(restart.miniGamePosition).not.toBe(session.miniGamePosition);
+    expect(restart).toMatchObject({
+      human: "b",
+      level: 3,
+      clocks: { w: 0, b: 0 },
+      moveDurations: [],
     });
     const restarted = new Chess();
-    restarted.loadPgn(startBotSession(restored, restored.human).pgn);
-    expect(restarted.fen()).toBe(fen);
+    restarted.loadPgn(restart.pgn);
+    expect(restarted.fen()).not.toBe(fen);
+    const reloaded = new Chess();
+    reloaded.loadPgn(restored.pgn);
+    reloaded.undo();
+    expect(reloaded.fen()).toBe(fen);
+  });
+
+  it("has five distinct setups for each of the 29 themes", () => {
+    expect(BOT_MINI_GAMES).toHaveLength(29);
+    const all = BOT_MINI_GAMES.flatMap((game) => game.positions);
+    expect(all).toHaveLength(145);
+    expect(new Set(all).size).toBe(145);
+    for (const game of BOT_MINI_GAMES) expect(game.positions).toHaveLength(5);
+    expect(
+      BOT_MINI_GAMES.filter((game) => game.category === "pawn").map(
+        (game) => game.name.en,
+      ),
+    ).toEqual([
+      "Winning King and Pawn",
+      "Drawn King and Pawn",
+      "Intermediate Wins",
+      "Intermediate Draws",
+      "Advanced Wins",
+      "Advanced Draws",
+    ]);
+    const expected = {
+      minor: [
+        "Bishop",
+        "Knight",
+        "Knight vs Bishop",
+        "Knight vs Pawns",
+        "Bishop vs Pawns",
+      ],
+      rook: ["Winning Rook Endings", "Drawn Rook Endings", "Rook vs Pawns"],
+      queen: [
+        "Basic Queen Endings",
+        "Defending Queen Endings",
+        "Advanced Queen Endings",
+        "Queen vs Pawns",
+      ],
+      imbalances: [
+        "Rook vs Minor Piece",
+        "Rook vs Two Minor Pieces",
+        "Queen vs Two Rooks",
+        "Basic Imbalances",
+        "Advanced Imbalances",
+      ],
+    };
+    for (const [category, names] of Object.entries(expected)) {
+      expect(
+        BOT_MINI_GAMES.filter((game) => game.category === category).map(
+          (game) => game.name.en,
+        ),
+      ).toEqual(names);
+    }
+  });
+
+  it("uses verified tablebase outcomes for every winning and drawn setup with up to seven pieces", () => {
+    const audited = new Map(
+      tablebaseAudit.positions.map((position) => [position.fen, position]),
+    );
+    let checked = 0;
+    for (const game of BOT_MINI_GAMES)
+      for (const fen of game.positions) {
+        if (new Chess(fen).board().flat().filter(Boolean).length > 7) continue;
+        const row = audited.get(fen);
+        expect(row, `${game.id}: missing tablebase audit`).toBeDefined();
+        if (game.target === "draw" || game.target === "win")
+          expect(row?.category).toBe(game.target);
+        else expect(["win", "draw"]).toContain(row?.category);
+        checked++;
+      }
+    expect(checked).toBe(120);
+  });
+
+  it("has an engine audit for every larger practical setup", () => {
+    const audited = new Map(
+      engineAudit.positions.map((position) => [position.fen, position]),
+    );
+    let checked = 0;
+    for (const game of BOT_MINI_GAMES)
+      for (const fen of game.positions) {
+        if (new Chess(fen).board().flat().filter(Boolean).length <= 7) continue;
+        const row = audited.get(fen);
+        expect(row, `${game.id}: missing engine audit`).toBeDefined();
+        expect(row?.depth).toBeGreaterThanOrEqual(16);
+        expect(row?.type).toBe("cp");
+        checked++;
+      }
+    expect(checked).toBe(25);
+  });
+
+  it("changes the position without an immediate repeat and can select every alternative", () => {
+    for (const game of BOT_MINI_GAMES)
+      for (let current = 0; current < 5; current++) {
+        const choices = [0, 0.25, 0.5, 0.75].map((random) =>
+          nextMiniGamePosition(game.id, current, () => random),
+        );
+        expect(choices).not.toContain(current);
+        expect(new Set(choices).size).toBe(4);
+      }
+    expect(nextMiniGamePosition(null, 0)).toBe(0);
+  });
+
+  it("migrates missing, corrupt and out-of-range position indices safely", () => {
+    for (const index of [undefined, NaN, -1, 5, 1.5, "2"]) {
+      expect(miniGamePositionIndex("lucena", index)).toBe(0);
+      expect(
+        restoreBotSession({
+          ...newBotSession(),
+          miniGame: "lucena",
+          miniGamePosition: index,
+        }).miniGamePosition,
+      ).toBe(0);
+    }
   });
 
   it("migrates old sessions and retains normal full games for either color", () => {

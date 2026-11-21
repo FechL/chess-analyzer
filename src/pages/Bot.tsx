@@ -58,11 +58,13 @@ import {
   finishBotTurn,
   newBotSession,
   restoreBotSession,
+  startBotSession,
   threatenedSquares,
   TIME_PRESETS,
   timeControlLabel,
 } from "../lib/bot-game";
 import type { BotOptions, BotSession, TimeControl } from "../lib/bot-game";
+import { BOT_MINI_GAMES, MINI_GAME_CATEGORIES, findMiniGame, miniGamePosition } from "../lib/bot-mini-games";
 import type { Settings } from "../App";
 
 const SESSION_KEY = "kuda-bot-session";
@@ -81,7 +83,7 @@ export default function BotPage({
   analysisFen: string;
   onReview: (game: GameData) => void;
 }) {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const pageRef = useDesktopBoardSize();
   const mobileLayout = useMobileLayout();
   const [session, setSession] = useState<BotSession>(() =>
@@ -97,6 +99,7 @@ export default function BotPage({
   }));
   const [tab, setTab] = useState("game");
   const mobileSetup = mobileLayout && !session.started;
+  const miniGame = findMiniGame(session.miniGame);
   const liveAssistance = permissions.engine && options.liveEngine;
   useEffect(() => {
     if (!permissions.engine) {
@@ -124,10 +127,14 @@ export default function BotPage({
   }, [keyboardToast]);
   const { engine, status, error: engineError } = useEngine();
   const request = useRef(0);
-  const chess = useMemo(() => gameFromPgn(session.pgn), [session.pgn]);
+  const setupHuman: Color = session.side === "b" ? "b" : "w";
+  const chess = useMemo(() => session.started
+    ? gameFromPgn(session.pgn)
+    : miniGamePosition(session.miniGame, setupHuman),
+    [session.pgn, session.started, session.miniGame, setupHuman]);
   const history = useMemo(() => chess.history({ verbose: true }), [chess]);
   const fen = chess.fen();
-  const human = session.human;
+  const human = session.started ? session.human : setupHuman;
   const opponent: Color = human === "w" ? "b" : "w";
   const current = BOT_LEVELS[session.level];
   const ended = chess.isGameOver() || !!session.outcome;
@@ -140,10 +147,10 @@ export default function BotPage({
       : Math.min(session.viewPly, history.length);
   const atLatest = ply === history.length;
   const visibleChess = useMemo(() => {
-    const c = gameFromPgn(session.pgn);
+    const c = gameFromPgn(chess.pgn());
     while (c.history().length > ply) c.undo();
     return c;
-  }, [session.pgn, ply]);
+  }, [chess, ply]);
   const visibleFen = visibleChess.fen();
   const visibleHistory = visibleChess.history({ verbose: true });
   const lastMove = visibleHistory.at(-1);
@@ -482,17 +489,7 @@ export default function BotPage({
           ? "w"
           : "b"
         : session.side;
-    setSession((value) => ({
-      ...newBotSession(),
-      mode: value.mode,
-      level: value.level,
-      side: value.side,
-      control: value.control,
-      human: color,
-      flipped: color === "b",
-      started: true,
-      clocks: { w: value.control.seconds, b: value.control.seconds },
-    }));
+    setSession((value) => startBotSession(value, color));
   }
   function resetToSetup() {
     stopWork();
@@ -502,6 +499,7 @@ export default function BotPage({
     setError("");
     setSession((value) => ({
       ...newBotSession(),
+      miniGame: value.miniGame,
       level: value.level,
       mode: value.mode,
       side: value.side,
@@ -681,7 +679,9 @@ export default function BotPage({
     game.black = human === "b" ? t("Anda") : current.name;
     if (human === "w") game.blackElo = String(current.elo);
     else game.whiteElo = String(current.elo);
-    game.event = `Latihan vs ${current.name}`;
+    game.event = miniGame
+      ? `${miniGame.name[language]} vs ${current.name}`
+      : `Latihan vs ${current.name}`;
     game.source = "Bot";
     game.timeControl = unlimited
       ? "-"
@@ -1016,6 +1016,38 @@ export default function BotPage({
                         ))}
                       </div>
                     </div>
+                    <div className="config-group bot-mini-games">
+                      <Title as="label" htmlFor="bot-mini-category">
+                        {language === "en" ? "Other Mini Games" : "Mini Game Lainnya"}
+                      </Title>
+                      <div className="bot-mini-selects">
+                        <select
+                          id="bot-mini-category"
+                          value={miniGame?.category ?? "full"}
+                          onChange={(event) => setSession((value) => ({
+                            ...value,
+                            miniGame: BOT_MINI_GAMES.find((game) => game.category === event.target.value)?.id ?? null,
+                          }))}
+                        >
+                          <option value="full">{language === "en" ? "Full Game" : "Permainan Biasa"}</option>
+                          {MINI_GAME_CATEGORIES.map((category) => (
+                            <option key={category.id} value={category.id}>
+                              {language === "en" ? category.en : category.idLabel}
+                            </option>
+                          ))}
+                        </select>
+                        {miniGame && <select
+                          aria-label={language === "en" ? "Training Position" : "Posisi Latihan"}
+                          value={miniGame.id}
+                          onChange={(event) => setSession((value) => ({ ...value, miniGame: event.target.value }))}
+                        >
+                          {BOT_MINI_GAMES.filter((game) => game.category === miniGame.category).map((game) => (
+                            <option key={game.id} value={game.id}>{game.name[language]}</option>
+                          ))}
+                        </select>}
+                      </div>
+                      {miniGame && <p className="bot-mini-goal">{miniGame.goal[language]}</p>}
+                    </div>
                     <div className="config-group">
                       <Title as="label">{t("Main sebagai")}</Title>
                       <div className="segmented bot-color-choices">
@@ -1025,7 +1057,7 @@ export default function BotPage({
                             disabled={session.started && !ended}
                             className={session.side === color ? "active" : ""}
                             onClick={() =>
-                              setSession((value) => ({ ...value, side: color }))
+                              setSession((value) => ({ ...value, side: color, flipped: color === "b" }))
                             }
                           >
                             <span
@@ -1158,6 +1190,12 @@ export default function BotPage({
                   </div>
                 )}
                 {session.started && (
+                  miniGame && <div className="bot-mini-active">
+                    <Title as="strong">{miniGame.name[language]}</Title>
+                    <p className="bot-mini-goal">{miniGame.goal[language]}</p>
+                  </div>
+                )}
+                {session.started && (
                   <div className="bot-notation">
                     <div className="notation-heading">
                       <Title as="span">{t("Notasi permainan")}</Title>
@@ -1179,7 +1217,7 @@ export default function BotPage({
                           ? retainReview(positionReviews, history)
                           : []
                       }
-                      startFen={history[0]?.before || new Chess().fen()}
+                      startFen={history[0]?.before || chess.fen()}
                     />
                   </div>
                 )}

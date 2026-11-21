@@ -2,6 +2,7 @@ import { Chess } from "chess.js";
 import type { Color, PieceSymbol, Square } from "chess.js";
 import type { Premove } from "./premove";
 import { formatPgnTime } from "./move-time";
+import { findMiniGame, miniGamePosition } from "./bot-mini-games";
 
 export const BOT_LEVELS = [
   {
@@ -119,6 +120,7 @@ export function botPermissions(mode: BotMode) {
   };
 }
 export type BotSession = {
+  miniGame: string | null;
   mode: BotMode;
   pgn: string;
   level: number;
@@ -138,6 +140,7 @@ export type BotSession = {
 };
 export function newBotSession(): BotSession {
   return {
+    miniGame: null,
     mode: "assisted",
     pgn: new Chess().pgn(),
     level: 0,
@@ -184,6 +187,7 @@ export function restoreBotSession(value: unknown): BotSession {
     return {
       ...fallback,
       ...saved,
+      miniGame: findMiniGame(saved.miniGame)?.id ?? null,
       mode: BOT_MODES.some((mode) => mode.id === saved.mode)
         ? saved.mode
         : fallback.mode,
@@ -227,6 +231,23 @@ export function restoreBotSession(value: unknown): BotSession {
   } catch {
     return fallback;
   }
+}
+
+/** Starts/restarts the selected setup while retaining difficulty, mode and clock. */
+export function startBotSession(session: BotSession, human: Color): BotSession {
+  return {
+    ...newBotSession(),
+    miniGame: findMiniGame(session.miniGame)?.id ?? null,
+    pgn: miniGamePosition(session.miniGame, human).pgn(),
+    mode: session.mode,
+    level: session.level,
+    side: session.side,
+    control: session.control,
+    human,
+    flipped: human === "b",
+    started: true,
+    clocks: { w: session.control.seconds, b: session.control.seconds },
+  };
 }
 const VALUE: Record<PieceSymbol, number> = {
   p: 1,

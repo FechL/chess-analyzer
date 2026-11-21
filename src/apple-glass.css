@@ -3306,6 +3306,40 @@ textarea::placeholder {
   margin-top: 0;
   margin-bottom: 12px;
 }
+.bot-mini-selects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 8px;
+}
+.bot-mini-selects select {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  text-overflow: ellipsis;
+}
+.bot-mini-selects select:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.bot-mini-goal {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.bot-mini-active {
+  flex-shrink: 0;
+  padding-bottom: 12px;
+}
+.bot-mini-active > strong {
+  font-size: 12px;
+}
 .bot-setup-heading {
   flex-shrink: 0;
   display: flex;

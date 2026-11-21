@@ -1,6 +1,6 @@
-import { annotate, historyOf } from "./chess";
 import type { Evaluation, GameData, ReviewMove } from "./chess";
 import { LocalEngine } from "./engine";
+import { analyzeGame } from "./game-analysis";
 import { gameAccuracyKey, saveGameAccuracy } from "./game-accuracy";
 import { saveGameReview } from "./game-review-cache";
 
@@ -82,21 +82,16 @@ export class BackgroundAnalysisQueue {
           instance = this.createEngine(variant);
           this.engine = instance;
           this.activeKey = key;
-          const history = historyOf(game);
-          let before = await instance.analyze(game.startFen, { ms: 350 });
+          const items = await analyzeGame(game, instance, {
+            shouldStop: () => this.disposed || cancelled(),
+            onProgress: (reviews, completed) => {
+              job = { ...job, completed, reviews };
+              this.jobs[key] = job;
+              this.emit();
+            },
+          });
           if (this.disposed) return;
-          if (cancelled()) continue jobs;
-          for (let i = 0; i < history.length; i++) {
-            if (this.disposed) return;
-            if (cancelled()) continue jobs;
-            const after = await instance.analyze(history[i].after, { ms: 350 });
-            if (this.disposed) return;
-            if (cancelled()) continue jobs;
-            job = { ...job, completed: i + 1, reviews: [...job.reviews, annotate(before, after, history[i], i + 1)] };
-            this.jobs[key] = job;
-            this.emit();
-            before = after;
-          }
+          if (!items || cancelled()) continue jobs;
           saveGameReview(game, job.reviews);
           saveGameAccuracy(game, job.reviews);
           this.jobs[key] = { ...job, status: "complete" };

@@ -1,7 +1,7 @@
 import { useMobileLayout } from "../hooks/useMobileLayout";
 import { useDesktopBoardSize } from "../hooks/useDesktopBoardSize";
 import Title from "../components/Title";
-import { saveGameAccuracy } from "../lib/game-accuracy";
+import { gameAccuracy, saveGameAccuracy } from "../lib/game-accuracy";
 import { readGameReview, saveGameReview } from "../lib/game-review-cache";
 import EngineOptions from "../components/EngineOptions";
 import CopyGameActions from "../components/CopyGameActions";
@@ -40,6 +40,7 @@ import {
 } from "../components/Common";
 import { useEngine } from "../hooks/useEngine";
 import { LocalEngine } from "../lib/engine";
+import { analyzeGame } from "../lib/game-analysis";
 import {
   annotate,
   downloadFile,
@@ -666,19 +667,17 @@ export default function Analysis({
     setError("");
     engine.current?.stop();
     try {
-      let before = await instance.analyze(game.startFen, { ms: 350 });
-      evaluationCache.current.set(before.fen, before);
-      const items: ReviewMove[] = [];
-      for (let i = 0; i < history.length; i++) {
-        if (id !== reviewId.current) return;
-        const after = await instance.analyze(history[i].after, { ms: 350 });
-        if (id !== reviewId.current) return;
-        evaluationCache.current.set(after.fen, after);
-        items.push(annotate(before, after, history[i], i + 1));
-        setReview((bank) => items.reduce(mergePositionReview, bank));
-        setProgress(Math.round(((i + 1) / history.length) * 100));
-        before = after;
-      }
+      await analyzeGame(game, instance, {
+        shouldStop: () => id !== reviewId.current,
+        onProgress: (items, completed, total) => {
+          for (const item of items) {
+            evaluationCache.current.set(item.before.fen, item.before);
+            evaluationCache.current.set(item.after.fen, item.after);
+          }
+          setReview(bank => items.reduce(mergePositionReview, bank));
+          setProgress(Math.round(completed / total * 100));
+        },
+      });
     } catch (e) {
       if (id === reviewId.current) setError((e as Error).message);
     } finally {
@@ -717,12 +716,8 @@ export default function Analysis({
       ? { ...item, annotation: "book" as const }
       : item,
   );
-  const accuracy = (color: "w" | "b") => {
-    const items = mainReview.filter((r) => r.color === color);
-    return items.length
-      ? (items.reduce((s, r) => s + r.accuracy, 0) / items.length).toFixed(1)
-      : "—";
-  };
+  const scores = useMemo(() => gameAccuracy(mainGame, review), [mainGame, review]);
+  const accuracy = (color: "w" | "b") => (color === "w" ? scores.white : scores.black) ?? "—";
   const coachText = currentBook
     ? `${currentMove.san} adalah Book Move dalam ${currentBook.name} (${currentBook.eco}).`
     : currentReview

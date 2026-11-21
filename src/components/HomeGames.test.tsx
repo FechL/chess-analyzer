@@ -19,7 +19,7 @@ describe("Home library preview", () => {
           exhausted: true,
         },
       },
-      "kuda-game-accuracies": {
+      "kuda-game-accuracies-v2": {
         [gameAccuracyKey(game)]: { white: "95.0", black: "87.5" },
       },
     };

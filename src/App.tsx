@@ -9,7 +9,7 @@ import Title from "./components/Title";
 import LibraryGames from "./components/LibraryGames";
 import { useMobileLayout } from "./hooks/useMobileLayout";
 import { useBackgroundAnalysis } from "./hooks/useBackgroundAnalysis";
-import { gameAccuracyKey } from "./lib/game-accuracy";
+import { gameAccuracyKey, migrateGameAccuracies } from "./lib/game-accuracy";
 import { readGameReview } from "./lib/game-review-cache";
 import { filterLibrary } from "./lib/library-filter";
 import type { LibraryKind } from "./lib/library-filter";
@@ -143,6 +143,7 @@ function restoreGame() {
 export default function App() {
   const { t } = useI18n();
   const { user } = useAuth();
+  useEffect(() => { migrateGameAccuracies(); }, []);
 
   const soundVolume = useBoardVolume();
   const soundTheme = useBoardSoundTheme();

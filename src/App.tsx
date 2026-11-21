@@ -608,7 +608,7 @@ export default function App() {
               onImport={() => setModal("import")}
               onNewGame={() => setModal("new-game")}
               onBackHome={() => {
-                if (!gameIsSaved) setShowLeaveAnalysis(true);
+                if (!gameIsSaved && !["Chess.com", "Lichess"].includes(game.source || "")) setShowLeaveAnalysis(true);
                 else returnToAnalysisHome();
               }}
               autoReviewOnLoad={autoReviewOnLoad}

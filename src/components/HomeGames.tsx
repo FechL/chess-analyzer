@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import { readStorage, writeStorage } from "../lib/chess";
 import type { GameData } from "../lib/chess";
+import type { BackgroundAnalysisJobs } from "../lib/background-analysis";
+import { useMobileLayout } from "../hooks/useMobileLayout";
 import type { SavedGame } from "../App";
 import {
   gameForUsername,
@@ -59,12 +61,19 @@ function restorePlayers(): SavedPlayer[] {
 export default function HomeGames({
   saved,
   onLoad,
+  backgroundJobs,
+  onAnalyzeBackground,
+  onCancelAnalysis,
 }: {
   saved: SavedGame[];
   onLoad: (game: GameData) => void;
+  backgroundJobs: BackgroundAnalysisJobs;
+  onAnalyzeBackground: (games: GameData[]) => void;
+  onCancelAnalysis: (game: GameData) => void;
 }) {
   const { t } = useI18n();
-  const [accuracies] = useState(readGameAccuracies);
+  const mobileLayout = useMobileLayout();
+  const accuracies = readGameAccuracies();
   const [players, setPlayers] = useState(restorePlayers);
   const [selectedId, setSelectedId] = useState(() =>
     readStorage("kuda-home-player", ""),
@@ -96,6 +105,8 @@ export default function HomeGames({
   const games = allGames.slice(0, visibleLimit);
   const recentPages = Math.max(1, Math.ceil(games.length / 10));
   const currentRecentPage = Math.min(recentPage, recentPages);
+  const pageGames = games.slice((currentRecentPage - 1) * 10, currentRecentPage * 10);
+  const batchAvailable = pageGames.some(item => item.game.moves.length && !["queued", "running"].includes(backgroundJobs[gameAccuracyKey(item.game)]?.status || ""));
   const hasMore =
     allGames.length > visibleLimit || !(feed || fallbackFeed)?.exhausted;
   const currentYear = new Date().getUTCFullYear();
@@ -201,6 +212,11 @@ export default function HomeGames({
         <div className="home-games-heading">
           <Title as="h2">{t("Permainan terbaru")}</Title>
           <div>
+            {!mobileLayout && (
+              <button className="text-button" disabled={!selected || !batchAvailable} onClick={() => {
+                if (selected) onAnalyzeBackground(pageGames.map(item => gameForUsername(item.game, selected.username)));
+              }}>{t("Analisis batch")}</button>
+            )}
             <button
               className="text-button"
               aria-label={t("Muat ulang permainan")}
@@ -451,8 +467,7 @@ export default function HomeGames({
         )}
 
         <div className="home-game-list" aria-busy={busy}>
-          {games
-            .slice((currentRecentPage - 1) * 10, currentRecentPage * 10)
+          {pageGames
             .map((item) => (
               <RecentGameRow
                 key={item.id}
@@ -464,6 +479,12 @@ export default function HomeGames({
                   selected &&
                   onLoad(gameForUsername(item.game, selected.username))
                 }
+                onCancelAnalysis={() => onCancelAnalysis(item.game)}
+                desktopActions={!mobileLayout}
+                job={backgroundJobs[gameAccuracyKey(item.game)]}
+                onAnalyzeBackground={() => {
+                  if (selected) onAnalyzeBackground([gameForUsername(item.game, selected.username)]);
+                }}
               />
             ))}
           {!games.length && (

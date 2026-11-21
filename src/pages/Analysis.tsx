@@ -2,6 +2,7 @@ import { useMobileLayout } from "../hooks/useMobileLayout";
 import { useDesktopBoardSize } from "../hooks/useDesktopBoardSize";
 import Title from "../components/Title";
 import { saveGameAccuracy } from "../lib/game-accuracy";
+import { readGameReview, saveGameReview } from "../lib/game-review-cache";
 import EngineOptions from "../components/EngineOptions";
 import CopyGameActions from "../components/CopyGameActions";
 // i18n: rendered text
@@ -20,6 +21,7 @@ import {
   Lightbulb,
   LoaderCircle,
   Maximize2,
+  Pencil,
   Play,
   Plus,
   RotateCcw,
@@ -131,6 +133,7 @@ export default function Analysis({
   onCustomEditingChange,
   autoReviewOnLoad,
   onAutoReviewStarted,
+  backgroundReview,
 }: {
   game: GameData;
   setGame: (game: GameData) => void;
@@ -146,6 +149,7 @@ export default function Analysis({
   onAutoReviewStarted: () => void;
   customEditing: boolean;
   onCustomEditingChange: (editing: boolean) => void;
+  backgroundReview?: ReviewMove[];
 }) {
   const { t } = useI18n();
   const mobileLayout = useMobileLayout();
@@ -171,7 +175,14 @@ export default function Analysis({
         : mainGame,
     [mainGame, activeVariation],
   );
-  const setGame = setMainGame;
+  const setGame = (next: GameData) => setMainGame(customEditing ? {
+    ...next,
+    moves: [],
+    variations: [],
+    moveTimes: undefined,
+    moveDurations: undefined,
+    result: "*",
+  } : next);
   const [ply, setPly] = useState(game.moves.length);
   useEffect(() => {
     if (
@@ -186,6 +197,8 @@ export default function Analysis({
   const [editorSquare, setEditorSquare] = useState<string>();
   const [evaluation, setEvaluation] = useState<Evaluation>();
   const [review, setReview] = useState<ReviewMove[]>(() => {
+    const stored = readGameReview(mainGame);
+    if (stored.length) return stored;
     const cached = readStorage<{ pgn: string; items: ReviewMove[] }>(
       "kuda-last-review",
       { pgn: "", items: [] },
@@ -193,6 +206,9 @@ export default function Analysis({
     return cached.pgn === toPgn(mainGame) ? cached.items : [];
   });
   const [reviewing, setReviewing] = useState(false);
+  useEffect(() => {
+    if (backgroundReview?.length) setReview(items => backgroundReview.reduce(mergePositionReview, items));
+  }, [backgroundReview]);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
   const [keyboardToast, setKeyboardToast] = useState<{
@@ -227,6 +243,7 @@ export default function Analysis({
     if (review.length) {
       writeStorage("kuda-last-review", { pgn: toPgn(mainGame), items: review });
       saveGameAccuracy(mainGame, review);
+      if (retainReview(review, historyOf(mainGame)).length === mainGame.moves.length) saveGameReview(mainGame, review);
     }
   }, [mainGame, review]);
   const bookMoves = useMemo(
@@ -751,6 +768,14 @@ export default function Analysis({
   };
   const workspaceActions = (
 <div className="workspace-actions">
+          {mainGame.source === "Kustom" && !customEditing && (
+            <button className="button secondary" onClick={() => {
+              stopReview();
+              setActiveVariationId(undefined);
+              setPly(0);
+              onCustomEditingChange(true);
+            }}><Pencil size={16} /><span className="workspace-action-label">{t("Edit")}</span></button>
+          )}
           {t(
             !customEditing && (
               <button
@@ -898,6 +923,12 @@ export default function Analysis({
             ) : undefined}
             trailingActions={mobileLayout ? (
               <>
+                {mainGame.source === "Kustom" && !customEditing && <IconButton label={t("Edit")} onClick={() => {
+                  stopReview();
+                  setActiveVariationId(undefined);
+                  setPly(0);
+                  onCustomEditingChange(true);
+                }}><Pencil size={16} /></IconButton>}
                 <button className="button primary icon-button" aria-label={t("New Game")} title={t("New Game")} onClick={onNewGame}><Plus size={16} /></button>
                 <IconButton label={t("Kembali ke beranda analisis")} onClick={onBackHome}><ArrowLeft size={16} /></IconButton>
               </>

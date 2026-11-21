@@ -262,11 +262,6 @@ export function OpeningsPage({
           </div>
         ),
       )}
-      <p className="content-note">
-        {t(
-          "Repertoar lokal terkurasi · Jalur contoh untuk belajar, bukan database statistik pertandingan.",
-        )}
-      </p>
     </div>
   );
 }

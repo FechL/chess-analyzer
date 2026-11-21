@@ -28,7 +28,7 @@ describe("Home library preview", () => {
         key in storage ? JSON.stringify(storage[key]) : null,
     });
     const html = renderToStaticMarkup(
-      <HomeGames saved={[]} onLoad={() => {}} />,
+      <HomeGames onCancelAnalysis={() => {}} backgroundJobs={{}} onAnalyzeBackground={() => {}} saved={[]} onLoad={() => {}} />,
     );
     expect(html).toContain("95.0%");
     expect(html).toContain("87.5%");
@@ -69,7 +69,7 @@ describe("Home library preview", () => {
           : null,
     });
     const html = renderToStaticMarkup(
-      <HomeGames saved={[]} onLoad={() => {}} />,
+      <HomeGames onCancelAnalysis={() => {}} backgroundJobs={{}} onAnalyzeBackground={() => {}} saved={[]} onLoad={() => {}} />,
     );
     expect(html.match(/class="home-game-row"/g)).toHaveLength(10);
     expect(html).toContain('aria-label="Page 10"');
@@ -84,7 +84,7 @@ describe("Home library preview", () => {
       game: { ...emptyGame(), event: `Saved match ${index + 1}` },
     }));
     const html = renderToStaticMarkup(
-      <HomeGames saved={saved} onLoad={() => {}} />,
+      <HomeGames onCancelAnalysis={() => {}} backgroundJobs={{}} onAnalyzeBackground={() => {}} saved={saved} onLoad={() => {}} />,
     );
     expect(html.match(/class="home-game-row"/g)).toHaveLength(5);
     expect(html).toContain("Saved match 5");
@@ -95,7 +95,7 @@ describe("Home library preview", () => {
 
   it("shows an empty library without unnecessary pagination", () => {
     const html = renderToStaticMarkup(
-      <HomeGames saved={[]} onLoad={() => {}} />,
+      <HomeGames onCancelAnalysis={() => {}} backgroundJobs={{}} onAnalyzeBackground={() => {}} saved={[]} onLoad={() => {}} />,
     );
     expect(html).toContain("No saved games yet.");
     expect(html).not.toContain('aria-label="Library pages"');

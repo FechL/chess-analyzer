@@ -4,15 +4,22 @@ import Title from "../components/Title";
 import HomeGames from "../components/HomeGames";
 import type { SavedGame } from "../App";
 import type { GameData } from "../lib/chess";
+import type { BackgroundAnalysisJobs } from "../lib/background-analysis";
 
 export default function HomePage({
   saved,
   onLoad,
   onNewGame,
+  backgroundJobs,
+  onAnalyzeBackground,
+  onCancelAnalysis,
 }: {
   saved: SavedGame[];
   onLoad: (game: GameData) => void;
   onNewGame: () => void;
+  backgroundJobs: BackgroundAnalysisJobs;
+  onAnalyzeBackground: (games: GameData[]) => void;
+  onCancelAnalysis: (game: GameData) => void;
 }) {
   const { t } = useI18n();
   return (
@@ -33,7 +40,7 @@ export default function HomePage({
           draggable={false}
         />
       </section>
-      <HomeGames saved={saved} onLoad={onLoad} />
+      <HomeGames saved={saved} onLoad={onLoad} backgroundJobs={backgroundJobs} onAnalyzeBackground={onAnalyzeBackground} onCancelAnalysis={onCancelAnalysis} />
     </div>
   );
 }

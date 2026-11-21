@@ -2,6 +2,12 @@ import { ACADEMY_ENGLISH } from "../data/academy";
 import { OPENING_ENGLISH } from "./opening-translations";
 
 export const ENGLISH: Record<string, string> = {
+  "Analisis sekarang": "Analyze Now",
+  "Analisis di background": "Analyze in Background",
+  "Analisis batch": "Batch Analysis",
+  "Dalam antrean": "Queued",
+  "Analisis gagal. Coba lagi.": "Analysis failed. Try again.",
+  Menganalisis: "Analyzing",
   "Gunakan petunjuk?": "Use a Hint?",
   "Gunakan petunjuk": "Use Hint",
   "Menggunakan petunjuk akan memutus streak. Puzzle ini tidak dihitung sebagai penyelesaian tanpa bantuan, meskipun akhirnya berhasil.": "Using a hint will break your streak. This puzzle will not count as an unassisted solve, even if you finish it.",

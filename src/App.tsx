@@ -8,6 +8,9 @@ import MorePage from "./pages/More";
 import Title from "./components/Title";
 import LibraryGames from "./components/LibraryGames";
 import { useMobileLayout } from "./hooks/useMobileLayout";
+import { useBackgroundAnalysis } from "./hooks/useBackgroundAnalysis";
+import { gameAccuracyKey } from "./lib/game-accuracy";
+import { readGameReview } from "./lib/game-review-cache";
 import { filterLibrary } from "./lib/library-filter";
 import type { LibraryKind } from "./lib/library-filter";
 import { titleCase } from "./lib/title-case";
@@ -138,6 +141,7 @@ export default function App() {
   const boardSound = useBoardSound();
   const boardAnimation = useBoardAnimation();
   const mobileLayout = useMobileLayout();
+  const backgroundAnalysis = useBackgroundAnalysis();
   const [route, setRoute] = useState(
     () => location.hash.slice(1) || (readStorage("kuda-analysis-open", false) ? "analysis/game" : "analysis"),
   );
@@ -269,6 +273,7 @@ export default function App() {
     toastTimer.current = setTimeout(() => setToast(""), 3500);
   };
   const load = (g: GameData, editCustom = false) => {
+    const backgroundJob = backgroundAnalysis.jobs[gameAccuracyKey(g)];
     setAnalysisActive(true);
     writeStorage("kuda-analysis-open", true);
     setGame(g);
@@ -277,6 +282,8 @@ export default function App() {
       !editCustom &&
         !["Bebas", "Kustom"].includes(g.source || "") &&
         settings.autoAnalyzeImported &&
+        !["queued", "running", "complete"].includes(backgroundJob?.status || "") &&
+        readGameReview(g).length !== g.moves.length &&
         g.moves.length > 0,
     );
     setAnalysisFen(positionAt(g, g.moves.length).fen());
@@ -564,7 +571,7 @@ export default function App() {
         )}
         {page === "about" && <AboutPage onBack={() => navigate(mobileLayout ? "more" : "analysis")} />}
         {page === "more" && <MorePage onNavigate={navigate} />}
-        {page === "analysis" && !analysisBoard && <HomePage saved={saved} onLoad={load} onNewGame={() => setModal("new-game")} />}
+        {page === "analysis" && !analysisBoard && <HomePage saved={saved} onLoad={load} onNewGame={() => setModal("new-game")} backgroundJobs={backgroundAnalysis.jobs} onCancelAnalysis={backgroundAnalysis.cancel} onAnalyzeBackground={games => backgroundAnalysis.enqueue(games, settings.engine)} />}
         {t(
           analysisBoard && (
             <Analysis
@@ -584,6 +591,7 @@ export default function App() {
               autoReviewOnLoad={autoReviewOnLoad}
               onAutoReviewStarted={() => setAutoReviewOnLoad(false)}
               customEditing={customEditing}
+              backgroundReview={backgroundAnalysis.jobs[gameAccuracyKey(game)]?.reviews}
               onCustomEditingChange={setCustomEditing}
               onPositionChange={setAnalysisFen}
             />

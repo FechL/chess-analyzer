@@ -36,6 +36,7 @@ import {
   RotateCcw,
   Search,
   Settings2,
+  Volume2,
   Star,
   Sun,
   Moon,
@@ -50,7 +51,8 @@ import { DashboardShell } from "./components/block/dashboard-shell";
 import { AppearanceContext, pieceAsset } from "./lib/preferences";
 import { setLanguage } from "./lib/i18n";
 import Analysis from "./pages/Analysis";
-import { setBoardSound, useBoardSound } from "./lib/board-sound";
+import { playBoardSound, setBoardVolume, setBoardSoundTheme, useBoardVolume, useBoardSoundTheme, SOUND_THEMES } from "./lib/board-sound";
+import { DEFAULT_ENGINE_ARROW_COLOR, DEFAULT_ANNOTATION_ARROW_COLOR } from "./lib/preferences";
 import { setBoardAnimation, useBoardAnimation } from "./lib/board-animation";
 import BotPage from "./pages/Bot";
 import HomePage from "./pages/Home";
@@ -74,6 +76,8 @@ import { LESSONS, OPENINGS } from "./data/content";
 const OpeningStudy = lazy(() => import("./pages/OpeningStudy"));
 
 export type Settings = {
+  engineArrowColor?: string;
+  annotationArrowColor?: string;
   boardTheme: "sage" | "walnut" | "slate";
   analysisMs: number;
   multiPV: number;
@@ -107,6 +111,8 @@ const TITLES: Record<string, string> = {
   library: "Koleksi permainan",
 };
 const DEFAULT_SETTINGS: Settings = {
+  engineArrowColor: DEFAULT_ENGINE_ARROW_COLOR,
+  annotationArrowColor: DEFAULT_ANNOTATION_ARROW_COLOR,
   boardTheme: "sage",
   analysisMs: 800,
   multiPV: 3,
@@ -138,7 +144,8 @@ export default function App() {
   const { t } = useI18n();
   const { user } = useAuth();
 
-  const boardSound = useBoardSound();
+  const soundVolume = useBoardVolume();
+  const soundTheme = useBoardSoundTheme();
   const boardAnimation = useBoardAnimation();
   const mobileLayout = useMobileLayout();
   const backgroundAnalysis = useBackgroundAnalysis();
@@ -370,6 +377,20 @@ export default function App() {
               </div>
             </div>
             <div className="settings-section">
+              <Title as="label">{t("Warna panah")}</Title>
+              <div className="settings-arrow-colors">
+              {([
+                ["engineArrowColor", "Panah engine", DEFAULT_ENGINE_ARROW_COLOR],
+                ["annotationArrowColor", "Panah klik kanan", DEFAULT_ANNOTATION_ARROW_COLOR],
+              ] as const).map(([key, label, fallback]) => <div className="settings-arrow-color" key={key}>
+                <span id={`${key}-label`}>{t(label)}</span>
+                <div className="settings-arrow-palette" role="group" aria-labelledby={`${key}-label`}>
+                  {[DEFAULT_ENGINE_ARROW_COLOR, "#efa62c", "#4596e8", "#5ca66b", "#e45c59", "#9b72cf"].map(color => <button type="button" key={color} className={`settings-arrow-swatch${(settings[key] || fallback) === color ? " active" : ""}`} style={{ color }} aria-label={`${t(label)} ${color}`} aria-pressed={(settings[key] || fallback) === color} onClick={() => setSettings(current => ({ ...current, [key]: color }))}><ArrowRight size={20} /></button>)}
+                </div>
+              </div>)}
+              </div>
+            </div>
+            <div className="settings-section">
               <Title as="label">{t("Tampilan notasi")}</Title>
               <div className="board-theme-options settings-choice-options notation-choice-options" role="group" aria-label={t("Tampilan notasi")}>
                 {t(
@@ -422,6 +443,18 @@ export default function App() {
               </div>
             </div>
             <div className="settings-section">
+              <div className="settings-volume-heading">
+                <Title as="label" htmlFor="sound-volume">{t("Tema suara")}</Title>
+                <span><output htmlFor="sound-volume">{soundVolume}%</output><button className="text-button" type="button" aria-label={t("Pratinjau suara")} onClick={() => playBoardSound("move")}><Volume2 size={16} /></button></span>
+              </div>
+              <input id="sound-volume" className="settings-volume-slider" type="range" min="0" max="100" step="1" value={soundVolume} aria-valuetext={`${soundVolume}%`} onChange={event => setBoardVolume(Number(event.target.value))} onPointerUp={() => playBoardSound("move")} onKeyUp={event => {
+                if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) playBoardSound("move");
+              }} />
+              <div className="board-theme-options settings-choice-options settings-sound-themes" role="group" aria-label={t("Tema suara")}>
+                {SOUND_THEMES.map(theme => <button type="button" className={soundTheme === theme ? "active" : ""} aria-pressed={soundTheme === theme} key={theme} onClick={() => { setBoardSoundTheme(theme); playBoardSound("move"); }}><span>{t({ classic: "Klasik", wood: "Kayu", glass: "Kaca", digital: "Digital" }[theme])}</span>{soundTheme === theme && <Check size={14} aria-hidden="true" />}</button>)}
+              </div>
+            </div>
+            <div className="settings-section">
               <Title as="label" htmlFor="app-language">{t("Bahasa")}</Title>
               <select
                 id="app-language"
@@ -458,17 +491,6 @@ export default function App() {
                 {t("Analisis otomatis saat impor")}
               </label>
             </div>
-            <div className="settings-section">
-              <label className="board-sound-setting">
-                <input
-                  type="checkbox"
-                  role="switch"
-                  checked={boardSound}
-                  onChange={(e) => setBoardSound(e.target.checked)}
-                />
-                {t("Suara")}
-              </label>
-            </div>
             {!mobileLayout && (
             <div className="settings-section">
               <label className="board-sound-setting">
@@ -487,7 +509,8 @@ export default function App() {
                 className="button secondary"
                 onClick={() => {
                   setSettings({ ...DEFAULT_SETTINGS });
-                  setBoardSound(true);
+                  setBoardVolume(50);
+                  setBoardSoundTheme("classic");
                   setBoardAnimation(true);
                 }}
               >

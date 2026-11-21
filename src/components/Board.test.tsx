@@ -18,3 +18,14 @@ describe("Board coordinates preference", () => {
     expect(html).toContain("chessboard");
   });
 });
+
+describe("Board arrow color preference", () => {
+  it("applies the selected engine arrow color to the actual board overlay", () => {
+    const html = renderToStaticMarkup(<AppearanceContext.Provider value={{ ...appearance, engineArrowColor: "#4596e8" }}><Board fen={DEFAULT_POSITION} arrow="e2e4" disabled /></AppearanceContext.Provider>);
+    expect(html).toContain('class="board-arrow" style="color:#4596e8"');
+  });
+  it("preserves the original engine color for accounts without the new preference", () => {
+    const html = renderToStaticMarkup(<AppearanceContext.Provider value={appearance}><Board fen={DEFAULT_POSITION} arrow="e2e4" disabled /></AppearanceContext.Provider>);
+    expect(html).toContain('class="board-arrow" style="color:#d5a047"');
+  });
+});

@@ -2,6 +2,12 @@ import { ACADEMY_ENGLISH } from "../data/academy";
 import { OPENING_ENGLISH } from "./opening-translations";
 
 export const ENGLISH: Record<string, string> = {
+  "Tema suara": "Sound Theme",
+  "Pratinjau suara": "Preview Sound",
+  "Warna panah": "Arrow Colors",
+  "Panah klik kanan": "Right-Click Arrows",
+  Kayu: "Wood",
+  Kaca: "Glass",
   "Analisis sekarang": "Analyze Now",
   "Analisis di background": "Analyze in Background",
   "Analisis batch": "Batch Analysis",
@@ -186,7 +192,7 @@ export const ENGLISH: Record<string, string> = {
   "Ya, saya menyerah": "Yes, resign",
   "Sisa waktu putih": "White time remaining",
   "Sisa waktu hitam": "Black time remaining",
-  "Panah engine": "Engine arrows",
+  "Panah engine": "Engine Arrows",
   "Kategori pada buah": "Piece move ratings",
   Aktif: "On",
   Nonaktif: "Off",

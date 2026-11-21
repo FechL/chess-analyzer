@@ -3,7 +3,7 @@ import { useI18n } from "@/lib/i18n";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { LABELS } from "../lib/chess";
 import type { Annotation } from "../lib/chess";
-import { useAppearance, pieceAsset } from "../lib/preferences";
+import { useAppearance, pieceAsset, DEFAULT_ENGINE_ARROW_COLOR, DEFAULT_ANNOTATION_ARROW_COLOR } from "../lib/preferences";
 import { Chess } from "chess.js";
 import type { Square } from "chess.js";
 import type { CSSProperties } from "react";
@@ -76,7 +76,12 @@ export default function Board({
 }: Props) {
   const { t } = useI18n();
 
-  const { pieceTheme, showCoordinates = true } = useAppearance();
+  const {
+    pieceTheme,
+    showCoordinates = true,
+    engineArrowColor = DEFAULT_ENGINE_ARROW_COLOR,
+    annotationArrowColor = DEFAULT_ANNOTATION_ARROW_COLOR,
+  } = useAppearance();
   const boardRef = useRef<HTMLDivElement>(null);
   const previous = useRef({ fen, flipped, queued: false });
   const animations = useRef<Animation[]>([]);
@@ -344,7 +349,7 @@ export default function Board({
           }
           const square = squareAt(e.clientX, e.clientY);
           if (!square) return;
-          const mark = { from: square, to: square, color: annotationColor(e) };
+          const mark = { from: square, to: square, color: annotationColor(e, annotationArrowColor) };
           gesture.current = mark;
           setDrawing(mark);
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -600,6 +605,7 @@ export default function Board({
           arrows.length > 0 && (
             <svg
               className="board-arrow"
+              style={{ color: engineArrowColor }}
               viewBox="0 0 800 800"
               aria-hidden="true"
             >

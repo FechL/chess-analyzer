@@ -81,12 +81,12 @@ export function annotationColor(keys: {
   shiftKey: boolean;
   ctrlKey: boolean;
   altKey: boolean;
-}) {
+}, defaultColor = "#efa62c") {
   return keys.ctrlKey
     ? "#e45c59"
     : keys.altKey
       ? "#4596e8"
       : keys.shiftKey
         ? "#5ca66b"
-        : "#efa62c";
+        : defaultColor;
 }

@@ -1893,7 +1893,8 @@ textarea::placeholder {
   border-bottom: 1px solid #e6eadf;
 }
 
-.settings-section>label {
+.settings-section>label,
+.settings-volume-heading>label {
   display: flex;
   justify-content: space-between;
   gap: 10px;

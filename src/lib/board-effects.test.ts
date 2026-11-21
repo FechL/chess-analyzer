@@ -87,6 +87,13 @@ describe("board annotation toggles", () => {
       ]).size,
     ).toBe(4);
   });
+  it("uses the chosen right-click color without changing modifier colors", () => {
+    const keys = { shiftKey: false, ctrlKey: false, altKey: false };
+    expect(annotationColor(keys, "#9b72cf")).toBe("#9b72cf");
+    expect(annotationColor({ ...keys, ctrlKey: true }, "#9b72cf")).toBe("#e45c59");
+    expect(annotationColor({ ...keys, shiftKey: true }, "#9b72cf")).toBe("#5ca66b");
+    expect(annotationColor({ ...keys, altKey: true }, "#9b72cf")).toBe("#4596e8");
+  });
 });
 
 describe("allowed annotation arrows", () => {

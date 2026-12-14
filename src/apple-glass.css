@@ -3609,20 +3609,26 @@ textarea::placeholder {
   overflow: hidden;
 }
 .bot-game-over-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  display: grid;
-  place-items: center;
+  border-radius: 16px;
   padding: 20px;
 }
-.bot-game-over-card {
-  max-width: min(90%, 320px);
-  color: var(--ink);
-  font-size: 16px;
+.bot-game-over-overlay > p {
+  margin: 0;
   font-weight: 600;
+  text-shadow: 0 1px 4px rgb(16 32 56 / 35%);
+}
+.bot-game-over-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: min(88%, 320px);
+  padding: 14px 20px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 560;
   text-align: center;
-  text-shadow: 0 1px 6px rgb(255 255 255 / 80%);
+  line-height: 1.5;
 }
 .bot-board-area .bot-premove-panel,
 .bot-board-area .hint-box {

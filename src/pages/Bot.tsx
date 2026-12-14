@@ -747,6 +747,16 @@ export default function BotPage({
     atLatest &&
     chess.turn() === human &&
     status === "ready";
+  const gameOverTitle =
+    session.outcome === "resigned"
+      ? t("Anda kalah")
+      : session.outcome === "timeout-w"
+        ? t(human === "w" ? "Anda kalah" : "Anda menang!")
+        : session.outcome === "timeout-b"
+          ? t(human === "b" ? "Anda kalah" : "Anda menang!")
+          : chess.isCheckmate()
+            ? t(chess.turn() === human ? "Anda kalah" : "Anda menang!")
+            : t("Permainan seri");
   const statusText =
     session.outcome === "resigned"
       ? t("Anda menyerah.")
@@ -837,11 +847,21 @@ export default function BotPage({
               />
               {ended && !gameOverDismissed && (
                 <div
-                  className="bot-game-over-overlay"
-                  role="status"
-                  onClick={() => setGameOverDismissed(true)}
+                  className="promotion-picker bot-game-over-overlay"
+                  role="dialog"
+                  aria-label={gameOverTitle}
                 >
-                  <div className="bot-game-over-card">{statusText}</div>
+                  <p>{gameOverTitle}</p>
+                  <div className="bot-game-over-card">
+                    <span>{statusText}</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="text-button"
+                    onClick={() => setGameOverDismissed(true)}
+                  >
+                    {t("Tutup")}
+                  </button>
                 </div>
               )}
             </div>

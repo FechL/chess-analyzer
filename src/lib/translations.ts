@@ -327,6 +327,9 @@ export const ENGLISH: Record<string, string> = {
   "Bisukan suara": "Mute sound",
   "Animasi langkah": "Move animations",
   Tutup: "Close",
+  "Anda menang!": "You won!",
+  "Anda kalah": "You lost",
+  "Permainan seri": "Draw",
   "Mulai permainan baru": "Start a new game",
   "Pilih papan awal untuk ruang analisis bebas.":
     "Choose a starting board for free analysis.",

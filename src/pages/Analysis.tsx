@@ -844,7 +844,7 @@ export default function Analysis({
                 const advantage = material(fen) * (color === "w" ? 1 : -1);
                 const clock = mainGame.moveTimes?.some(Boolean) ? (
                   <time
-                    className="chess-clock"
+                    className={`chess-clock${!activeVariation && !position.isGameOver() && position.turn() === color ? " clock-active" : ""}`}
                     aria-label={t(
                       "Sisa waktu " + (color === "w" ? "putih" : "hitam"),
                     )}

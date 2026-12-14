@@ -37,34 +37,70 @@ describe("academy curriculum", () => {
     expect(LESSONS[knightIndex + 1].id).toBe("rook-routes");
   });
   it.each(LESSONS)(
-    "has a legal, canonical training line ending with the learner: $id",
+    "has 3 distinct, legal variations where the opponent moves first: $id",
     (lesson) => {
-      const chess = new Chess(lesson.fen);
-      const side = chess.turn();
-      const opponent = side === "w" ? "b" : "w";
-      const king = chess.findPiece({ color: opponent, type: "k" })[0];
-      expect(chess.isAttacked(king, side)).toBe(false);
-      for (const san of lesson.solution) {
-        const move = chess.move(san);
-        expect(move.san).toBe(san);
+      expect(lesson.variations).toBeDefined();
+      expect(lesson.variations!.length).toBeGreaterThanOrEqual(3);
+      const boards = new Set<string>();
+      for (const variation of lesson.variations!) {
+        const before = new Chess(variation.initialFen);
+        const opponent = before.turn();
+        const learner = opponent === "w" ? "b" : "w";
+        const learnerKing = before.findPiece({ color: learner, type: "k" })[0];
+        expect(before.isAttacked(learnerKing, opponent)).toBe(false);
+
+        const setup = before.move(variation.setupMove);
+        expect(setup.san).toBe(variation.setupMove);
+        expect(before.fen()).toBe(variation.fen);
+        expect(before.turn()).toBe(learner);
+
+        const boardPart = variation.fen.split(" ")[0];
+        expect(boards.has(boardPart)).toBe(false);
+        boards.add(boardPart);
+
+        const chess = new Chess(variation.fen);
+        for (const san of variation.solution) {
+          const move = chess.move(san);
+          expect(move.san).toBe(san);
+        }
+        expect(chess.turn()).toBe(opponent);
+        if (variation.solution.at(-1)?.endsWith("#"))
+          expect(chess.isCheckmate()).toBe(true);
       }
-      expect(chess.turn()).not.toBe(side);
-      if (lesson.solution.at(-1)?.endsWith("#"))
-        expect(chess.isCheckmate()).toBe(true);
     },
   );
-  it("avoids stalemate through the taught rook underpromotion", () => {
-    const lesson = LESSONS.find((lesson) => lesson.id === "avoid-stalemate")!;
-    const queen = new Chess(lesson.fen);
-    queen.move("c8=Q");
-    expect(queen.isStalemate()).toBe(true);
-    const rook = new Chess(lesson.fen);
-    rook.move("c8=R");
-    expect(rook.isGameOver()).toBe(false);
+  it("keeps skewer variations sound so the enemy king cannot capture the skewering piece", () => {
+    const skewer = LESSONS.find((lesson) => lesson.id === "skewer")!;
+    for (const variation of skewer.variations!) {
+      const chess = new Chess(variation.fen);
+      const first = chess.move(variation.solution[0]);
+      const legalReplies = chess.moves({ verbose: true });
+      expect(legalReplies.some((reply) => reply.to === first.to)).toBe(false);
+    }
   });
-  it("keeps both languages complete for every new lesson", () => {
-    for (const lesson of ACADEMY_LESSONS) {
+  it("avoids stalemate through the taught rook underpromotion across all variations", () => {
+    const lesson = LESSONS.find((lesson) => lesson.id === "avoid-stalemate")!;
+    for (const variation of lesson.variations!) {
+      const queenSan = variation.solution[0].replace("=R", "=Q");
+      const queen = new Chess(variation.fen);
+      queen.move(queenSan);
+      expect(queen.isStalemate()).toBe(true);
+      const rook = new Chess(variation.fen);
+      rook.move(variation.solution[0]);
+      expect(rook.isGameOver()).toBe(false);
+    }
+  });
+  it("keeps both languages complete for every lesson and variation", () => {
+    for (const lesson of LESSONS) {
       expect(lesson.theory.length).toBeGreaterThanOrEqual(3);
+      for (const variation of lesson.variations ?? []) {
+        expect(ACADEMY_ENGLISH[variation.hint]?.length).toBeGreaterThan(0);
+        expect(ACADEMY_ENGLISH[variation.explanation]?.length).toBeGreaterThan(
+          0,
+        );
+      }
+    }
+    for (const lesson of ACADEMY_LESSONS) {
       for (const text of [
         lesson.title,
         lesson.description,

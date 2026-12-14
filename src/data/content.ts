@@ -1,5 +1,9 @@
 import { DEFAULT_POSITION } from "chess.js";
-import { ACADEMY_LESSONS, ACADEMY_MODULES } from "./academy";
+import {
+  ACADEMY_LEGACY_VARIATIONS,
+  ACADEMY_LESSONS,
+  ACADEMY_MODULES,
+} from "./academy";
 export type Opening = {
   id: string;
   name: string;
@@ -309,6 +313,16 @@ export const OPENINGS: Opening[] = [
   },
 ];
 
+export type ExerciseVariation = {
+  id: string;
+  initialFen: string;
+  setupMove: string;
+  fen: string;
+  solution: string[];
+  hint: string;
+  explanation: string;
+};
+
 export type Exercise = {
   id: string;
   title: string;
@@ -316,11 +330,14 @@ export type Exercise = {
   level: string;
   minutes: number;
   description: string;
+  initialFen?: string;
+  setupMove?: string;
   fen: string;
   solution: string[];
   hint: string;
   explanation: string;
   theory: string[];
+  variations?: ExerciseVariation[];
 };
 const LEGACY_LESSONS: Exercise[] = [
   {
@@ -486,10 +503,28 @@ const LEGACY_LESSONS: Exercise[] = [
     ],
   },
 ];
+const HYDRATED_LEGACY_LESSONS: Exercise[] = LEGACY_LESSONS.map((lesson) => {
+  const variations = ACADEMY_LEGACY_VARIATIONS[lesson.id];
+  if (!variations?.length) return lesson;
+  const first = variations[0];
+  return {
+    ...lesson,
+    initialFen: first.initialFen,
+    setupMove: first.setupMove,
+    fen: first.fen,
+    solution: first.solution,
+    hint: first.hint,
+    explanation: first.explanation,
+    variations,
+  };
+});
+
 // Keep legacy IDs stable so existing completion progress is preserved.
 export const LESSONS: Exercise[] = ACADEMY_MODULES.flatMap((module) => [
   ...ACADEMY_LESSONS.filter((lesson) => lesson.category === module.category),
-  ...LEGACY_LESSONS.filter((lesson) => lesson.category === module.category),
+  ...HYDRATED_LEGACY_LESSONS.filter(
+    (lesson) => lesson.category === module.category,
+  ),
 ].sort((a, b) => ["Pemula", "Menengah", "Lanjutan"].indexOf(a.level) - ["Pemula", "Menengah", "Lanjutan"].indexOf(b.level)));
 export const PUZZLES: Exercise[] = [
   {

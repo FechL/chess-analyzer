@@ -8,8 +8,8 @@ import { AcademyPage, AcademyStudy } from "./Learn";
 const settings = { boardTheme: "sage", enableShortcuts: false } as Settings;
 
 describe("Academy lesson workspace", () => {
-  it("renders an independent lesson page with board controls, sidebar and catalog back action", () => {
-    const html = renderToStaticMarkup(
+  it("renders an independent lesson page with multiple variations, opponent-first start, and guided first variation", () => {
+    const initialHtml = renderToStaticMarkup(
       <AcademyStudy
         lesson={LESSONS[0]}
         settings={settings}
@@ -18,34 +18,84 @@ describe("Academy lesson workspace", () => {
         onAnalyze={() => {}}
       />,
     );
-    expect(html).toContain("academy-study-page");
-    expect(html).toContain("board-section");
-    expect(html).toContain("board-controls");
-    expect(html).toContain("academy-study-sidebar");
-    expect(html).toContain("academy-study-footer");
-    expect(html).toContain('aria-label="Back to Academy"');
-    expect(html).toContain('role="tabpanel"');
-    expect(html).not.toContain('role="dialog"');
-    expect(html).not.toContain("<kbd");
-    expect(html).toContain('id="academy-menu-tab"');
-    expect(html).not.toContain(
-      "Learn the moves and follow the arrows on the board.",
+    expect(initialHtml).toContain("academy-study-page");
+    expect(initialHtml).toContain("board-section");
+    expect(initialHtml).toContain("board-controls");
+    expect(initialHtml).toContain("academy-study-sidebar");
+    expect(initialHtml).toContain("academy-study-footer");
+    expect(initialHtml).toContain("academy-variation-bar");
+    expect(initialHtml).toContain("Variation 1 of 3");
+    expect(initialHtml).not.toContain("academy-variation-pills");
+    expect(initialHtml).not.toContain("No assistance arrow");
+    expect(initialHtml).not.toContain("With assistance arrow");
+    expect(initialHtml).toContain('class="academy-theory-details" hidden=""');
+    expect(initialHtml).toContain("Prev Lesson");
+    expect(initialHtml.indexOf("Prev Lesson")).toBeLessThan(
+      initialHtml.indexOf("Repeat Lesson"),
     );
-    expect(html.indexOf("study-theory")).toBeLessThan(
-      html.indexOf("academy-step-coach"),
+    expect(initialHtml).toContain("Next Variation");
+    expect(initialHtml).toContain("Opponent&#x27;s turn");
+    // Before the opponent's automatic setup move runs, no premature learner arrow is shown.
+    expect(initialHtml).not.toContain('class="board-arrow"');
+
+    // After the opponent's first move (step 1), Variation 1 shows the assistance arrow.
+    const guidedHtml = renderToStaticMarkup(
+      <AcademyStudy
+        lesson={LESSONS[0]}
+        settings={settings}
+        initialVariationIndex={0}
+        initialStep={1}
+        onBack={() => {}}
+        onOpenLesson={() => {}}
+        onAnalyze={() => {}}
+      />,
     );
-    expect(html).toContain('class="board-arrow"');
-    expect(html).not.toContain("Lesson Notation");
-    expect(html).not.toContain('id="academy-overview-tab"');
-    expect(html).toMatch(/Ideas to take away\./i);
-    expect(html).toContain("study-theory");
-    expect(html).toContain("Repeat Lesson");
-    expect(html).not.toContain("You&#x27;ve completed this lesson.");
-    expect(html).not.toContain(">Practice<");
-    expect(html).not.toContain("Show answer");
+    expect(guidedHtml).toContain('aria-label="Back to Academy"');
+    expect(guidedHtml).toContain('role="tabpanel"');
+    expect(guidedHtml).not.toContain('role="dialog"');
+    expect(guidedHtml).not.toContain("<kbd");
+    expect(guidedHtml).toContain('id="academy-menu-tab"');
+    expect(guidedHtml.indexOf("study-theory")).toBeLessThan(
+      guidedHtml.indexOf("academy-step-coach"),
+    );
+    expect(guidedHtml).toContain('class="board-arrow"');
+    expect(guidedHtml).toMatch(/Ideas to take away\./i);
+    expect(guidedHtml).toContain("Repeat Lesson");
+
+    // Subsequent variations (Variation 2 & 3) do NOT show the assistance arrow.
+    const unassistedV2 = renderToStaticMarkup(
+      <AcademyStudy
+        lesson={LESSONS[0]}
+        settings={settings}
+        initialVariationIndex={1}
+        initialStep={1}
+        onBack={() => {}}
+        onOpenLesson={() => {}}
+        onAnalyze={() => {}}
+      />,
+    );
+    const unassistedV3 = renderToStaticMarkup(
+      <AcademyStudy
+        lesson={LESSONS[0]}
+        settings={settings}
+        initialVariationIndex={2}
+        initialStep={1}
+        onBack={() => {}}
+        onOpenLesson={() => {}}
+        onAnalyze={() => {}}
+      />,
+    );
+    expect(unassistedV2).not.toContain('class="board-arrow"');
+    expect(unassistedV2).toContain("Variation 2 of 3");
+    expect(unassistedV2).toContain("Prev Variation");
+    expect(unassistedV2.indexOf("Prev Variation")).toBeLessThan(
+      unassistedV2.indexOf("Repeat Lesson"),
+    );
+    expect(unassistedV3).not.toContain('class="board-arrow"');
+    expect(unassistedV3).toContain("Variation 3 of 3");
   });
 
-  it("uses the selected piece notation and theme for the tutorial's next move", () => {
+  it("uses the selected piece notation and theme for the first variation's guided move", () => {
     const lesson = LESSONS.find((item) => /^N/.test(item.solution[0]))!;
     expect(lesson).toBeDefined();
     const html = renderToStaticMarkup(
@@ -59,6 +109,7 @@ describe("Academy lesson workspace", () => {
         <AcademyStudy
           lesson={lesson}
           settings={settings}
+          initialStep={1}
           onBack={() => {}}
           onOpenLesson={() => {}}
           onAnalyze={() => {}}

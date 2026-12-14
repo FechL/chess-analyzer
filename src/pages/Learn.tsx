@@ -342,12 +342,16 @@ export function AcademyStudy({
   onBack,
   onOpenLesson,
   onAnalyze,
+  initialVariationIndex = 0,
+  initialStep = 0,
 }: {
   lesson: Exercise;
   settings: Settings;
   onBack: () => void;
   onOpenLesson: (id: string) => void;
   onAnalyze: (fen: string, name: string) => void;
+  initialVariationIndex?: number;
+  initialStep?: number;
 }) {
   const { t } = useI18n();
   const pageRef = useDesktopBoardSize();
@@ -355,8 +359,48 @@ export function AcademyStudy({
   const [completedLessons, setCompletedLessons] = useState<string[]>(() =>
     readStorage("kuda-lessons", []),
   );
-  const nextLesson =
-    LESSONS[LESSONS.findIndex((item) => item.id === lesson.id) + 1];
+  const variations = useMemo(
+    () =>
+      lesson.variations?.length
+        ? lesson.variations
+        : [
+            {
+              id: `${lesson.id}-v1`,
+              initialFen: lesson.initialFen ?? lesson.fen,
+              setupMove: lesson.setupMove ?? "",
+              fen: lesson.fen,
+              solution: lesson.solution,
+              hint: lesson.hint,
+              explanation: lesson.explanation,
+            },
+          ],
+    [lesson],
+  );
+  const [variationIndex, setVariationIndex] = useState(() =>
+    Math.min(Math.max(0, initialVariationIndex), variations.length - 1),
+  );
+  const [solvedVariations, setSolvedVariations] = useState<number[]>([]);
+  useEffect(() => {
+    setVariationIndex(
+      Math.min(Math.max(0, initialVariationIndex), variations.length - 1),
+    );
+    setSolvedVariations([]);
+  }, [lesson.id, initialVariationIndex, variations.length]);
+
+  const activeVariation = variations[variationIndex] ?? variations[0];
+  const variationMoves = useMemo(
+    () =>
+      activeVariation.setupMove
+        ? [activeVariation.setupMove, ...activeVariation.solution]
+        : activeVariation.solution,
+    [activeVariation],
+  );
+  const showAssistance = variationIndex === 0;
+  const hasPrevVariation = variationIndex > 0;
+  const hasNextVariation = variationIndex < variations.length - 1;
+  const lessonIndex = LESSONS.findIndex((item) => item.id === lesson.id);
+  const prevLesson = LESSONS[lessonIndex - 1];
+  const nextLesson = LESSONS[lessonIndex + 1];
   return (
     <div
       ref={pageRef}
@@ -381,21 +425,35 @@ export function AcademyStudy({
         </div>
       </div>
       <LineTrainer
-        key={lesson.id}
-        fen={lesson.fen}
-        moves={lesson.solution}
-        color={lesson.fen.split(" ")[1] as "w" | "b"}
+        key={`${lesson.id}-${activeVariation.id}`}
+        fen={
+          activeVariation.setupMove
+            ? activeVariation.initialFen
+            : activeVariation.fen
+        }
+        moves={variationMoves}
+        color={activeVariation.fen.split(" ")[1] as "w" | "b"}
         theme={settings.boardTheme}
-        title={t(lesson.description)}
-        hint={lesson.hint}
-        explanation={lesson.explanation}
+        title={t(
+          showAssistance
+            ? lesson.description
+            : "Temukan langkah yang sesuai dengan ide pelajaran ini.",
+        )}
+        hint={activeVariation.hint}
+        explanation={activeVariation.explanation}
         startTraining
+        showAssistance={showAssistance}
+        initialStep={initialStep}
         enableShortcuts={settings.enableShortcuts}
         onComplete={() => {
-          const completed = readStorage<string[]>("kuda-lessons", []);
-          const next = [...new Set([...completed, lesson.id])];
-          writeStorage("kuda-lessons", next);
-          setCompletedLessons(next);
+          const nextSolved = [...new Set([...solvedVariations, variationIndex])];
+          setSolvedVariations(nextSolved);
+          if (nextSolved.length >= variations.length) {
+            const completed = readStorage<string[]>("kuda-lessons", []);
+            const next = [...new Set([...completed, lesson.id])];
+            writeStorage("kuda-lessons", next);
+            setCompletedLessons(next);
+          }
           playBoardSound("success");
         }}
         onAnalyze={(fen) => onAnalyze(fen, lesson.title)}
@@ -443,24 +501,40 @@ export function AcademyStudy({
                         <p className="academy-lesson-intro">
                           {t(lesson.description)}
                         </p>
-                        <Title as="h3">{t("Ide yang perlu dibawa.")}</Title>
-                        <ol>
-                          {lesson.theory.map((idea, index) => (
-                            <li key={index}>
-                              <span>{String(index + 1).padStart(2, "0")}</span>
-                              {t(idea)}
-                            </li>
-                          ))}
-                        </ol>
-                        <div className="study-tip">
-                          <Lightbulb size={18} />
-                          <p>
-                            {t(
-                              "Baca posisi, periksa ancaman, lalu coba langkahmu langsung di papan.",
-                            )}
-                          </p>
+                        <div className="academy-theory-details" hidden>
+                          <Title as="h3">{t("Ide yang perlu dibawa.")}</Title>
+                          <ol>
+                            {lesson.theory.map((idea, index) => (
+                              <li key={index}>
+                                <span>{String(index + 1).padStart(2, "0")}</span>
+                                {t(idea)}
+                              </li>
+                            ))}
+                          </ol>
+                          <div className="study-tip">
+                            <Lightbulb size={18} />
+                            <p>
+                              {t(
+                                "Baca posisi, periksa ancaman, lalu coba langkahmu langsung di papan.",
+                              )}
+                            </p>
+                          </div>
                         </div>
                       </div>
+                      {variations.length > 1 && (
+                        <div
+                          className="academy-variation-bar"
+                          role="group"
+                          aria-label={t("Variasi")}
+                        >
+                          <div className="academy-variation-header">
+                            <strong>
+                              {t("Variasi")} {variationIndex + 1} {t("dari")}{" "}
+                              {variations.length}
+                            </strong>
+                          </div>
+                        </div>
+                      )}
                       {content}
                     </>
                   ) : (
@@ -499,21 +573,48 @@ export function AcademyStudy({
                   )}
                 </div>
                 <div className="academy-study-footer">
-                  <div className="academy-study-actions">{actions}</div>
                   <button
-                    className="button primary"
-                    disabled={!complete}
-                    onClick={() =>
-                      nextLesson ? onOpenLesson(nextLesson.id) : onBack()
-                    }
+                    className="button secondary"
+                    type="button"
+                    disabled={!hasPrevVariation && !prevLesson}
+                    onClick={() => {
+                      if (hasPrevVariation) setVariationIndex((idx) => idx - 1);
+                      else if (prevLesson) onOpenLesson(prevLesson.id);
+                    }}
                   >
+                    <ArrowLeft size={15} />
                     {t(
-                      nextLesson
-                        ? "Pelajaran berikutnya"
-                        : "Kembali ke akademi",
+                      hasPrevVariation
+                        ? "Variasi sebelumnya"
+                        : "Pelajaran sebelumnya",
                     )}
-                    <ArrowRight size={15} />
                   </button>
+                  <div className="academy-study-actions">{actions}</div>
+                  {hasNextVariation ? (
+                    <button
+                      className="button primary"
+                      disabled={!complete}
+                      onClick={() => setVariationIndex((idx) => idx + 1)}
+                    >
+                      {t("Variasi berikutnya")}
+                      <ArrowRight size={15} />
+                    </button>
+                  ) : (
+                    <button
+                      className="button primary"
+                      disabled={!complete}
+                      onClick={() =>
+                        nextLesson ? onOpenLesson(nextLesson.id) : onBack()
+                      }
+                    >
+                      {t(
+                        nextLesson
+                          ? "Pelajaran berikutnya"
+                          : "Kembali ke akademi",
+                      )}
+                      <ArrowRight size={15} />
+                    </button>
+                  )}
                 </div>
               </aside>
             </div>
@@ -1282,6 +1383,8 @@ export function LineTrainer({
   hint,
   explanation,
   startTraining = false,
+  showAssistance = true,
+  initialStep = 0,
   puzzleMode = false,
   started = true,
   paused = false,
@@ -1312,6 +1415,8 @@ export function LineTrainer({
   hint?: string;
   explanation?: string;
   startTraining?: boolean;
+  showAssistance?: boolean;
+  initialStep?: number;
   puzzleMode?: boolean;
   started?: boolean;
   paused?: boolean;
@@ -1329,7 +1434,7 @@ export function LineTrainer({
 }) {
   const { t } = useI18n();
 
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(initialStep);
   const [browsePly, setBrowsePly] = useState<number>();
   const browsing = !!workspace && browsePly !== undefined && browsePly !== step;
   const visibleStep = browsing ? browsePly! : step;
@@ -1369,7 +1474,7 @@ export function LineTrainer({
     !done &&
     chess.turn() !== color &&
     (!puzzleMode || (started && !paused));
-  const awaitingSetupMove = puzzleMode && isOpponent && step === 0;
+  const awaitingSetupMove = (puzzleMode || !!workspace) && isOpponent && step === 0;
   const last = chess.history({ verbose: true }).at(-1);
   const displayedFen = preview?.fen ?? chess.fen();
   const revealHint = () => {
@@ -1650,7 +1755,10 @@ export function LineTrainer({
     return true;
   };
   let guidedMove: ReturnType<Chess["move"]> | undefined;
-  if ((workspace || (puzzleMode && showHint)) && moves[visibleStep]) {
+  if (
+    ((workspace && showAssistance) || (puzzleMode && showHint)) &&
+    moves[visibleStep]
+  ) {
     try {
       guidedMove = new Chess(chess.fen()).move(moves[visibleStep]);
     } catch {
@@ -1664,7 +1772,13 @@ export function LineTrainer({
         puzzleMode || workspace ? flipped !== (color === "b") : color === "b"
       }
       arrow={
-        (workspace || (puzzleMode && showHint && started && !paused)) && guidedMove && !done && !browsing && !isOpponent && !preview
+        ((workspace && showAssistance) ||
+          (puzzleMode && showHint && started && !paused)) &&
+        guidedMove &&
+        !done &&
+        !browsing &&
+        !isOpponent &&
+        !preview
           ? `${guidedMove.from}${guidedMove.to}`
           : undefined
       }
@@ -1798,15 +1912,30 @@ export function LineTrainer({
                       : "Langkah berikutnya",
               )}
             </span>
-            {guidedMove && !done && (
+            {showAssistance && guidedMove && !done && !isOpponent && (
               <Title as="h3">
-                {Math.ceil((visibleStep + 1) / 2)}
+                {Number(chess.fen().split(" ")[5]) || 1}
                 {guidedMove.color === "w" ? ". " : "… "}
                 <NotationMove san={guidedMove.san} color={guidedMove.color} />
               </Title>
             )}
             <p><NotationText text={t(done ? explanation || title : feedback || title)} moves={[{ san: last?.san, color }]} /></p>
-            {!done && hint && <p className="academy-step-hint">{t(hint)}</p>}
+            {!done && hint && showAssistance && (
+              <p className="academy-step-hint">{t(hint)}</p>
+            )}
+            {!done && hint && !showAssistance && !isOpponent && (
+              <div className="academy-hint-toggle">
+                <button
+                  type="button"
+                  className="text-button"
+                  onClick={() => setShowHint((value) => !value)}
+                >
+                  <Lightbulb size={14} aria-hidden="true" />
+                  {t(showHint ? "Sembunyikan petunjuk" : "Tampilkan petunjuk")}
+                </button>
+                {showHint && <p className="academy-step-hint">{t(hint)}</p>}
+              </div>
+            )}
           </div>
         </>
       ),

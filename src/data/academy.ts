@@ -1,5 +1,6 @@
 import rawLessons from "./academy-lessons.json";
-import type { Exercise } from "./content";
+import rawLegacyVariations from "./academy-legacy-variations.json";
+import type { Exercise, ExerciseVariation } from "./content";
 
 // Original instructional positions and explanations; references guide the syllabus.
 export const ACADEMY_ENGLISH: Record<string, string> = {
@@ -59,21 +60,62 @@ export const ACADEMY_ENGLISH: Record<string, string> = {
   "Mulai dari gerak buah, pahami aturan, lalu latih taktik, strategi, dan endgame. Setiap pelajaran memiliki penjelasan, petunjuk, serta latihan di papan.":
     "Start with piece movement and the rules, then practice tactics, strategy, and endgames. Every lesson includes explanations, hints, and board exercises.",
   "Pelajaran selesai": "Lesson Complete",
+  "Pelajaran sebelumnya": "Prev Lesson",
   "Pelajaran berikutnya": "Next Lesson",
   "Kembali ke akademi": "Back to Academy",
+  Variasi: "Variation",
+  "Variasi sebelumnya": "Prev Variation",
+  "Variasi berikutnya": "Next Variation",
+  "Ulangi variasi": "Repeat Variation",
+  "Dengan panah bantuan": "With assistance arrow",
+  "Tanpa panah bantuan": "No assistance arrow",
+  "Tampilkan petunjuk": "Show hint",
+  "Sembunyikan petunjuk": "Hide hint",
+  "Temukan langkah yang sesuai dengan ide pelajaran ini.":
+    "Find the move that applies this lesson’s idea.",
 };
 function text(pair: string[]) {
   ACADEMY_ENGLISH[pair[0]] = pair[1];
   return pair[0];
 }
-export const ACADEMY_LESSONS: Exercise[] = rawLessons.map((lesson) => ({
-  ...lesson,
-  title: text(lesson.title),
-  description: text(lesson.description),
-  hint: text(lesson.hint),
-  explanation: text(lesson.explanation),
-  theory: lesson.theory.map(text),
-}));
+function mapVariation(raw: {
+  id: string;
+  initialFen: string;
+  setupMove: string;
+  fen: string;
+  solution: string[];
+  hint: string[];
+  explanation: string[];
+}): ExerciseVariation {
+  return {
+    id: raw.id,
+    initialFen: raw.initialFen,
+    setupMove: raw.setupMove,
+    fen: raw.fen,
+    solution: raw.solution,
+    hint: text(raw.hint),
+    explanation: text(raw.explanation),
+  };
+}
+export const ACADEMY_LESSONS: Exercise[] = rawLessons.map((lesson) => {
+  const variations = lesson.variations.map(mapVariation);
+  return {
+    ...lesson,
+    title: text(lesson.title),
+    description: text(lesson.description),
+    hint: text(lesson.hint),
+    explanation: text(lesson.explanation),
+    theory: lesson.theory.map(text),
+    variations,
+  };
+});
+export const ACADEMY_LEGACY_VARIATIONS: Record<string, ExerciseVariation[]> =
+  Object.fromEntries(
+    Object.entries(rawLegacyVariations).map(([id, list]) => [
+      id,
+      list.map(mapVariation),
+    ]),
+  );
 
 export const ACADEMY_MODULES = [
   {

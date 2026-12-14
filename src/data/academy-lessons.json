@@ -4,7 +4,7 @@
     "category": "Gerak buah",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "fen": "r1bqkbnr/pppppppp/2n5/8/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 2 2",
     "solution": [
       "e4"
     ],
@@ -17,12 +17,12 @@
       "Learn the one- or two-square choice from the starting rank."
     ],
     "hint": [
-      "Pion e2 boleh maju dua petak ke e4 jika e3 dan e4 kosong.",
-      "The e2 pawn may advance to e4 if e3 and e4 are empty."
+      "Pion e2 masih di baris awal dan jalurnya kosong; dorong dua petak ke e4.",
+      "The e2 pawn is still on its starting rank with a clear path; push it two squares to e4."
     ],
     "explanation": [
-      "e4 legal karena pion masih di baris awal dan jalurnya kosong. Setelah bergerak, pion biasanya hanya maju satu petak.",
-      "e4 is legal because the pawn is on its starting rank and its path is clear. Later it normally advances one square."
+      "e4 memajukan pion dua petak langsung ke pusat karena e2 belum pernah bergerak dan e3–e4 kosong.",
+      "e4 advances the pawn two squares into the center because e2 has not moved yet and e3–e4 are empty."
     ],
     "theory": [
       [
@@ -37,6 +37,61 @@
         "Pion menangkap secara diagonal, bukan dengan maju lurus.",
         "Pawns capture diagonally, not straight ahead."
       ]
+    ],
+    "initialFen": "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1",
+    "setupMove": "Nc6",
+    "variations": [
+      {
+        "id": "pawn-first-step-v1",
+        "initialFen": "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1",
+        "setupMove": "Nc6",
+        "fen": "r1bqkbnr/pppppppp/2n5/8/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 2 2",
+        "solution": [
+          "e4"
+        ],
+        "hint": [
+          "Pion e2 masih di baris awal dan jalurnya kosong; dorong dua petak ke e4.",
+          "The e2 pawn is still on its starting rank with a clear path; push it two squares to e4."
+        ],
+        "explanation": [
+          "e4 memajukan pion dua petak langsung ke pusat karena e2 belum pernah bergerak dan e3–e4 kosong.",
+          "e4 advances the pawn two squares into the center because e2 has not moved yet and e3–e4 are empty."
+        ]
+      },
+      {
+        "id": "pawn-first-step-v2",
+        "initialFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "setupMove": "e4",
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "solution": [
+          "e5"
+        ],
+        "hint": [
+          "Balas di pusat dengan mendorong pion raja hitam dua petak ke e5.",
+          "Answer in the center by pushing Black’s king pawn two squares to e5."
+        ],
+        "explanation": [
+          "e5 mengklaim ruang pusat untuk hitam menggunakan hak langkah dua petak dari baris ketujuh.",
+          "e5 claims central space for Black using the two-square option from the seventh rank."
+        ]
+      },
+      {
+        "id": "pawn-first-step-v3",
+        "initialFen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+        "setupMove": "Nc6",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+        "solution": [
+          "d4"
+        ],
+        "hint": [
+          "Majukan pion menteri d2 dua petak ke d4 untuk menantang pusat.",
+          "Advance the d2 queen pawn two squares to d4 to challenge the center."
+        ],
+        "explanation": [
+          "d4 memanfaatkan langkah awal dua petak dari d2 untuk membuka jalur gajah dan menantang e5.",
+          "d4 uses the initial two-square advance from d2 to open lines and challenge e5."
+        ]
+      }
     ]
   },
   {
@@ -44,7 +99,7 @@
     "category": "Gerak buah",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "6k1/7p/8/3p4/4P3/8/8/6K1 w - - 0 1",
+    "fen": "6k1/7p/8/3p4/4P3/8/P7/6K1 w - - 0 2",
     "solution": [
       "exd5"
     ],
@@ -57,12 +112,12 @@
       "Distinguish advancing from capturing."
     ],
     "hint": [
-      "Pion e4 menangkap pion di d5.",
-      "The e4 pawn captures the pawn on d5."
+      "Pion e4 dapat menangkap pion hitam secara diagonal di d5.",
+      "The e4 pawn can capture Black’s pawn diagonally on d5."
     ],
     "explanation": [
-      "exd5 berarti pion dari lajur e menangkap di d5. Pion tidak bisa menangkap lawan tepat di depannya.",
-      "exd5 means the e-file pawn captures on d5. A pawn cannot capture an enemy directly ahead."
+      "exd5 menangkap secara diagonal satu petak ke depan dan memenangkan pion pusat.",
+      "exd5 captures one square diagonally forward and wins the central pawn."
     ],
     "theory": [
       [
@@ -77,6 +132,61 @@
         "Pion yang maju dapat mengubah lajur setelah menangkap.",
         "A pawn changes files when it captures."
       ]
+    ],
+    "initialFen": "6k1/3p3p/8/8/4P3/8/P7/6K1 b - - 0 1",
+    "setupMove": "d5",
+    "variations": [
+      {
+        "id": "pawn-capture-v1",
+        "initialFen": "6k1/3p3p/8/8/4P3/8/P7/6K1 b - - 0 1",
+        "setupMove": "d5",
+        "fen": "6k1/7p/8/3p4/4P3/8/P7/6K1 w - - 0 2",
+        "solution": [
+          "exd5"
+        ],
+        "hint": [
+          "Pion e4 dapat menangkap pion hitam secara diagonal di d5.",
+          "The e4 pawn can capture Black’s pawn diagonally on d5."
+        ],
+        "explanation": [
+          "exd5 menangkap secara diagonal satu petak ke depan dan memenangkan pion pusat.",
+          "exd5 captures one square diagonally forward and wins the central pawn."
+        ]
+      },
+      {
+        "id": "pawn-capture-v2",
+        "initialFen": "6k1/7p/8/3p4/8/8/2P4P/6K1 w - - 0 1",
+        "setupMove": "c4",
+        "fen": "6k1/7p/8/3p4/2P5/8/7P/6K1 b - - 0 1",
+        "solution": [
+          "dxc4"
+        ],
+        "hint": [
+          "Tangkap pion putih di c4 secara diagonal dengan pion d5.",
+          "Capture White’s c4 pawn diagonally with the d5 pawn."
+        ],
+        "explanation": [
+          "dxc4 menunjukkan pion hitam menangkap satu petak diagonal ke arah baris pertama.",
+          "dxc4 shows Black’s pawn capturing one square diagonally toward the first rank."
+        ]
+      },
+      {
+        "id": "pawn-capture-v3",
+        "initialFen": "6k1/5p1p/8/6p1/5P2/6P1/7P/6K1 b - - 0 1",
+        "setupMove": "gxf4",
+        "fen": "6k1/5p1p/8/8/5p2/6P1/7P/6K1 w - - 0 2",
+        "solution": [
+          "gxf4"
+        ],
+        "hint": [
+          "Rebut kembali di f4 secara diagonal menggunakan pion g3.",
+          "Recapture diagonally on f4 using the g3 pawn."
+        ],
+        "explanation": [
+          "gxf4 merebut kembali pion lawan secara diagonal sekaligus menjaga keseimbangan material.",
+          "gxf4 recaptures the enemy pawn diagonally while keeping material balanced."
+        ]
+      }
     ]
   },
   {
@@ -84,7 +194,7 @@
     "category": "Gerak buah",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "7k/7p/8/8/8/8/P7/5BK1 w - - 0 1",
+    "fen": "5k2/5ppp/8/8/8/8/P4PPP/5BK1 w - - 1 2",
     "solution": [
       "Bc4"
     ],
@@ -97,12 +207,12 @@
       "Find the diagonal from f1 to c4."
     ],
     "hint": [
-      "Dari f1, ikuti e2–d3–c4.",
-      "From f1, follow e2–d3–c4."
+      "Dari f1, geser gajah sepanjang diagonal terang menuju c4.",
+      "From f1, slide the bishop along the light diagonal to c4."
     ],
     "explanation": [
-      "Bc4 mengaktifkan gajah sepanjang diagonal. Gajah selalu berada pada warna petak yang sama.",
-      "Bc4 activates the bishop along a diagonal. A bishop always stays on the same square color."
+      "Bc4 mengaktifkan gajah sepanjang diagonal terang f1–a6 dan menekan pion f7.",
+      "Bc4 activates the bishop along the f1–a6 light diagonal and eyes f7."
     ],
     "theory": [
       [
@@ -117,6 +227,61 @@
         "Diagonal terbuka menambah jangkauan gajah.",
         "Open diagonals increase a bishop’s reach."
       ]
+    ],
+    "initialFen": "6k1/5ppp/8/8/8/8/P4PPP/5BK1 b - - 0 1",
+    "setupMove": "Kf8",
+    "variations": [
+      {
+        "id": "bishop-diagonals-v1",
+        "initialFen": "6k1/5ppp/8/8/8/8/P4PPP/5BK1 b - - 0 1",
+        "setupMove": "Kf8",
+        "fen": "5k2/5ppp/8/8/8/8/P4PPP/5BK1 w - - 1 2",
+        "solution": [
+          "Bc4"
+        ],
+        "hint": [
+          "Dari f1, geser gajah sepanjang diagonal terang menuju c4.",
+          "From f1, slide the bishop along the light diagonal to c4."
+        ],
+        "explanation": [
+          "Bc4 mengaktifkan gajah sepanjang diagonal terang f1–a6 dan menekan pion f7.",
+          "Bc4 activates the bishop along the f1–a6 light diagonal and eyes f7."
+        ]
+      },
+      {
+        "id": "bishop-diagonals-v2",
+        "initialFen": "6k1/1p3ppp/8/8/8/1P6/P4PPP/2B3K1 b - - 0 1",
+        "setupMove": "Kf8",
+        "fen": "5k2/1p3ppp/8/8/8/1P6/P4PPP/2B3K1 w - - 1 2",
+        "solution": [
+          "Ba3+"
+        ],
+        "hint": [
+          "Aktifkan gajah petak gelap c1 ke a3 untuk menguasai diagonal dan memberi skak.",
+          "Activate the dark-squared c1 bishop to a3 to command the diagonal with check."
+        ],
+        "explanation": [
+          "Ba3+ memanfaatkan diagonal gelap terbuka dari a3 hingga f8 untuk menyerang raja lawan.",
+          "Ba3+ uses the open dark-square diagonal from a3 to f8 to check the enemy king."
+        ]
+      },
+      {
+        "id": "bishop-diagonals-v3",
+        "initialFen": "5bk1/5ppp/8/8/8/4P3/5PPP/4K3 w - - 0 1",
+        "setupMove": "Ke2",
+        "fen": "5bk1/5ppp/8/8/8/4P3/4KPPP/8 b - - 1 1",
+        "solution": [
+          "Bb4"
+        ],
+        "hint": [
+          "Aktifkan gajah hitam f8 sepanjang diagonal gelap menuju b4.",
+          "Activate Black’s f8 bishop along the dark diagonal to b4."
+        ],
+        "explanation": [
+          "Bb4 menempatkan gajah hitam di diagonal gelap terbuka tanpa menghalangi pion pusat.",
+          "Bb4 develops Black’s bishop along an open dark-square diagonal."
+        ]
+      }
     ]
   },
   {
@@ -124,7 +289,7 @@
     "category": "Gerak buah",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/P7/1PPPPPPP/RNBQKBNR w KQkq - 0 2",
     "solution": [
       "Nf3"
     ],
@@ -137,12 +302,12 @@
       "Develop a knight without moving a pawn first."
     ],
     "hint": [
-      "Kuda g1 dapat melompati pion ke f3.",
-      "The g1 knight can jump over pawns to f3."
+      "Kuda g1 dapat melompati barisan pion ke f3 dan langsung menekan e5.",
+      "The g1 knight can jump over the pawns to f3 and immediately pressure e5."
     ],
     "explanation": [
-      "Nf3 membawa kuda ke pusat. Kuda adalah satu-satunya buah yang dapat melompati buah lain.",
-      "Nf3 brings a knight toward the center. Knights alone can jump over other pieces."
+      "Nf3 melompati pion berbentuk huruf L menuju pusat sekaligus menyerang pion e5.",
+      "Nf3 jumps over the pawns in an L-shape toward the center while attacking e5."
     ],
     "theory": [
       [
@@ -157,6 +322,61 @@
         "Kuda tidak menangkap buah yang dilompati; hanya buah di petak tujuan.",
         "A knight captures only on its destination, not along the jump."
       ]
+    ],
+    "initialFen": "rnbqkbnr/pppppppp/8/8/8/P7/1PPPPPPP/RNBQKBNR b KQkq - 0 1",
+    "setupMove": "e5",
+    "variations": [
+      {
+        "id": "knight-jumps-v1",
+        "initialFen": "rnbqkbnr/pppppppp/8/8/8/P7/1PPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "setupMove": "e5",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/P7/1PPPPPPP/RNBQKBNR w KQkq - 0 2",
+        "solution": [
+          "Nf3"
+        ],
+        "hint": [
+          "Kuda g1 dapat melompati barisan pion ke f3 dan langsung menekan e5.",
+          "The g1 knight can jump over the pawns to f3 and immediately pressure e5."
+        ],
+        "explanation": [
+          "Nf3 melompati pion berbentuk huruf L menuju pusat sekaligus menyerang pion e5.",
+          "Nf3 jumps over the pawns in an L-shape toward the center while attacking e5."
+        ]
+      },
+      {
+        "id": "knight-jumps-v2",
+        "initialFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "setupMove": "e4",
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "solution": [
+          "Nf6"
+        ],
+        "hint": [
+          "Lompatkan kuda g8 ke f6 untuk menyerang pion pusat e4.",
+          "Jump the g8 knight to f6 to attack the central e4 pawn."
+        ],
+        "explanation": [
+          "Nf6 mengembangkan kuda hitam berbentuk L melewati pionnya sendiri dan langsung mengancam e4.",
+          "Nf6 develops Black’s knight in an L-shape over its own pawns and immediately threatens e4."
+        ]
+      },
+      {
+        "id": "knight-jumps-v3",
+        "initialFen": "6k1/5ppp/8/3p4/8/8/5PPP/1N4K1 b - - 0 1",
+        "setupMove": "Kf8",
+        "fen": "5k2/5ppp/8/3p4/8/8/5PPP/1N4K1 w - - 1 2",
+        "solution": [
+          "Nc3"
+        ],
+        "hint": [
+          "Gerakkan kuda b1 ke c3 untuk menyerang pion d5.",
+          "Move the b1 knight to c3 to attack the d5 pawn."
+        ],
+        "explanation": [
+          "Nc3 melompat dua petak ke atas dan satu ke kanan, berganti warna petak sekaligus menekan d5.",
+          "Nc3 jumps two squares up and one right, changing square color while pressuring d5."
+        ]
+      }
     ]
   },
   {
@@ -164,9 +384,9 @@
     "category": "Gerak buah",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "7k/7p/8/8/8/8/1P6/R5K1 w - - 0 1",
+    "fen": "2r2k2/5ppp/8/8/8/8/5PPP/R5K1 w - - 1 2",
     "solution": [
-      "Ra4"
+      "Rd1"
     ],
     "title": [
       "Benteng: lajur dan baris",
@@ -177,12 +397,12 @@
       "Move the rook from a1 to a4."
     ],
     "hint": [
-      "Benteng bergerak lurus; pilih a1 lalu a4.",
-      "Rooks move in straight lines; select a1, then a4."
+      "Geser benteng a1 secara horizontal sepanjang baris pertama ke lajur terbuka d1.",
+      "Slide the a1 rook horizontally along the first rank onto the open d-file (d1)."
     ],
     "explanation": [
-      "Ra4 menunjukkan gerak vertikal. Benteng juga dapat bergerak horizontal, tetapi tidak dapat melompati buah.",
-      "Ra4 demonstrates vertical movement. A rook can also move horizontally, but cannot jump over pieces."
+      "Rd1 memindahkan benteng secara horizontal untuk menguasai lajur terbuka penuh.",
+      "Rd1 moves the rook horizontally to command the only fully open file."
     ],
     "theory": [
       [
@@ -197,6 +417,61 @@
         "Petak yang ditempati buah sendiri tidak boleh dituju.",
         "You cannot land on a square occupied by your own piece."
       ]
+    ],
+    "initialFen": "2r3k1/5ppp/8/8/8/8/5PPP/R5K1 b - - 0 1",
+    "setupMove": "Kf8",
+    "variations": [
+      {
+        "id": "rook-routes-v1",
+        "initialFen": "2r3k1/5ppp/8/8/8/8/5PPP/R5K1 b - - 0 1",
+        "setupMove": "Kf8",
+        "fen": "2r2k2/5ppp/8/8/8/8/5PPP/R5K1 w - - 1 2",
+        "solution": [
+          "Rd1"
+        ],
+        "hint": [
+          "Geser benteng a1 secara horizontal sepanjang baris pertama ke lajur terbuka d1.",
+          "Slide the a1 rook horizontally along the first rank onto the open d-file (d1)."
+        ],
+        "explanation": [
+          "Rd1 memindahkan benteng secara horizontal untuk menguasai lajur terbuka penuh.",
+          "Rd1 moves the rook horizontally to command the only fully open file."
+        ]
+      },
+      {
+        "id": "rook-routes-v2",
+        "initialFen": "5k2/p4ppp/8/8/8/8/1P3PPP/4R1K1 b - - 0 1",
+        "setupMove": "Kg8",
+        "fen": "6k1/p4ppp/8/8/8/8/1P3PPP/4R1K1 w - - 1 2",
+        "solution": [
+          "Re7"
+        ],
+        "hint": [
+          "Naikkan benteng e1 secara vertikal sepanjang lajur e ke baris ketujuh (e7).",
+          "Lift the e1 rook vertically up the e-file to the seventh rank (e7)."
+        ],
+        "explanation": [
+          "Re7 memanfaatkan lajur vertikal kosong untuk menekan pion a7 sambil mengurung raja lawan di baris belakang.",
+          "Re7 uses the clear vertical file to invade the seventh rank, attacking a7 and trapping Black’s king."
+        ]
+      },
+      {
+        "id": "rook-routes-v3",
+        "initialFen": "r5k1/5ppp/8/8/8/8/5PPP/2R3K1 w - - 0 1",
+        "setupMove": "Kf1",
+        "fen": "r5k1/5ppp/8/8/8/8/5PPP/2R2K2 b - - 1 1",
+        "solution": [
+          "Rd8"
+        ],
+        "hint": [
+          "Geser benteng hitam a8 secara horizontal ke lajur terbuka d8.",
+          "Slide Black’s a8 rook horizontally onto the open d8 square."
+        ],
+        "explanation": [
+          "Rd8 mengaktifkan benteng hitam pada lajur d yang tidak terhalang pion.",
+          "Rd8 activates Black’s rook along the unobstructed d-file."
+        ]
+      }
     ]
   },
   {
@@ -204,9 +479,9 @@
     "category": "Gerak buah",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "6k1/7p/8/8/8/8/P7/3Q2K1 w - - 0 1",
+    "fen": "5k2/5ppp/8/8/8/8/P4PPP/3Q2K1 w - - 1 2",
     "solution": [
-      "Qd4"
+      "Qd8#"
     ],
     "title": [
       "Menteri: dua jenis gerak",
@@ -217,12 +492,12 @@
       "Combine the movement of a rook and bishop."
     ],
     "hint": [
-      "Pindahkan menteri d1 ke d4 melalui lajur d.",
-      "Move the queen from d1 to d4 along the d-file."
+      "Luncurkan menteri d1 lurus sepanjang lajur d ke d8.",
+      "Launch the d1 queen straight up the d-file to d8."
     ],
     "explanation": [
-      "Qd4 menunjukkan salah satu jalur menteri. Menteri dapat bergerak lurus atau diagonal, tetapi tidak melompati buah.",
-      "Qd4 demonstrates one queen route. Queens move along ranks, files, or diagonals, without jumping."
+      "Qd8# memperlihatkan daya jangkau vertikal dan horizontal menteri sepanjang lajur dan baris terbuka.",
+      "Qd8# demonstrates the queen’s vertical and horizontal reach along open files and ranks."
     ],
     "theory": [
       [
@@ -237,6 +512,61 @@
         "Periksa apakah petak tujuan diserang sebelum memindahkannya.",
         "Check whether the destination is attacked before moving."
       ]
+    ],
+    "initialFen": "6k1/5ppp/8/8/8/8/P4PPP/3Q2K1 b - - 0 1",
+    "setupMove": "Kf8",
+    "variations": [
+      {
+        "id": "queen-routes-v1",
+        "initialFen": "6k1/5ppp/8/8/8/8/P4PPP/3Q2K1 b - - 0 1",
+        "setupMove": "Kf8",
+        "fen": "5k2/5ppp/8/8/8/8/P4PPP/3Q2K1 w - - 1 2",
+        "solution": [
+          "Qd8#"
+        ],
+        "hint": [
+          "Luncurkan menteri d1 lurus sepanjang lajur d ke d8.",
+          "Launch the d1 queen straight up the d-file to d8."
+        ],
+        "explanation": [
+          "Qd8# memperlihatkan daya jangkau vertikal dan horizontal menteri sepanjang lajur dan baris terbuka.",
+          "Qd8# demonstrates the queen’s vertical and horizontal reach along open files and ranks."
+        ]
+      },
+      {
+        "id": "queen-routes-v2",
+        "initialFen": "5k2/5ppp/8/3p4/8/8/P4PPP/3Q2K1 b - - 0 1",
+        "setupMove": "Ke7",
+        "fen": "8/4kppp/8/3p4/8/8/P4PPP/3Q2K1 w - - 1 2",
+        "solution": [
+          "Qe2+"
+        ],
+        "hint": [
+          "Gerakkan menteri d1 satu petak diagonal ke e2 untuk memberi skak sepanjang lajur e.",
+          "Move the d1 queen one square diagonally to e2 to check along the e-file."
+        ],
+        "explanation": [
+          "Qe2+ menggabungkan langkah diagonal pendek dengan serangan lurus sepanjang lajur e.",
+          "Qe2+ combines a short diagonal step with a straight attack up the e-file."
+        ]
+      },
+      {
+        "id": "queen-routes-v3",
+        "initialFen": "3q2k1/5ppp/8/8/3B4/8/5PPP/6K1 w - - 0 1",
+        "setupMove": "Bc3",
+        "fen": "3q2k1/5ppp/8/8/8/2B5/5PPP/6K1 b - - 1 1",
+        "solution": [
+          "Qd1+"
+        ],
+        "hint": [
+          "Turunkan menteri hitam dari d8 lurus ke baris pertama (d1) dengan skak.",
+          "Bring Black’s queen straight down the d-file from d8 to d1 with check."
+        ],
+        "explanation": [
+          "Qd1+ memanfaatkan lajur terbuka penuh untuk menyerang baris belakang lawan.",
+          "Qd1+ uses the open d-file to invade White’s back rank with check."
+        ]
+      }
     ]
   },
   {
@@ -244,9 +574,9 @@
     "category": "Gerak buah",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "4k3/p7/8/8/8/8/P7/4K3 w - - 0 1",
+    "fen": "8/p2k4/8/8/8/8/P7/4K3 w - - 1 2",
     "solution": [
-      "Kf2"
+      "Kd2"
     ],
     "title": [
       "Raja: satu petak yang aman",
@@ -257,12 +587,12 @@
       "Move the king one square without entering an attack."
     ],
     "hint": [
-      "Raja e1 dapat bergerak diagonal ke f2.",
-      "The e1 king can move diagonally to f2."
+      "Majukan raja e1 satu petak diagonal ke d2 menuju pusat.",
+      "Advance the e1 king one square diagonally to d2 toward the center."
     ],
     "explanation": [
-      "Kf2 legal karena f2 tidak diserang. Raja tidak boleh masuk skak, dan kedua raja tidak boleh berdampingan.",
-      "Kf2 is legal because f2 is not attacked. A king cannot enter check, and kings cannot stand adjacent."
+      "Kd2 membawa raja satu petak ke petak aman di dekat pusat papan.",
+      "Kd2 brings the king one safe square closer to the center of the board."
     ],
     "theory": [
       [
@@ -277,6 +607,61 @@
         "Saat endgame, raja dapat menjadi buah aktif yang kuat.",
         "In the endgame, the king can become a strong active piece."
       ]
+    ],
+    "initialFen": "4k3/p7/8/8/8/8/P7/4K3 b - - 0 1",
+    "setupMove": "Kd7",
+    "variations": [
+      {
+        "id": "king-steps-v1",
+        "initialFen": "4k3/p7/8/8/8/8/P7/4K3 b - - 0 1",
+        "setupMove": "Kd7",
+        "fen": "8/p2k4/8/8/8/8/P7/4K3 w - - 1 2",
+        "solution": [
+          "Kd2"
+        ],
+        "hint": [
+          "Majukan raja e1 satu petak diagonal ke d2 menuju pusat.",
+          "Advance the e1 king one square diagonally to d2 toward the center."
+        ],
+        "explanation": [
+          "Kd2 membawa raja satu petak ke petak aman di dekat pusat papan.",
+          "Kd2 brings the king one safe square closer to the center of the board."
+        ]
+      },
+      {
+        "id": "king-steps-v2",
+        "initialFen": "8/1R4k1/8/8/8/5r2/8/6K1 b - - 0 1",
+        "setupMove": "Kg6",
+        "fen": "8/1R6/6k1/8/8/5r2/8/6K1 w - - 1 2",
+        "solution": [
+          "Kg2"
+        ],
+        "hint": [
+          "Lajur f diawasi benteng hitam; maju satu petak aman ke g2 untuk langsung menyerang benteng f3.",
+          "The f-file is controlled by Black’s rook; step one safe square to g2 to attack the f3 rook."
+        ],
+        "explanation": [
+          "Kg2 melangkah ke petak aman sekaligus memaksa benteng hitam di f3 menyingkir.",
+          "Kg2 steps onto a safe square while forcing Black’s f3 rook to retreat."
+        ]
+      },
+      {
+        "id": "king-steps-v3",
+        "initialFen": "4k3/7p/8/8/8/8/7P/4K3 w - - 0 1",
+        "setupMove": "Kf2",
+        "fen": "4k3/7p/8/8/8/8/5K1P/8 b - - 1 1",
+        "solution": [
+          "Kf7"
+        ],
+        "hint": [
+          "Bawa raja hitam satu petak diagonal dari e8 ke f7.",
+          "Bring Black’s king one square diagonally from e8 to f7."
+        ],
+        "explanation": [
+          "Kf7 mengaktifkan raja hitam satu petak ke arah pusat tanpa masuk ancaman.",
+          "Kf7 safely activates Black’s king one square toward the center."
+        ]
+      }
     ]
   },
   {
@@ -284,9 +669,9 @@
     "category": "Dasar",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "k3r3/p7/8/8/8/8/P7/4K3 w - - 0 1",
+    "fen": "6k1/5ppp/8/R7/8/6P1/5P1P/3r3K w - - 1 2",
     "solution": [
-      "Kf1"
+      "Kg2"
     ],
     "title": [
       "Keluar dari skak",
@@ -297,12 +682,12 @@
       "Save the king from a rook attack."
     ],
     "hint": [
-      "Tinggalkan lajur e dengan Kf1.",
-      "Leave the e-file with Kf1."
+      "Baris pertama diserang benteng d1; naikkan raja ke petak aman g2.",
+      "The first rank is attacked by the d1 rook; step the king up to the safe g2 square."
     ],
     "explanation": [
-      "Kf1 keluar dari serangan benteng e8. Saat skak, langkah yang tidak menyelamatkan raja tidak legal.",
-      "Kf1 leaves the e8 rook’s line. While in check, a move that does not save the king is illegal."
+      "Kg2 adalah satu-satunya petak aman yang membawa raja keluar dari serangan benteng di baris pertama.",
+      "Kg2 is the only safe escape square taking the king off the attacked first rank."
     ],
     "theory": [
       [
@@ -317,6 +702,61 @@
         "Skak kuda tidak dapat diblokir.",
         "A knight check cannot be blocked."
       ]
+    ],
+    "initialFen": "3r2k1/5ppp/8/R7/8/6P1/5P1P/7K b - - 0 1",
+    "setupMove": "Rd1+",
+    "variations": [
+      {
+        "id": "escape-check-v1",
+        "initialFen": "3r2k1/5ppp/8/R7/8/6P1/5P1P/7K b - - 0 1",
+        "setupMove": "Rd1+",
+        "fen": "6k1/5ppp/8/R7/8/6P1/5P1P/3r3K w - - 1 2",
+        "solution": [
+          "Kg2"
+        ],
+        "hint": [
+          "Baris pertama diserang benteng d1; naikkan raja ke petak aman g2.",
+          "The first rank is attacked by the d1 rook; step the king up to the safe g2 square."
+        ],
+        "explanation": [
+          "Kg2 adalah satu-satunya petak aman yang membawa raja keluar dari serangan benteng di baris pertama.",
+          "Kg2 is the only safe escape square taking the king off the attacked first rank."
+        ]
+      },
+      {
+        "id": "escape-check-v2",
+        "initialFen": "6k1/R4ppp/8/8/5n2/6P1/5P1P/6K1 b - - 0 1",
+        "setupMove": "Ne2+",
+        "fen": "6k1/R4ppp/8/8/8/6P1/4nP1P/6K1 w - - 1 2",
+        "solution": [
+          "Kf1"
+        ],
+        "hint": [
+          "Skak kuda tidak bisa diblokir; geser raja ke f1 sambil balik menekan kuda.",
+          "A knight check cannot be blocked; move the king to f1 while counter-attacking the knight."
+        ],
+        "explanation": [
+          "Kf1 menyelamatkan raja dari skak kuda dan langsung memaksa kuda hitam di e2 menyingkir.",
+          "Kf1 escapes the knight check and immediately forces Black’s e2 knight to retreat."
+        ]
+      },
+      {
+        "id": "escape-check-v3",
+        "initialFen": "2b4k/5p1p/1B4p1/8/8/8/5PPP/6K1 w - - 0 1",
+        "setupMove": "Bd4+",
+        "fen": "2b4k/5p1p/6p1/8/3B4/8/5PPP/6K1 b - - 1 1",
+        "solution": [
+          "Kg8"
+        ],
+        "hint": [
+          "Keluar dari diagonal terang gajah dengan memindahkan raja hitam ke g8.",
+          "Step off the bishop’s light-square diagonal by moving Black’s king to g8."
+        ],
+        "explanation": [
+          "Kg8 memindahkan raja keluar dari jalur skak diagonal gajah d4 menuju petak gelap yang aman.",
+          "Kg8 moves the king off the d4 bishop’s checking diagonal onto a safe dark square."
+        ]
+      }
     ]
   },
   {
@@ -324,9 +764,9 @@
     "category": "Dasar",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "k3r3/p7/8/8/8/8/P7/4KB2 w - - 0 1",
+    "fen": "6k1/R4ppp/8/8/2B5/8/5PPP/3r2K1 w - - 1 2",
     "solution": [
-      "Be2"
+      "Bf1"
     ],
     "title": [
       "Blokir jalur skak",
@@ -337,12 +777,12 @@
       "Use a bishop to shield the king."
     ],
     "hint": [
-      "Letakkan gajah f1 di e2, di antara benteng dan raja.",
-      "Place the f1 bishop on e2, between the rook and king."
+      "Tarik gajah c4 ke f1 untuk menutup jalur skak benteng d1.",
+      "Drop the c4 bishop back to f1 to block the d1 rook’s check."
     ],
     "explanation": [
-      "Be2 memutus jalur benteng e8 ke raja e1. Blokir hanya bekerja terhadap serangan jarak jauh.",
-      "Be2 cuts the e8 rook’s line to the e1 king. Blocking works only against sliding attacks."
+      "Bf1 menutup jalur benteng d1 ke raja g1 dan terlindungi langsung oleh raja.",
+      "Bf1 interposes on the first rank, shielded and defended by the g1 king."
     ],
     "theory": [
       [
@@ -357,6 +797,61 @@
         "Bandingkan blokir dengan menangkap penyerang atau memindahkan raja.",
         "Compare blocking with capturing the attacker or moving the king."
       ]
+    ],
+    "initialFen": "3r2k1/R4ppp/8/8/2B5/8/5PPP/6K1 b - - 0 1",
+    "setupMove": "Rd1+",
+    "variations": [
+      {
+        "id": "block-check-v1",
+        "initialFen": "3r2k1/R4ppp/8/8/2B5/8/5PPP/6K1 b - - 0 1",
+        "setupMove": "Rd1+",
+        "fen": "6k1/R4ppp/8/8/2B5/8/5PPP/3r2K1 w - - 1 2",
+        "solution": [
+          "Bf1"
+        ],
+        "hint": [
+          "Tarik gajah c4 ke f1 untuk menutup jalur skak benteng d1.",
+          "Drop the c4 bishop back to f1 to block the d1 rook’s check."
+        ],
+        "explanation": [
+          "Bf1 menutup jalur benteng d1 ke raja g1 dan terlindungi langsung oleh raja.",
+          "Bf1 interposes on the first rank, shielded and defended by the g1 king."
+        ]
+      },
+      {
+        "id": "block-check-v2",
+        "initialFen": "6k1/1R3ppp/8/8/4q3/8/3N1PPP/6K1 b - - 0 1",
+        "setupMove": "Qe1+",
+        "fen": "6k1/1R3ppp/8/8/8/8/3N1PPP/4q1K1 w - - 1 2",
+        "solution": [
+          "Nf1"
+        ],
+        "hint": [
+          "Lompatkan kuda d2 ke f1 di antara menteri hitam dan raja putih.",
+          "Interpose the d2 knight on f1 between Black’s queen and White’s king."
+        ],
+        "explanation": [
+          "Nf1 memutus serangan menteri di baris pertama dan dijaga kokoh oleh raja g1.",
+          "Nf1 cuts off the queen’s back-rank check while safely protected by the g1 king."
+        ]
+      },
+      {
+        "id": "block-check-v3",
+        "initialFen": "q5k1/5ppp/8/3r4/8/8/1Q3PPP/6K1 w - - 0 1",
+        "setupMove": "Qb8+",
+        "fen": "qQ4k1/5ppp/8/3r4/8/8/5PPP/6K1 b - - 1 1",
+        "solution": [
+          "Rd8"
+        ],
+        "hint": [
+          "Tarik benteng hitam d5 ke d8 untuk memblokir skak menteri di baris kedelapan.",
+          "Pull Black’s d5 rook back to d8 to block the queen check on the eighth rank."
+        ],
+        "explanation": [
+          "Rd8 melindungi raja hitam di baris kedelapan dengan dukungan menteri a8 sekaligus menantang menteri putih.",
+          "Rd8 shields Black’s king on the eighth rank, backed by the a8 queen."
+        ]
+      }
     ]
   },
   {
@@ -364,7 +859,7 @@
     "category": "Dasar",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "k7/p7/8/8/8/8/P3r3/4K3 w - - 0 1",
+    "fen": "6k1/5ppp/8/8/8/8/PPP1rPPP/4K2R w - - 1 2",
     "solution": [
       "Kxe2"
     ],
@@ -377,12 +872,12 @@
       "Check whether the attacker is defended."
     ],
     "hint": [
-      "Benteng e2 tidak dilindungi; raja dapat menangkapnya.",
-      "The e2 rook is undefended; the king can capture it."
+      "Benteng e2 tidak dijaga buah mana pun; tangkap langsung dengan raja.",
+      "The e2 rook has no defender; capture it directly with the king."
     ],
     "explanation": [
-      "Kxe2 menyelesaikan skak dan memenangkan benteng. Tangkapan raja hanya legal jika petak tujuan tidak diserang.",
-      "Kxe2 ends the check and wins a rook. A king capture is legal only if the destination is not attacked."
+      "Kxe2 menghentikan skak sekaligus memenangkan benteng karena petak e2 aman untuk raja.",
+      "Kxe2 ends the check and wins a full rook because e2 is completely safe for the king."
     ],
     "theory": [
       [
@@ -397,6 +892,61 @@
         "Raja tidak boleh menangkap buah yang dilindungi raja lawan.",
         "A king cannot capture a piece protected by the opposing king."
       ]
+    ],
+    "initialFen": "6k1/5ppp/8/8/8/8/PPPr1PPP/4K2R b - - 0 1",
+    "setupMove": "Re2+",
+    "variations": [
+      {
+        "id": "capture-checker-v1",
+        "initialFen": "6k1/5ppp/8/8/8/8/PPPr1PPP/4K2R b - - 0 1",
+        "setupMove": "Re2+",
+        "fen": "6k1/5ppp/8/8/8/8/PPP1rPPP/4K2R w - - 1 2",
+        "solution": [
+          "Kxe2"
+        ],
+        "hint": [
+          "Benteng e2 tidak dijaga buah mana pun; tangkap langsung dengan raja.",
+          "The e2 rook has no defender; capture it directly with the king."
+        ],
+        "explanation": [
+          "Kxe2 menghentikan skak sekaligus memenangkan benteng karena petak e2 aman untuk raja.",
+          "Kxe2 ends the check and wins a full rook because e2 is completely safe for the king."
+        ]
+      },
+      {
+        "id": "capture-checker-v2",
+        "initialFen": "6k1/5ppp/8/8/3n4/6P1/5PBP/6K1 b - - 0 1",
+        "setupMove": "Nf3+",
+        "fen": "6k1/5ppp/8/8/8/5nP1/5PBP/6K1 w - - 1 2",
+        "solution": [
+          "Bxf3"
+        ],
+        "hint": [
+          "Gunakan gajah g2 untuk menangkap kuda pemberi skak di f3.",
+          "Use the g2 bishop to capture the checking knight on f3."
+        ],
+        "explanation": [
+          "Bxf3 menghilangkan satu-satunya penyerang raja dan membuat putih unggul satu buah penuh.",
+          "Bxf3 eliminates the checking knight and leaves White a full piece ahead."
+        ]
+      },
+      {
+        "id": "capture-checker-v3",
+        "initialFen": "5rk1/5ppp/8/8/2B5/8/5PPP/6K1 w - - 0 1",
+        "setupMove": "Bxf7+",
+        "fen": "5rk1/5Bpp/8/8/8/8/5PPP/6K1 b - - 0 1",
+        "solution": [
+          "Rxf7"
+        ],
+        "hint": [
+          "Tangkap gajah putih yang memberi skak di f7 dengan benteng f8.",
+          "Capture the checking bishop on f7 with the f8 rook."
+        ],
+        "explanation": [
+          "Rxf7 menuntaskan ancaman skak dan memenangkan gajah yang masuk tanpa dukungan cukup.",
+          "Rxf7 resolves the check and wins the bishop that sacrificed itself without follow-up."
+        ]
+      }
     ]
   },
   {
@@ -404,7 +954,7 @@
     "category": "Dasar",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "6k1/p7/8/3q4/8/2N5/P7/6K1 w - - 0 1",
+    "fen": "6k1/5ppp/8/p2r4/8/2N5/PPP2PPP/4R1K1 w - - 0 2",
     "solution": [
       "Nxd5"
     ],
@@ -417,12 +967,12 @@
       "Capture an undefended queen."
     ],
     "hint": [
-      "Kuda c3 dapat menangkap di d5.",
-      "The c3 knight can capture on d5."
+      "Benteng hitam d5 (5 poin) dibiarkan tanpa penjaga; tangkap dengan kuda c3.",
+      "Black’s 5-point rook on d5 was left undefended; capture it with the c3 knight."
     ],
     "explanation": [
-      "Nxd5 memenangkan menteri tanpa mengorbankan kuda. Nilai material membantu membandingkan pertukaran, tetapi keselamatan raja tetap utama.",
-      "Nxd5 wins a queen without losing the knight. Material values help compare exchanges, but king safety still comes first."
+      "Nxd5 memenangkan benteng bernilai 5 poin secara gratis sekaligus mengancam baris belakang hitam.",
+      "Nxd5 wins a 5-point rook for free while also threatening Black’s back rank."
     ],
     "theory": [
       [
@@ -437,6 +987,61 @@
         "Sebelum menukar, hitung semua tangkapan balasan.",
         "Before exchanging, calculate the recaptures."
       ]
+    ],
+    "initialFen": "6k1/p4ppp/8/3r4/8/2N5/PPP2PPP/4R1K1 b - - 0 1",
+    "setupMove": "a5",
+    "variations": [
+      {
+        "id": "material-values-v1",
+        "initialFen": "6k1/p4ppp/8/3r4/8/2N5/PPP2PPP/4R1K1 b - - 0 1",
+        "setupMove": "a5",
+        "fen": "6k1/5ppp/8/p2r4/8/2N5/PPP2PPP/4R1K1 w - - 0 2",
+        "solution": [
+          "Nxd5"
+        ],
+        "hint": [
+          "Benteng hitam d5 (5 poin) dibiarkan tanpa penjaga; tangkap dengan kuda c3.",
+          "Black’s 5-point rook on d5 was left undefended; capture it with the c3 knight."
+        ],
+        "explanation": [
+          "Nxd5 memenangkan benteng bernilai 5 poin secara gratis sekaligus mengancam baris belakang hitam.",
+          "Nxd5 wins a 5-point rook for free while also threatening Black’s back rank."
+        ]
+      },
+      {
+        "id": "material-values-v2",
+        "initialFen": "6k1/5ppp/8/1p2r3/8/2B5/PPP2PPP/6K1 b - - 0 1",
+        "setupMove": "h6",
+        "fen": "6k1/5pp1/7p/1p2r3/8/2B5/PPP2PPP/6K1 w - - 0 2",
+        "solution": [
+          "Bxe5"
+        ],
+        "hint": [
+          "Gajah c3 menjangkau benteng e5 yang tidak terlindungi.",
+          "The c3 bishop reaches the undefended rook on e5."
+        ],
+        "explanation": [
+          "Bxe5 memenangkan benteng (5 poin) tanpa kehilangan gajah (3 poin).",
+          "Bxe5 wins Black’s 5-point rook without losing your 3-point bishop."
+        ]
+      },
+      {
+        "id": "material-values-v3",
+        "initialFen": "6k1/1b3ppp/8/8/8/4Q3/PPP2PPP/6K1 w - - 0 1",
+        "setupMove": "Qe4",
+        "fen": "6k1/1b3ppp/8/8/4Q3/8/PPP2PPP/6K1 b - - 1 1",
+        "solution": [
+          "Bxe4"
+        ],
+        "hint": [
+          "Menteri putih (9 poin) melangkah ke diagonal gajah b7 tanpa penjaga; tangkap di e4.",
+          "White’s 9-point queen just stepped onto the b7 bishop’s diagonal undefended; capture on e4."
+        ],
+        "explanation": [
+          "Bxe4 memenangkan buah paling berharga di papan karena menteri e4 tidak memiliki pelindung.",
+          "Bxe4 wins the highest-value piece on the board because the e4 queen was undefended."
+        ]
+      }
     ]
   },
   {
@@ -444,7 +1049,7 @@
     "category": "Taktik",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "6k1/7p/8/4q3/8/8/P7/4R1K1 w - - 0 1",
+    "fen": "6k1/5ppp/8/4q3/8/8/PPP2PPP/4R1K1 w - - 1 2",
     "solution": [
       "Rxe5"
     ],
@@ -457,12 +1062,12 @@
       "Check captures before making a plan."
     ],
     "hint": [
-      "Benteng e1 menjangkau menteri e5 melalui lajur kosong.",
-      "The e1 rook reaches the e5 queen along a clear file."
+      "Menteri hitam di e5 tidak memiliki penjaga; tangkap sepanjang lajur e.",
+      "Black’s queen on e5 is completely undefended; capture it along the e-file."
     ],
     "explanation": [
-      "Rxe5 memenangkan menteri. Memeriksa buah yang tidak dijaga adalah kebiasaan taktis yang berguna pada setiap langkah.",
-      "Rxe5 wins the queen. Scanning for undefended pieces is useful on every move."
+      "Rxe5 langsung menghukum langkah ceroboh lawan dengan memenangkan menteri gratis.",
+      "Rxe5 immediately punishes the blunder by winning an undefended queen."
     ],
     "theory": [
       [
@@ -477,6 +1082,61 @@
         "Setelah menemukan tangkapan, bayangkan respons lawan.",
         "After finding a capture, visualize the opponent’s reply."
       ]
+    ],
+    "initialFen": "6k1/5ppp/4q3/8/8/8/PPP2PPP/4R1K1 b - - 0 1",
+    "setupMove": "Qe5",
+    "variations": [
+      {
+        "id": "hanging-piece-v1",
+        "initialFen": "6k1/5ppp/4q3/8/8/8/PPP2PPP/4R1K1 b - - 0 1",
+        "setupMove": "Qe5",
+        "fen": "6k1/5ppp/8/4q3/8/8/PPP2PPP/4R1K1 w - - 1 2",
+        "solution": [
+          "Rxe5"
+        ],
+        "hint": [
+          "Menteri hitam di e5 tidak memiliki penjaga; tangkap sepanjang lajur e.",
+          "Black’s queen on e5 is completely undefended; capture it along the e-file."
+        ],
+        "explanation": [
+          "Rxe5 langsung menghukum langkah ceroboh lawan dengan memenangkan menteri gratis.",
+          "Rxe5 immediately punishes the blunder by winning an undefended queen."
+        ]
+      },
+      {
+        "id": "hanging-piece-v2",
+        "initialFen": "6k1/6pp/5p2/4n3/8/2B5/PPP2PPP/6K1 b - - 0 1",
+        "setupMove": "f5",
+        "fen": "6k1/6pp/8/4np2/8/2B5/PPP2PPP/6K1 w - - 0 2",
+        "solution": [
+          "Bxe5"
+        ],
+        "hint": [
+          "Hitam memajukan pion penjaga f6 ke f5 sehingga kuda e5 tak lagi terlindungi; tangkap dengan gajah.",
+          "Black pushed the defending f6 pawn to f5, leaving the e5 knight undefended; capture it with the bishop."
+        ],
+        "explanation": [
+          "Bxe5 memenangkan kuda gratis karena pion penjaganya baru saja meninggalkan tugas pertahanan.",
+          "Bxe5 wins a free knight because its pawn defender just abandoned its defensive post."
+        ]
+      },
+      {
+        "id": "hanging-piece-v3",
+        "initialFen": "3r2k1/5ppp/8/8/8/3B4/PP3PPP/6K1 w - - 0 1",
+        "setupMove": "Kf1",
+        "fen": "3r2k1/5ppp/8/8/8/3B4/PP3PPP/5K2 b - - 1 1",
+        "solution": [
+          "Rxd3"
+        ],
+        "hint": [
+          "Gajah putih di d3 dibiarkan tanpa pelindung; tangkap dengan benteng d8.",
+          "White left the d3 bishop undefended; capture it with the d8 rook."
+        ],
+        "explanation": [
+          "Rxd3 memenangkan satu gajah penuh karena tidak ada pion atau buah putih yang menjaganya.",
+          "Rxd3 wins a clean bishop because no White piece or pawn was defending d3."
+        ]
+      }
     ]
   },
   {
@@ -484,11 +1144,11 @@
     "category": "Taktik",
     "level": "Menengah",
     "minutes": 5,
-    "fen": "4q3/p2k4/8/3B4/8/8/P7/6K1 w - - 0 1",
+    "fen": "6q1/p7/4k3/8/8/8/P3B3/5K2 w - - 1 2",
     "solution": [
-      "Bc6+",
-      "Kc8",
-      "Bxe8"
+      "Bc4+",
+      "Kd6",
+      "Bxg8"
     ],
     "title": [
       "Tusuk sate: raja di depan",
@@ -499,12 +1159,12 @@
       "Force the king away to expose the queen behind it."
     ],
     "hint": [
-      "Bc6+ menyatukan raja d7 dan menteri e8 pada satu diagonal.",
-      "Bc6+ aligns the d7 king and e8 queen on one diagonal."
+      "Bc4+ menyatukan raja e6 dan menteri g8 pada satu diagonal dari jarak aman.",
+      "Bc4+ aligns the e6 king and g8 queen on one diagonal from a safe distance."
     ],
     "explanation": [
-      "Setelah Bc6+ Kc8, Bxe8 memenangkan menteri. Skewer menyerang buah berharga di depan agar sasaran belakang terbuka.",
-      "After Bc6+ Kc8, Bxe8 wins the queen. A skewer attacks a valuable front piece to expose the one behind."
+      "Bc4+ memberi skak dari jarak dua petak sehingga raja tidak bisa menangkap gajah; saat raja menyingkir, Bxg8 memenangkan menteri.",
+      "Bc4+ checks from two squares away so the king cannot capture the bishop; once the king steps aside, Bxg8 wins the queen."
     ],
     "theory": [
       [
@@ -519,6 +1179,67 @@
         "Lawan dapat memiliki beberapa balasan; latihan ini menunjukkan satu jalur ilustratif.",
         "The opponent may have several replies; this exercise shows one illustrative line."
       ]
+    ],
+    "initialFen": "6q1/p7/5k2/8/8/8/P3B3/5K2 b - - 0 1",
+    "setupMove": "Ke6",
+    "variations": [
+      {
+        "id": "skewer-v1",
+        "initialFen": "6q1/p7/5k2/8/8/8/P3B3/5K2 b - - 0 1",
+        "setupMove": "Ke6",
+        "fen": "6q1/p7/4k3/8/8/8/P3B3/5K2 w - - 1 2",
+        "solution": [
+          "Bc4+",
+          "Kd6",
+          "Bxg8"
+        ],
+        "hint": [
+          "Bc4+ menyatukan raja e6 dan menteri g8 pada satu diagonal dari jarak aman.",
+          "Bc4+ aligns the e6 king and g8 queen on one diagonal from a safe distance."
+        ],
+        "explanation": [
+          "Bc4+ memberi skak dari jarak dua petak sehingga raja tidak bisa menangkap gajah; saat raja menyingkir, Bxg8 memenangkan menteri.",
+          "Bc4+ checks from two squares away so the king cannot capture the bishop; once the king steps aside, Bxg8 wins the queen."
+        ]
+      },
+      {
+        "id": "skewer-v2",
+        "initialFen": "3q4/p7/4k3/8/8/8/P7/R5K1 b - - 0 1",
+        "setupMove": "Kd6",
+        "fen": "3q4/p7/3k4/8/8/8/P7/R5K1 w - - 1 2",
+        "solution": [
+          "Rd1+",
+          "Ke7",
+          "Rxd8"
+        ],
+        "hint": [
+          "Raja hitam melangkah ke lajur d di depan menterinya; beri skak dengan Rd1+.",
+          "Black’s king just stepped onto the d-file in front of its queen; check with Rd1+."
+        ],
+        "explanation": [
+          "Rd1+ menusuk raja d6 dan menteri d8 pada lajur vertikal; setelah raja menyingkir, Rxd8 memenangkan menteri.",
+          "Rd1+ skewers the d6 king and d8 queen along the d-file; when the king moves away, Rxd8 wins the queen."
+        ]
+      },
+      {
+        "id": "skewer-v3",
+        "initialFen": "6k1/7p/8/8/8/5K2/7Q/1r6 w - - 0 1",
+        "setupMove": "Ke2",
+        "fen": "6k1/7p/8/8/8/8/4K2Q/1r6 b - - 1 1",
+        "solution": [
+          "Rb2+",
+          "Kd3",
+          "Rxh2"
+        ],
+        "hint": [
+          "Raja putih berdiri sejajar di depan menteri h2; beri skak horizontal dengan Rb2+.",
+          "White’s king just stepped onto the second rank in front of the h2 queen; check with Rb2+."
+        ],
+        "explanation": [
+          "Rb2+ memaksa raja putih meninggalkan baris kedua sehingga benteng hitam menangkap menteri di h2.",
+          "Rb2+ forces White’s king off the second rank, allowing Rxh2 to capture the queen behind it."
+        ]
+      }
     ]
   },
   {
@@ -526,11 +1247,11 @@
     "category": "Taktik",
     "level": "Menengah",
     "minutes": 5,
-    "fen": "4q1k1/7p/8/8/8/8/4B3/4R1K1 w - - 0 1",
+    "fen": "3r2k1/pb3ppp/8/8/8/3B4/5PPP/3R2K1 w - - 1 2",
     "solution": [
-      "Bc4+",
-      "Kh8",
-      "Rxe8+"
+      "Bxh7+",
+      "Kxh7",
+      "Rxd8"
     ],
     "title": [
       "Serangan terbuka",
@@ -541,12 +1262,12 @@
       "Move one piece to uncover another piece’s attack."
     ],
     "hint": [
-      "Gajah e2 pindah ke c4 dengan skak dan membuka lajur benteng.",
-      "The e2 bishop moves to c4 with check and opens the rook’s file."
+      "Pindahkan gajah d3 ke h7 dengan skak untuk membuka serangan benteng d1 ke benteng d8.",
+      "Capture on h7 with check to uncover the d1 rook’s attack on Black’s undefended d8 rook."
     ],
     "explanation": [
-      "Bc4+ memaksa respons terhadap skak sambil membuka serangan benteng ke menteri e8. Setelah Kh8, Rxe8+ menang material.",
-      "Bc4+ forces a response to check while uncovering the rook’s attack on e8. After Kh8, Rxe8+ wins material."
+      "Bxh7+ memaksa raja hitam merespons skak sehingga benteng d8 yang terbuka tidak sempat diselamatkan.",
+      "Bxh7+ forces Black to respond to check while uncovering a winning capture on d8."
     ],
     "theory": [
       [
@@ -561,6 +1282,67 @@
         "Urutan langkah penting: skak dahulu, ambil material kemudian.",
         "Move order matters: check first, collect material next."
       ]
+    ],
+    "initialFen": "2r3k1/pb3ppp/8/8/8/3B4/5PPP/3R2K1 b - - 0 1",
+    "setupMove": "Rd8",
+    "variations": [
+      {
+        "id": "discovered-attack-v1",
+        "initialFen": "2r3k1/pb3ppp/8/8/8/3B4/5PPP/3R2K1 b - - 0 1",
+        "setupMove": "Rd8",
+        "fen": "3r2k1/pb3ppp/8/8/8/3B4/5PPP/3R2K1 w - - 1 2",
+        "solution": [
+          "Bxh7+",
+          "Kxh7",
+          "Rxd8"
+        ],
+        "hint": [
+          "Pindahkan gajah d3 ke h7 dengan skak untuk membuka serangan benteng d1 ke benteng d8.",
+          "Capture on h7 with check to uncover the d1 rook’s attack on Black’s undefended d8 rook."
+        ],
+        "explanation": [
+          "Bxh7+ memaksa raja hitam merespons skak sehingga benteng d8 yang terbuka tidak sempat diselamatkan.",
+          "Bxh7+ forces Black to respond to check while uncovering a winning capture on d8."
+        ]
+      },
+      {
+        "id": "discovered-attack-v2",
+        "initialFen": "3q1k2/pp3p1p/8/8/3N4/8/PPP2PPP/3R2K1 b - - 0 1",
+        "setupMove": "Kg7",
+        "fen": "3q4/pp3pkp/8/8/3N4/8/PPP2PPP/3R2K1 w - - 1 2",
+        "solution": [
+          "Nf5+",
+          "Kf6",
+          "Rxd8"
+        ],
+        "hint": [
+          "Lompatkan kuda d4 ke f5 dengan skak untuk membuka jalur benteng d1 ke menteri d8.",
+          "Jump the d4 knight to f5 with check to uncover the d1 rook’s attack on the d8 queen."
+        ],
+        "explanation": [
+          "Nf5+ memberi skak kuda yang tidak bisa diblokir sekaligus membuka jalan bagi Rxd8 memenangkan menteri.",
+          "Nf5+ delivers an unblockable knight check while uncovering Rxd8 to win Black’s queen."
+        ]
+      },
+      {
+        "id": "discovered-attack-v3",
+        "initialFen": "3r2k1/5ppp/3b4/8/8/8/1B3PPP/2R3K1 w - - 0 1",
+        "setupMove": "Rd1",
+        "fen": "3r2k1/5ppp/3b4/8/8/8/1B3PPP/3R2K1 b - - 1 1",
+        "solution": [
+          "Bxh2+",
+          "Kxh2",
+          "Rxd1"
+        ],
+        "hint": [
+          "Gunakan gajah hitam d6 untuk mengambil h2 dengan skak sambil membuka serangan benteng d8 ke d1.",
+          "Capture on h2 with check using the d6 bishop to uncover the d8 rook’s attack on d1."
+        ],
+        "explanation": [
+          "Bxh2+ membuka lajur d dengan tempo skak sehingga hitam memenangkan benteng putih di d1.",
+          "Bxh2+ opens the d-file with check, winning White’s undefended d1 rook."
+        ]
+      }
     ]
   },
   {
@@ -568,7 +1350,7 @@
     "category": "Taktik",
     "level": "Menengah",
     "minutes": 5,
-    "fen": "4k3/p7/8/8/8/8/P3B3/4R1K1 w - - 0 1",
+    "fen": "4k3/p2r1ppp/8/8/8/8/P3BPPP/4R1K1 w - - 1 2",
     "solution": [
       "Bb5+"
     ],
@@ -581,12 +1363,12 @@
       "Open a rook file while checking with the bishop."
     ],
     "hint": [
-      "Bb5+ menyerang e8 melalui diagonal dan membuka lajur e.",
-      "Bb5+ attacks e8 diagonally and clears the e-file."
+      "Gerakkan gajah e2 ke b5 untuk memberi skak ganda dengan gajah dan benteng e1 sekaligus.",
+      "Move the e2 bishop to b5 to deliver double check with both the bishop and e1 rook."
     ],
     "explanation": [
-      "Bb5+ menghasilkan dua penyerang pada raja: benteng e1 dan gajah b5. Lawan harus memindahkan rajanya.",
-      "Bb5+ checks with both the e1 rook and b5 bishop. The opponent must move the king."
+      "Bb5+ memberi skak ganda sekaligus mengikat benteng d7, memaksa raja hitam bergerak dan kehilangan material.",
+      "Bb5+ delivers double check and pins the d7 rook, forcing Black’s king to move."
     ],
     "theory": [
       [
@@ -601,6 +1383,63 @@
         "Notasi SAN tetap memakai tanda +, bukan dua tanda +.",
         "SAN still uses +, rather than two plus signs."
       ]
+    ],
+    "initialFen": "3rk3/p4ppp/8/8/8/8/P3BPPP/4R1K1 b - - 0 1",
+    "setupMove": "Rd7",
+    "variations": [
+      {
+        "id": "double-check-v1",
+        "initialFen": "3rk3/p4ppp/8/8/8/8/P3BPPP/4R1K1 b - - 0 1",
+        "setupMove": "Rd7",
+        "fen": "4k3/p2r1ppp/8/8/8/8/P3BPPP/4R1K1 w - - 1 2",
+        "solution": [
+          "Bb5+"
+        ],
+        "hint": [
+          "Gerakkan gajah e2 ke b5 untuk memberi skak ganda dengan gajah dan benteng e1 sekaligus.",
+          "Move the e2 bishop to b5 to deliver double check with both the bishop and e1 rook."
+        ],
+        "explanation": [
+          "Bb5+ memberi skak ganda sekaligus mengikat benteng d7, memaksa raja hitam bergerak dan kehilangan material.",
+          "Bb5+ delivers double check and pins the d7 rook, forcing Black’s king to move."
+        ]
+      },
+      {
+        "id": "double-check-v2",
+        "initialFen": "2rkb3/p1p1q1pp/p2N4/8/8/8/PPP2PPP/2KR4 b - - 0 1",
+        "setupMove": "h6",
+        "fen": "2rkb3/p1p1q1p1/p2N3p/8/8/8/PPP2PPP/2KR4 w - - 0 2",
+        "solution": [
+          "Nf7#"
+        ],
+        "hint": [
+          "Lompatkan kuda d6 ke f7 untuk memberi skak ganda mematikan bersama benteng d1.",
+          "Jump the d6 knight to f7 to deliver a lethal double checkmate with the d1 rook."
+        ],
+        "explanation": [
+          "Nf7# adalah skakmat ganda: meski menteri e7 menjaga f7, ia tidak boleh menangkap kuda karena benteng d1 juga memberi skak.",
+          "Nf7# is double checkmate: although the e7 queen eyes f7, it cannot capture the knight because the d1 rook checks simultaneously."
+        ]
+      },
+      {
+        "id": "double-check-v3",
+        "initialFen": "r3rbk1/pppq1ppp/8/4n3/3Q4/2N5/PPPP1PPP/R1B1K1NR w KQ - 0 1",
+        "setupMove": "d3",
+        "fen": "r3rbk1/pppq1ppp/8/4n3/3Q4/2NP4/PPP2PPP/R1B1K1NR b KQ - 0 1",
+        "solution": [
+          "Nf3+",
+          "Kd1",
+          "Nxd4"
+        ],
+        "hint": [
+          "Lompatkan kuda hitam ke f3 untuk memberi skak ganda (kuda + benteng e8) sekaligus menyerang menteri d4.",
+          "Jump Black’s knight to f3 for a double check (knight + e8 rook) that also attacks White’s d4 queen."
+        ],
+        "explanation": [
+          "Nf3+ adalah skak ganda sehingga baik pion g2 maupun kuda g1 dilarang menangkap kuda f3; setelah raja bergeser, Nxd4 memenangkan menteri.",
+          "Nf3+ delivers double check so neither g2 nor the g1 knight may capture on f3; once the king moves, Nxd4 wins White’s queen."
+        ]
+      }
     ]
   },
   {
@@ -608,11 +1447,11 @@
     "category": "Taktik",
     "level": "Menengah",
     "minutes": 5,
-    "fen": "6k1/6pq/5n2/6B1/7Q/8/8/6KR w - - 0 1",
+    "fen": "6k1/5pp1/5n1p/3r2B1/8/5Q2/PPP2PPP/4R1K1 w - - 0 2",
     "solution": [
       "Bxf6",
       "gxf6",
-      "Qxh7+"
+      "Qxd5"
     ],
     "title": [
       "Singkirkan penjaga",
@@ -623,12 +1462,12 @@
       "Eliminate the knight defending the enemy queen."
     ],
     "hint": [
-      "Kuda f6 menjaga h7. Tangkap dengan gajah sebelum mengambil menteri.",
-      "The f6 knight guards h7. Capture it with the bishop first."
+      "Kuda f6 adalah satu-satunya penjaga benteng d5; singkirkan dengan gajah g5 lebih dulu.",
+      "The f6 knight is the sole defender of the d5 rook; eliminate it with Bxf6 first."
     ],
     "explanation": [
-      "Bxf6 menghilangkan penjaga h7. Setelah gxf6, Qxh7+ aman dari Kxh7 karena benteng h1 melindungi lajur h.",
-      "Bxf6 removes h7’s defender. After gxf6, Qxh7+ cannot be met by Kxh7 because the h1 rook protects the h-file."
+      "Bxf6 menyingkirkan penjaga benteng d5 sehingga setelah gxf6, Qxd5 memenangkan benteng bersih.",
+      "Bxf6 removes the d5 rook’s only defender so Qxd5 wins a full rook after gxf6."
     ],
     "theory": [
       [
@@ -643,6 +1482,67 @@
         "Jangan berhenti menghitung pada tangkapan pertama.",
         "Do not stop calculating at the first capture."
       ]
+    ],
+    "initialFen": "6k1/5ppp/5n2/3r2B1/8/5Q2/PPP2PPP/4R1K1 b - - 0 1",
+    "setupMove": "h6",
+    "variations": [
+      {
+        "id": "remove-defender-v1",
+        "initialFen": "6k1/5ppp/5n2/3r2B1/8/5Q2/PPP2PPP/4R1K1 b - - 0 1",
+        "setupMove": "h6",
+        "fen": "6k1/5pp1/5n1p/3r2B1/8/5Q2/PPP2PPP/4R1K1 w - - 0 2",
+        "solution": [
+          "Bxf6",
+          "gxf6",
+          "Qxd5"
+        ],
+        "hint": [
+          "Kuda f6 adalah satu-satunya penjaga benteng d5; singkirkan dengan gajah g5 lebih dulu.",
+          "The f6 knight is the sole defender of the d5 rook; eliminate it with Bxf6 first."
+        ],
+        "explanation": [
+          "Bxf6 menyingkirkan penjaga benteng d5 sehingga setelah gxf6, Qxd5 memenangkan benteng bersih.",
+          "Bxf6 removes the d5 rook’s only defender so Qxd5 wins a full rook after gxf6."
+        ]
+      },
+      {
+        "id": "remove-defender-v2",
+        "initialFen": "6k1/p1p2ppp/r2n4/8/5B2/7P/PPP2PP1/4R1K1 b - - 0 1",
+        "setupMove": "Rb6",
+        "fen": "6k1/p1p2ppp/1r1n4/8/5B2/7P/PPP2PP1/4R1K1 w - - 1 2",
+        "solution": [
+          "Bxd6",
+          "cxd6",
+          "Re8#"
+        ],
+        "hint": [
+          "Kuda d6 adalah satu-satunya penjaga petak skakmat e8; singkirkan dengan Bxd6.",
+          "The d6 knight is the sole defender of the e8 mating square; eliminate it with Bxd6."
+        ],
+        "explanation": [
+          "Bxd6 menghilangkan penjaga petak e8 sehingga setelah cxd6 (atau Rxd6), Re8# langsung skakmat.",
+          "Bxd6 removes the guard of e8 so after cxd6 (or Rxd6), Re8# delivers immediate back-rank checkmate."
+        ]
+      },
+      {
+        "id": "remove-defender-v3",
+        "initialFen": "4r1k1/ppp2pp1/7p/5b2/8/R2N4/PPP2PPP/6K1 w - - 0 1",
+        "setupMove": "Rb3",
+        "fen": "4r1k1/ppp2pp1/7p/5b2/8/1R1N4/PPP2PPP/6K1 b - - 1 1",
+        "solution": [
+          "Bxd3",
+          "cxd3",
+          "Re1#"
+        ],
+        "hint": [
+          "Kuda putih d3 menjaga petak e1; tukar dengan Bxd3 lalu tuntaskan di baris pertama.",
+          "White’s d3 knight guards e1; remove it with Bxd3 and finish on the back rank."
+        ],
+        "explanation": [
+          "Bxd3 menyingkirkan satu-satunya pelindung baris pertama putih, membuka jalan bagi Re1#.",
+          "Bxd3 eliminates the sole defender of White’s back rank, clearing the way for Re1#."
+        ]
+      }
     ]
   },
   {
@@ -650,9 +1550,9 @@
     "category": "Strategi",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "6k1/7p/8/8/8/8/P7/R5K1 w - - 0 1",
+    "fen": "2r3k1/pp3pp1/7p/8/8/7P/PP3PP1/R5K1 w - - 0 2",
     "solution": [
-      "Re1"
+      "Rd1"
     ],
     "title": [
       "Benteng di lajur terbuka",
@@ -663,12 +1563,12 @@
       "Place a rook on a file without pawns."
     ],
     "hint": [
-      "Lajur e kosong; pindahkan benteng a1 ke e1.",
-      "The e-file is empty; move the a1 rook to e1."
+      "Lajur d terbuka penuh tanpa pion; geser benteng a1 ke d1.",
+      "The d-file is completely open with no pawns; place the a1 rook on d1."
     ],
     "explanation": [
-      "Re1 menggunakan lajur terbuka untuk menjangkau wilayah lawan. Ini langkah rencana, bukan kombinasi menang paksa.",
-      "Re1 uses an open file to reach the opponent’s territory. This is a planning move, not a forced winning combination."
+      "Rd1 merebut lajur terbuka penuh agar benteng putih dapat menembus baris ketujuh.",
+      "Rd1 seizes the open file so White’s rook can penetrate to the seventh rank."
     ],
     "theory": [
       [
@@ -683,6 +1583,61 @@
         "Cari petak masuk yang aman sebelum menggandakan benteng.",
         "Find a safe entry square before doubling rooks."
       ]
+    ],
+    "initialFen": "2r3k1/pp3ppp/8/8/8/7P/PP3PP1/R5K1 b - - 0 1",
+    "setupMove": "h6",
+    "variations": [
+      {
+        "id": "open-file-v1",
+        "initialFen": "2r3k1/pp3ppp/8/8/8/7P/PP3PP1/R5K1 b - - 0 1",
+        "setupMove": "h6",
+        "fen": "2r3k1/pp3pp1/7p/8/8/7P/PP3PP1/R5K1 w - - 0 2",
+        "solution": [
+          "Rd1"
+        ],
+        "hint": [
+          "Lajur d terbuka penuh tanpa pion; geser benteng a1 ke d1.",
+          "The d-file is completely open with no pawns; place the a1 rook on d1."
+        ],
+        "explanation": [
+          "Rd1 merebut lajur terbuka penuh agar benteng putih dapat menembus baris ketujuh.",
+          "Rd1 seizes the open file so White’s rook can penetrate to the seventh rank."
+        ]
+      },
+      {
+        "id": "open-file-v2",
+        "initialFen": "1r4k1/p4ppp/8/8/8/7P/P4PP1/2R3K1 b - - 0 1",
+        "setupMove": "h6",
+        "fen": "1r4k1/p4pp1/7p/8/8/7P/P4PP1/2R3K1 w - - 0 2",
+        "solution": [
+          "Rc7"
+        ],
+        "hint": [
+          "Benteng c1 sudah menguasai lajur terbuka; masuklah ke baris ketujuh dengan Rc7.",
+          "Your c1 rook already owns the open file; invade the seventh rank with Rc7."
+        ],
+        "explanation": [
+          "Rc7 menyelesaikan tujuan penguasaan lajur terbuka dengan menekan pion a7 dan f7 dari baris ketujuh.",
+          "Rc7 fulfills the goal of controlling an open file by attacking a7 and f7 on the seventh rank."
+        ]
+      },
+      {
+        "id": "open-file-v3",
+        "initialFen": "r5k1/pp3ppp/8/8/8/8/PP3PPP/2R3K1 w - - 0 1",
+        "setupMove": "Kf1",
+        "fen": "r5k1/pp3ppp/8/8/8/8/PP3PPP/2R2K2 b - - 1 1",
+        "solution": [
+          "Rd8"
+        ],
+        "hint": [
+          "Bawa benteng hitam a8 ke lajur terbuka d8 sebelum putih menguasainya.",
+          "Bring Black’s a8 rook onto the open d-file with Rd8."
+        ],
+        "explanation": [
+          "Rd8 mengaktifkan benteng hitam di satu-satunya lajur pusat yang bebas pion.",
+          "Rd8 activates Black’s rook along the uncontested central open file."
+        ]
+      }
     ]
   },
   {
@@ -690,7 +1645,7 @@
     "category": "Strategi",
     "level": "Menengah",
     "minutes": 5,
-    "fen": "6k1/8/2p3p1/8/3P4/5N2/8/6K1 w - - 0 1",
+    "fen": "5k2/5pp1/2p4p/8/3P4/5N2/5PPP/6K1 w - - 1 2",
     "solution": [
       "Ne5"
     ],
@@ -703,12 +1658,12 @@
       "Find a pawn-supported square that enemy pawns cannot easily challenge."
     ],
     "hint": [
-      "Pion d4 melindungi e5; kuda f3 dapat menempatinya.",
-      "The d4 pawn protects e5; the f3 knight can occupy it."
+      "Tempatkan kuda di e5 — pos kuat yang didukung pion d4 dan menekan c6 serta f7.",
+      "Plant the knight on e5 — a pawn-supported outpost pressuring both c6 and f7."
     ],
     "explanation": [
-      "Ne5 menempatkan kuda di pos yang didukung pion d4. Dalam posisi ini tidak ada pion d atau f lawan untuk langsung mengusirnya.",
-      "Ne5 places the knight on a square supported by d4. Here no enemy d- or f-pawn can immediately drive it away."
+      "Ne5 menduduki pos sentral yang dijaga pion d4, tidak bisa diusir pion lawan, dan mengancam pion lemah c6.",
+      "Ne5 occupies a secure central outpost backed by d4, immune to enemy pawns and attacking c6."
     ],
     "theory": [
       [
@@ -723,6 +1678,61 @@
         "Nilai pos kuat bergantung pada sasaran yang dapat dijangkau.",
         "An outpost’s value depends on the targets it reaches."
       ]
+    ],
+    "initialFen": "6k1/5pp1/2p4p/8/3P4/5N2/5PPP/6K1 b - - 0 1",
+    "setupMove": "Kf8",
+    "variations": [
+      {
+        "id": "knight-outpost-v1",
+        "initialFen": "6k1/5pp1/2p4p/8/3P4/5N2/5PPP/6K1 b - - 0 1",
+        "setupMove": "Kf8",
+        "fen": "5k2/5pp1/2p4p/8/3P4/5N2/5PPP/6K1 w - - 1 2",
+        "solution": [
+          "Ne5"
+        ],
+        "hint": [
+          "Tempatkan kuda di e5 — pos kuat yang didukung pion d4 dan menekan c6 serta f7.",
+          "Plant the knight on e5 — a pawn-supported outpost pressuring both c6 and f7."
+        ],
+        "explanation": [
+          "Ne5 menduduki pos sentral yang dijaga pion d4, tidak bisa diusir pion lawan, dan mengancam pion lemah c6.",
+          "Ne5 occupies a secure central outpost backed by d4, immune to enemy pawns and attacking c6."
+        ]
+      },
+      {
+        "id": "knight-outpost-v2",
+        "initialFen": "6k1/3b1ppp/p7/1p1P4/8/1N6/PP3PPP/6K1 b - - 0 1",
+        "setupMove": "Kf8",
+        "fen": "5k2/3b1ppp/p7/1p1P4/8/1N6/PP3PPP/6K1 w - - 1 2",
+        "solution": [
+          "Nc5"
+        ],
+        "hint": [
+          "Lompatkan kuda b3 ke pos kuat c5 yang dilindungi pion d5 untuk menekan a6 dan d7.",
+          "Jump the b3 knight into the c5 outpost protected by d5, attacking both a6 and d7."
+        ],
+        "explanation": [
+          "Nc5 menancapkan kuda di pos kuat tanpa bisa diusir pion lawan sekaligus menekan gajah d7 dan pion a6.",
+          "Nc5 anchors the knight on an unassailable outpost while forking Black’s d7 bishop and a6 pawn."
+        ]
+      },
+      {
+        "id": "knight-outpost-v3",
+        "initialFen": "6k1/5pp1/2n4p/2p1p3/2P5/6P1/1B3P1P/6K1 w - - 0 1",
+        "setupMove": "Kf1",
+        "fen": "6k1/5pp1/2n4p/2p1p3/2P5/6P1/1B3P1P/5K2 b - - 1 1",
+        "solution": [
+          "Nd4"
+        ],
+        "hint": [
+          "Tempatkan kuda hitam di pos kuat pusat d4 yang didukung pion c5 dan e5.",
+          "Establish Black’s knight on the central d4 outpost backed by c5 and e5."
+        ],
+        "explanation": [
+          "Nd4 mendominasi pusat karena didukung dua pion dan putih tidak lagi punya pion c3 atau e3 untuk mengusirnya.",
+          "Nd4 dominates the center under dual pawn protection, with no White c3 or e3 pawn left to challenge it."
+        ]
+      }
     ]
   },
   {
@@ -730,7 +1740,7 @@
     "category": "Strategi",
     "level": "Menengah",
     "minutes": 5,
-    "fen": "6k1/8/4p3/3p4/3P4/8/2P5/5BK1 w - - 0 1",
+    "fen": "5k2/5ppp/4p3/3p4/3P4/8/2P2PPP/5BK1 w - - 1 2",
     "solution": [
       "c4",
       "dxc4",
@@ -745,12 +1755,12 @@
       "Challenge a pawn chain and open a bishop diagonal."
     ],
     "hint": [
-      "Dorong c2 ke c4 untuk menyerang pion d5.",
-      "Push c2 to c4 to challenge d5."
+      "Serang basis rantai pion hitam di d5 dengan terobosan c4.",
+      "Strike the d5 base of Black’s pawn chain with the c4 break."
     ],
     "explanation": [
-      "c4 menantang basis d5. Balasan ilustratif dxc4 membuka diagonal f1–c4, sehingga Bxc4 sekaligus mengembangkan gajah.",
-      "c4 challenges the d5 base. The illustrative reply dxc4 opens f1–c4, allowing Bxc4 to develop the bishop."
+      "c4 membongkar pusat hitam dan setelah dxc4 Bxc4, gajah putih langsung aktif di diagonal tengah.",
+      "c4 undermines Black’s center, and after dxc4 Bxc4 White develops the bishop onto a strong diagonal."
     ],
     "theory": [
       [
@@ -765,6 +1775,65 @@
         "Terobosan yang baik membuka jalur bagi buah sendiri.",
         "A useful break opens lines for your pieces."
       ]
+    ],
+    "initialFen": "6k1/5ppp/4p3/3p4/3P4/8/2P2PPP/5BK1 b - - 0 1",
+    "setupMove": "Kf8",
+    "variations": [
+      {
+        "id": "pawn-break-v1",
+        "initialFen": "6k1/5ppp/4p3/3p4/3P4/8/2P2PPP/5BK1 b - - 0 1",
+        "setupMove": "Kf8",
+        "fen": "5k2/5ppp/4p3/3p4/3P4/8/2P2PPP/5BK1 w - - 1 2",
+        "solution": [
+          "c4",
+          "dxc4",
+          "Bxc4"
+        ],
+        "hint": [
+          "Serang basis rantai pion hitam di d5 dengan terobosan c4.",
+          "Strike the d5 base of Black’s pawn chain with the c4 break."
+        ],
+        "explanation": [
+          "c4 membongkar pusat hitam dan setelah dxc4 Bxc4, gajah putih langsung aktif di diagonal tengah.",
+          "c4 undermines Black’s center, and after dxc4 Bxc4 White develops the bishop onto a strong diagonal."
+        ]
+      },
+      {
+        "id": "pawn-break-v2",
+        "initialFen": "6k1/5ppp/3p4/4p3/4P3/8/PPP2PPP/5RK1 b - - 0 1",
+        "setupMove": "Kf8",
+        "fen": "5k2/5ppp/3p4/4p3/4P3/8/PPP2PPP/5RK1 w - - 1 2",
+        "solution": [
+          "f4",
+          "exf4",
+          "Rxf4"
+        ],
+        "hint": [
+          "Tantang pion pusat e5 sekaligus buka lajur benteng f1 dengan terobosan f4.",
+          "Challenge the e5 pawn and open the f1 rook’s file with the f4 break."
+        ],
+        "explanation": [
+          "f4 membongkar penjagaan pusat hitam dan setelah exf4 Rxf4, benteng putih langsung menguasai lajur f.",
+          "f4 breaks Black’s center and after exf4 Rxf4, White’s rook immediately takes over the open f-file."
+        ]
+      },
+      {
+        "id": "pawn-break-v3",
+        "initialFen": "5bk1/p1p2ppp/8/3p4/3P4/4P3/PP3PPP/5BK1 w - - 0 1",
+        "setupMove": "Bd3",
+        "fen": "5bk1/p1p2ppp/8/3p4/3P4/3BP3/PP3PPP/6K1 b - - 1 1",
+        "solution": [
+          "c5"
+        ],
+        "hint": [
+          "Tantang pusat putih d4 dengan terobosan pion hitam c5.",
+          "Challenge White’s d4 center with Black’s classic c5 pawn break."
+        ],
+        "explanation": [
+          "c5 menekan titik pusat d4 dan membuka ruang aktif bagi buah-buah hitam.",
+          "c5 puts immediate pressure on White’s d4 center and frees lines for Black’s pieces."
+        ]
+      }
     ]
   },
   {
@@ -772,7 +1841,7 @@
     "category": "Strategi",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "6k1/7p/8/8/8/1P2P3/3P4/2B3K1 w - - 0 1",
+    "fen": "5k2/pp3ppp/4p3/8/8/1P2P3/P2P1PPP/2B3K1 w - - 1 2",
     "solution": [
       "Bb2"
     ],
@@ -785,12 +1854,12 @@
       "Activate the bishop still on its starting rank."
     ],
     "hint": [
-      "Pion b3 memberi ruang untuk gajah c1 menuju b2.",
-      "The b3 pawn leaves room for the c1 bishop on b2."
+      "Gajah c1 masih pasif di baris awal; fianchetto ke b2 agar menguasai diagonal panjang.",
+      "The c1 bishop is passive on the back rank; fianchetto it to b2 on the long diagonal."
     ],
     "explanation": [
-      "Bb2 membawa gajah ke diagonal panjang. Saat tidak ada taktik mendesak, memperbaiki buah terburuk adalah cara memilih rencana.",
-      "Bb2 brings the bishop onto a long diagonal. When no tactic is urgent, improving the worst piece helps you choose a plan."
+      "Bb2 mengubah buah paling pasif putih menjadi penyerang jarak jauh menuju sayap raja lawan.",
+      "Bb2 transforms White’s least active piece into a long-range attacker aimed at the kingside."
     ],
     "theory": [
       [
@@ -805,6 +1874,61 @@
         "Jangan mengabaikan ancaman langsung demi rencana jangka panjang.",
         "Do not ignore an immediate threat for a long-term plan."
       ]
+    ],
+    "initialFen": "6k1/pp3ppp/4p3/8/8/1P2P3/P2P1PPP/2B3K1 b - - 0 1",
+    "setupMove": "Kf8",
+    "variations": [
+      {
+        "id": "improve-bishop-v1",
+        "initialFen": "6k1/pp3ppp/4p3/8/8/1P2P3/P2P1PPP/2B3K1 b - - 0 1",
+        "setupMove": "Kf8",
+        "fen": "5k2/pp3ppp/4p3/8/8/1P2P3/P2P1PPP/2B3K1 w - - 1 2",
+        "solution": [
+          "Bb2"
+        ],
+        "hint": [
+          "Gajah c1 masih pasif di baris awal; fianchetto ke b2 agar menguasai diagonal panjang.",
+          "The c1 bishop is passive on the back rank; fianchetto it to b2 on the long diagonal."
+        ],
+        "explanation": [
+          "Bb2 mengubah buah paling pasif putih menjadi penyerang jarak jauh menuju sayap raja lawan.",
+          "Bb2 transforms White’s least active piece into a long-range attacker aimed at the kingside."
+        ]
+      },
+      {
+        "id": "improve-bishop-v2",
+        "initialFen": "6k1/5ppp/4p3/3p4/3P4/4P3/5PPP/2B3K1 b - - 0 1",
+        "setupMove": "Kf8",
+        "fen": "5k2/5ppp/4p3/3p4/3P4/4P3/5PPP/2B3K1 w - - 1 2",
+        "solution": [
+          "Ba3+"
+        ],
+        "hint": [
+          "Pion e3 membatasi gajah c1 ke kanan, tetapi diagonal c1–a3 terbuka; mainkan Ba3+.",
+          "The e3 pawn blocks one side, so activate the c1 bishop outside the chain with Ba3+."
+        ],
+        "explanation": [
+          "Ba3+ mengeluarkan gajah dari balik rantai pion sendiri menuju diagonal aktif dengan tempo skak.",
+          "Ba3+ brings the bishop outside its own pawn chain onto an active diagonal with check."
+        ]
+      },
+      {
+        "id": "improve-bishop-v3",
+        "initialFen": "2b3k1/p2p1ppp/1p2p3/8/8/4P3/PP3PPP/6K1 w - - 0 1",
+        "setupMove": "Kf1",
+        "fen": "2b3k1/p2p1ppp/1p2p3/8/8/4P3/PP3PPP/5K2 b - - 1 1",
+        "solution": [
+          "Bb7"
+        ],
+        "hint": [
+          "Aktifkan gajah hitam c8 ke diagonal panjang dengan Bb7.",
+          "Activate Black’s c8 bishop onto the long diagonal with Bb7."
+        ],
+        "explanation": [
+          "Bb7 memperbaiki posisi gajah hitam sehingga menekan pusat dan g2 dari diagonal panjang.",
+          "Bb7 improves Black’s passive bishop to command the center and g2 along the long diagonal."
+        ]
+      }
     ]
   },
   {
@@ -812,7 +1936,7 @@
     "category": "Strategi",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "4r1k1/7p/8/8/8/8/5PPP/6K1 w - - 0 1",
+    "fen": "3r2k1/5ppp/8/8/8/8/5PPP/2R3K1 w - - 1 2",
     "solution": [
       "h3"
     ],
@@ -825,12 +1949,12 @@
       "Create breathing room before the back rank becomes a problem."
     ],
     "hint": [
-      "h3 mengosongkan h2 untuk raja.",
-      "h3 clears h2 for the king."
+      "Benteng hitam siap mengancam baris pertama; buka petak pelarian raja dengan h3.",
+      "Black’s rook eyes your back rank; create a flight square for the king with h3."
     ],
     "explanation": [
-      "h3 menyediakan petak h2. Ini contoh pencegahan ancaman baris belakang; tetap periksa serangan diagonal atau pengorbanan di h3.",
-      "h3 provides h2 as a flight square. It illustrates back-rank prevention; still check diagonal attacks or sacrifices on h3."
+      "h3 memberi petak bernapas h2 bagi raja sehingga benteng c1 bebas bergerak tanpa takut mat baris belakang.",
+      "h3 gives the king breathing room on h2 so your c1 rook can roam without back-rank mate threats."
     ],
     "theory": [
       [
@@ -845,6 +1969,61 @@
         "Langkah pion dekat raja juga menciptakan kelemahan.",
         "Pawn moves near your king also create weaknesses."
       ]
+    ],
+    "initialFen": "2r3k1/5ppp/8/8/8/8/5PPP/2R3K1 b - - 0 1",
+    "setupMove": "Rd8",
+    "variations": [
+      {
+        "id": "king-luft-v1",
+        "initialFen": "2r3k1/5ppp/8/8/8/8/5PPP/2R3K1 b - - 0 1",
+        "setupMove": "Rd8",
+        "fen": "3r2k1/5ppp/8/8/8/8/5PPP/2R3K1 w - - 1 2",
+        "solution": [
+          "h3"
+        ],
+        "hint": [
+          "Benteng hitam siap mengancam baris pertama; buka petak pelarian raja dengan h3.",
+          "Black’s rook eyes your back rank; create a flight square for the king with h3."
+        ],
+        "explanation": [
+          "h3 memberi petak bernapas h2 bagi raja sehingga benteng c1 bebas bergerak tanpa takut mat baris belakang.",
+          "h3 gives the king breathing room on h2 so your c1 rook can roam without back-rank mate threats."
+        ]
+      },
+      {
+        "id": "king-luft-v2",
+        "initialFen": "3r2k1/5p1p/6p1/8/8/8/5PPP/3R2K1 b - - 0 1",
+        "setupMove": "Rc8",
+        "fen": "2r3k1/5p1p/6p1/8/8/8/5PPP/3R2K1 w - - 1 2",
+        "solution": [
+          "g3"
+        ],
+        "hint": [
+          "Buka ruang pelarian di g2 dengan mendorong pion ke g3 sebelum benteng hitam menyusup.",
+          "Open an escape square on g2 by pushing g3 before Black’s rook invades."
+        ],
+        "explanation": [
+          "g3 mengamankan raja putih dari ancaman baris belakang sekaligus menyiapkan Kg2 di endgame.",
+          "g3 eliminates back-rank mate threats while preparing Kg2 toward the endgame."
+        ]
+      },
+      {
+        "id": "king-luft-v3",
+        "initialFen": "2r3k1/5ppp/8/8/8/7P/5PP1/2R3K1 w - - 0 1",
+        "setupMove": "Rd1",
+        "fen": "2r3k1/5ppp/8/8/8/7P/5PP1/3R2K1 b - - 1 1",
+        "solution": [
+          "h6"
+        ],
+        "hint": [
+          "Putih mengincar baris kedelapan; buat petak pelarian bagi raja hitam dengan h6.",
+          "White eyes the eighth rank; create a flight square for Black’s king with h6."
+        ],
+        "explanation": [
+          "h6 menyiapkan petak h7 agar raja hitam aman dari ancaman skakmat baris belakang.",
+          "h6 opens h7 as an escape square, freeing Black’s rook from defensive back-rank duty."
+        ]
+      }
     ]
   },
   {
@@ -852,7 +2031,7 @@
     "category": "Skakmat",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "7k/8/5KQ1/8/8/8/8/8 w - - 0 1",
+    "fen": "7k/8/5KQ1/8/8/8/8/8 w - - 1 2",
     "solution": [
       "Qg7#"
     ],
@@ -865,12 +2044,12 @@
       "Use your king to protect the queen near the enemy king."
     ],
     "hint": [
-      "Qg7# terlindungi oleh raja f6.",
-      "Qg7# is protected by the f6 king."
+      "Majukan menteri ke g7 yang dilindungi raja f6 untuk skakmat.",
+      "Place the queen on g7, protected by the f6 king, for checkmate."
     ],
     "explanation": [
-      "Menteri g7 menyerang h8 dan menutup g8 serta h7. Raja f6 melindungi g7 sehingga menteri tidak bisa ditangkap.",
-      "The g7 queen checks h8 and covers g8 and h7. The f6 king protects g7, so the queen cannot be captured."
+      "Qg7# menyerang raja h8 dari jarak dekat dan menutup semua petak lari dengan dukungan raja f6.",
+      "Qg7# checks h8 at point-blank range and covers every exit while defended by the f6 king."
     ],
     "theory": [
       [
@@ -885,6 +2064,61 @@
         "Selalu periksa stalemate ketika lawan tidak sedang skak.",
         "Always check for stalemate when the opponent is not in check."
       ]
+    ],
+    "initialFen": "6k1/8/5KQ1/8/8/8/8/8 b - - 0 1",
+    "setupMove": "Kh8",
+    "variations": [
+      {
+        "id": "queen-mate-v1",
+        "initialFen": "6k1/8/5KQ1/8/8/8/8/8 b - - 0 1",
+        "setupMove": "Kh8",
+        "fen": "7k/8/5KQ1/8/8/8/8/8 w - - 1 2",
+        "solution": [
+          "Qg7#"
+        ],
+        "hint": [
+          "Majukan menteri ke g7 yang dilindungi raja f6 untuk skakmat.",
+          "Place the queen on g7, protected by the f6 king, for checkmate."
+        ],
+        "explanation": [
+          "Qg7# menyerang raja h8 dari jarak dekat dan menutup semua petak lari dengan dukungan raja f6.",
+          "Qg7# checks h8 at point-blank range and covers every exit while defended by the f6 king."
+        ]
+      },
+      {
+        "id": "queen-mate-v2",
+        "initialFen": "1k6/8/1K2Q3/8/8/8/8/8 b - - 0 1",
+        "setupMove": "Ka8",
+        "fen": "k7/8/1K2Q3/8/8/8/8/8 w - - 1 2",
+        "solution": [
+          "Qc8#"
+        ],
+        "hint": [
+          "Gunakan menteri untuk memberi skakmat sepanjang baris kedelapan dengan Qc8#.",
+          "Deliver checkmate along the eighth rank with Qc8#."
+        ],
+        "explanation": [
+          "Qc8# menguasai seluruh baris kedelapan sementara raja b6 menjaga petak a7 dan b7.",
+          "Qc8# seals the eighth rank while the b6 king covers the a7 and b7 escape squares."
+        ]
+      },
+      {
+        "id": "queen-mate-v3",
+        "initialFen": "8/8/8/8/8/3q4/5k1K/8 w - - 0 1",
+        "setupMove": "Kh1",
+        "fen": "8/8/8/8/8/3q4/5k2/7K b - - 1 1",
+        "solution": [
+          "Qh3#"
+        ],
+        "hint": [
+          "Raja putih terkunci di h1 oleh raja f2; geser menteri hitam ke h3 untuk skakmat.",
+          "White’s king is pinned in the h1 corner by your f2 king; slide the queen to h3 for mate."
+        ],
+        "explanation": [
+          "Qh3# memberi skak sepanjang lajur h sementara raja f2 menutup petak pelarian g1 dan g2.",
+          "Qh3# checks along the h-file while Black’s f2 king seals the g1 and g2 escape squares."
+        ]
+      }
     ]
   },
   {
@@ -892,7 +2126,7 @@
     "category": "Skakmat",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "7k/8/6K1/8/8/8/8/R7 w - - 0 1",
+    "fen": "7k/8/6K1/8/8/8/8/R7 w - - 1 2",
     "solution": [
       "Ra8#"
     ],
@@ -905,12 +2139,12 @@
       "Cut off the last rank while your king covers the exits."
     ],
     "hint": [
-      "Benteng a1 naik ke a8. Raja g6 menutup h7 dan g7.",
-      "Lift the a1 rook to a8. The g6 king covers h7 and g7."
+      "Raja hitam terpojok di baris kedelapan; naikkan benteng a1 ke a8 untuk skakmat.",
+      "Black’s king is trapped on the back rank; lift the a1 rook to a8 for checkmate."
     ],
     "explanation": [
-      "Ra8# menutup baris kedelapan. Raja g6 mengambil petak pelarian pada baris ketujuh.",
-      "Ra8# controls the eighth rank. The g6 king takes away the seventh-rank escape squares."
+      "Ra8# menutup baris kedelapan sementara raja g6 mengunci petak pelarian g7 dan h7.",
+      "Ra8# sweeps the eighth rank while the g6 king takes away g7 and h7."
     ],
     "theory": [
       [
@@ -925,6 +2159,61 @@
         "Jangan membiarkan benteng berada dalam jangkauan tangkapan raja.",
         "Do not leave the rook within the enemy king’s capture range."
       ]
+    ],
+    "initialFen": "6k1/8/6K1/8/8/8/8/R7 b - - 0 1",
+    "setupMove": "Kh8",
+    "variations": [
+      {
+        "id": "rook-mate-v1",
+        "initialFen": "6k1/8/6K1/8/8/8/8/R7 b - - 0 1",
+        "setupMove": "Kh8",
+        "fen": "7k/8/6K1/8/8/8/8/R7 w - - 1 2",
+        "solution": [
+          "Ra8#"
+        ],
+        "hint": [
+          "Raja hitam terpojok di baris kedelapan; naikkan benteng a1 ke a8 untuk skakmat.",
+          "Black’s king is trapped on the back rank; lift the a1 rook to a8 for checkmate."
+        ],
+        "explanation": [
+          "Ra8# menutup baris kedelapan sementara raja g6 mengunci petak pelarian g7 dan h7.",
+          "Ra8# sweeps the eighth rank while the g6 king takes away g7 and h7."
+        ]
+      },
+      {
+        "id": "rook-mate-v2",
+        "initialFen": "1k6/8/1K6/8/8/8/2R5/8 b - - 0 1",
+        "setupMove": "Ka8",
+        "fen": "k7/8/1K6/8/8/8/2R5/8 w - - 1 2",
+        "solution": [
+          "Rc8#"
+        ],
+        "hint": [
+          "Raja b6 sudah mengunci a7 dan b7; naikkan benteng c2 ke c8 untuk skakmat.",
+          "Your b6 king seals a7 and b7; lift the c2 rook to c8 for checkmate."
+        ],
+        "explanation": [
+          "Rc8# menguasai baris kedelapan dan menuntaskan kerja sama raja dengan benteng.",
+          "Rc8# commands the eighth rank, completing the king-and-rook mating net."
+        ]
+      },
+      {
+        "id": "rook-mate-v3",
+        "initialFen": "8/8/8/8/8/6k1/r7/7K w - - 0 1",
+        "setupMove": "Kg1",
+        "fen": "8/8/8/8/8/6k1/r7/6K1 b - - 1 1",
+        "solution": [
+          "Ra1#"
+        ],
+        "hint": [
+          "Raja putih berhadapan langsung dengan raja hitam g3; tuntaskan dengan Ra1#.",
+          "White’s king stands in opposition to the g3 king; finish with Ra1#."
+        ],
+        "explanation": [
+          "Ra1# menyapu baris pertama sementara raja hitam g3 menutup f2, g2, dan h2.",
+          "Ra1# controls the first rank while Black’s g3 king blocks f2, g2, and h2."
+        ]
+      }
     ]
   },
   {
@@ -932,15 +2221,13 @@
     "category": "Skakmat",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "8/8/8/7k/8/8/1R6/R5K1 w - - 0 1",
+    "fen": "8/5k2/8/8/8/1R6/R7/6K1 w - - 1 2",
     "solution": [
-      "Ra5+",
-      "Kh6",
-      "Rb6+",
+      "Rf2+",
       "Kg7",
-      "Ra7+",
-      "Kg8",
-      "Rb8#"
+      "Rg3+",
+      "Kh7",
+      "Rh2#"
     ],
     "title": [
       "Tangga dua benteng",
@@ -951,12 +2238,12 @@
       "Drive the king to the edge with alternating rook checks."
     ],
     "hint": [
-      "Mulai Ra5+, lalu gunakan benteng lain untuk memotong baris keenam.",
-      "Start with Ra5+, then use the other rook to cut off the sixth rank."
+      "Gunakan pola tangga ke arah tepi kanan: mulai dengan Rf2+, lalu Rg3+ dan Rh2#.",
+      "Climb the ladder toward the h-file edge: start with Rf2+, then Rg3+ and Rh2#."
     ],
     "explanation": [
-      "Ra5+ Kh6 Rb6+ Kg7 Ra7+ Kg8 Rb8# menunjukkan pola tangga: satu benteng menutup baris pelarian, yang lain memberi skak. Ini satu jalur contoh dari beberapa balasan raja.",
-      "Ra5+ Kh6 Rb6+ Kg7 Ra7+ Kg8 Rb8# demonstrates the ladder: one rook closes an escape rank while the other checks. This is one illustrative line among several king replies."
+      "Rf2+, Rg3+, dan Rh2# menggiring raja lawan lajur demi lajur hingga terkunci di tepi h.",
+      "Rf2+, Rg3+, and Rh2# drive the enemy king file by file until mated on the h-edge."
     ],
     "theory": [
       [
@@ -971,6 +2258,71 @@
         "Terus perkecil ruang sampai raja mencapai tepi papan.",
         "Keep shrinking the space until the king reaches an edge."
       ]
+    ],
+    "initialFen": "8/6k1/8/8/8/1R6/R7/6K1 b - - 0 1",
+    "setupMove": "Kf7",
+    "variations": [
+      {
+        "id": "ladder-mate-v1",
+        "initialFen": "8/6k1/8/8/8/1R6/R7/6K1 b - - 0 1",
+        "setupMove": "Kf7",
+        "fen": "8/5k2/8/8/8/1R6/R7/6K1 w - - 1 2",
+        "solution": [
+          "Rf2+",
+          "Kg7",
+          "Rg3+",
+          "Kh7",
+          "Rh2#"
+        ],
+        "hint": [
+          "Gunakan pola tangga ke arah tepi kanan: mulai dengan Rf2+, lalu Rg3+ dan Rh2#.",
+          "Climb the ladder toward the h-file edge: start with Rf2+, then Rg3+ and Rh2#."
+        ],
+        "explanation": [
+          "Rf2+, Rg3+, dan Rh2# menggiring raja lawan lajur demi lajur hingga terkunci di tepi h.",
+          "Rf2+, Rg3+, and Rh2# drive the enemy king file by file until mated on the h-edge."
+        ]
+      },
+      {
+        "id": "ladder-mate-v2",
+        "initialFen": "8/4k3/R7/8/8/8/7R/6K1 b - - 0 1",
+        "setupMove": "Kd7",
+        "fen": "8/3k4/R7/8/8/8/7R/6K1 w - - 1 2",
+        "solution": [
+          "Rh7+",
+          "Kc8",
+          "Ra8#"
+        ],
+        "hint": [
+          "Benteng a6 sudah memotong baris keenam; gunakan benteng jauh dengan Rh7+ lalu Ra8#.",
+          "The a6 rook cuts off the sixth rank; check from the far wing with Rh7+ and finish with Ra8#."
+        ],
+        "explanation": [
+          "Rh7+ menjaga jarak aman dari raja lawan dan memaksanya ke baris terakhir untuk Ra8#.",
+          "Rh7+ checks from a safe distance so the king cannot approach, driving it onto the back rank for Ra8#."
+        ]
+      },
+      {
+        "id": "ladder-mate-v3",
+        "initialFen": "6k1/7r/6r1/8/8/8/3K4/8 w - - 0 1",
+        "setupMove": "Kc2",
+        "fen": "6k1/7r/6r1/8/8/8/2K5/8 b - - 1 1",
+        "solution": [
+          "Rc6+",
+          "Kb2",
+          "Rb7+",
+          "Ka2",
+          "Ra6#"
+        ],
+        "hint": [
+          "Giring raja putih ke tepi lajur a dengan Rc6+, Rb7+, lalu Ra6#.",
+          "Drive White’s king to the a-file edge with Rc6+, Rb7+, and Ra6#."
+        ],
+        "explanation": [
+          "Kedua benteng hitam bekerja bergantian menutup lajur c, b, dan menyudahi skakmat di lajur a.",
+          "Black’s rooks alternate cutting off the c- and b-files before mating on the a-file."
+        ]
+      }
     ]
   },
   {
@@ -978,9 +2330,9 @@
     "category": "Endgame",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "8/4k3/2p5/8/2P5/3K4/8/8 w - - 0 1",
+    "fen": "8/8/2p1k3/8/2P5/8/3K4/8 w - - 1 2",
     "solution": [
-      "Ke4"
+      "Ke3"
     ],
     "title": [
       "Aktifkan raja di endgame",
@@ -991,12 +2343,12 @@
       "Approach the center when mating threats have diminished."
     ],
     "hint": [
-      "Raja d3 dapat maju ke e4 dengan aman.",
-      "The d3 king can safely advance to e4."
+      "Bawa raja putih dari d2 ke e3 agar aktif mengimbangi kemajuan raja hitam di pusat.",
+      "Bring White’s king from d2 to e3 to match Black’s central king activity."
     ],
     "explanation": [
-      "Ke4 meningkatkan jangkauan raja. Dalam endgame, raja membantu menyerang pion dan mendukung pion sendiri.",
-      "Ke4 improves the king’s reach. In endgames, kings help attack pawns and support their own."
+      "Ke3 memusatkan raja putih di endgame sehingga lawan tidak bisa menyusup ke wilayah pion putih.",
+      "Ke3 centralizes White’s king in the endgame to prevent Black’s king from invading."
     ],
     "theory": [
       [
@@ -1011,6 +2363,61 @@
         "Raja tidak boleh mendekati raja lawan sampai berdampingan.",
         "Kings must never become adjacent."
       ]
+    ],
+    "initialFen": "8/3k4/2p5/8/2P5/8/3K4/8 b - - 0 1",
+    "setupMove": "Ke6",
+    "variations": [
+      {
+        "id": "active-king-v1",
+        "initialFen": "8/3k4/2p5/8/2P5/8/3K4/8 b - - 0 1",
+        "setupMove": "Ke6",
+        "fen": "8/8/2p1k3/8/2P5/8/3K4/8 w - - 1 2",
+        "solution": [
+          "Ke3"
+        ],
+        "hint": [
+          "Bawa raja putih dari d2 ke e3 agar aktif mengimbangi kemajuan raja hitam di pusat.",
+          "Bring White’s king from d2 to e3 to match Black’s central king activity."
+        ],
+        "explanation": [
+          "Ke3 memusatkan raja putih di endgame sehingga lawan tidak bisa menyusup ke wilayah pion putih.",
+          "Ke3 centralizes White’s king in the endgame to prevent Black’s king from invading."
+        ]
+      },
+      {
+        "id": "active-king-v2",
+        "initialFen": "8/8/1p2k3/8/8/4K3/5P2/8 b - - 0 1",
+        "setupMove": "Kd5",
+        "fen": "8/8/1p6/3k4/8/4K3/5P2/8 w - - 1 2",
+        "solution": [
+          "Kd3"
+        ],
+        "hint": [
+          "Hadang jalur masuk raja hitam ke sayap menteri dengan Kd3.",
+          "Step to d3 to shoulder Black’s king out of invading your position."
+        ],
+        "explanation": [
+          "Kd3 menjaga oposisi aktif dan menghalangi raja hitam menembus baris kedua.",
+          "Kd3 keeps an active central king and blocks Black’s king from penetrating."
+        ]
+      },
+      {
+        "id": "active-king-v3",
+        "initialFen": "8/4k3/5p2/8/5P2/8/4K3/8 w - - 0 1",
+        "setupMove": "Kd3",
+        "fen": "8/4k3/5p2/8/5P2/3K4/8/8 b - - 1 1",
+        "solution": [
+          "Kd6"
+        ],
+        "hint": [
+          "Aktifkan raja hitam ke pusat dengan Kd6 untuk menghadang raja putih.",
+          "Activate Black’s king into the center with Kd6 to confront White’s king."
+        ],
+        "explanation": [
+          "Kd6 menjaga keseimbangan ruang di pusat sehingga raja putih tidak dapat menembus c5 atau e5.",
+          "Kd6 contests central space and prevents White’s king from invading c5 or e5."
+        ]
+      }
     ]
   },
   {
@@ -1018,9 +2425,9 @@
     "category": "Endgame",
     "level": "Menengah",
     "minutes": 5,
-    "fen": "8/7p/4k3/8/3K4/4P3/8/8 w - - 0 1",
+    "fen": "8/4k3/8/3K4/4P3/8/8/8 w - - 1 2",
     "solution": [
-      "Ke4"
+      "Ke5"
     ],
     "title": [
       "Ambil oposisi",
@@ -1031,12 +2438,12 @@
       "Face the kings with one empty square between them."
     ],
     "hint": [
-      "Ke4 menempatkan kedua raja di lajur e.",
-      "Ke4 places both kings on the e-file."
+      "Maju ke depan pionmu dengan Ke5 untuk merebut oposisi langsung menghadapi raja e7.",
+      "Step in front of your pawn with Ke5 to seize direct opposition against the e7 king."
     ],
     "explanation": [
-      "Setelah Ke4, giliran hitam dengan kedua raja berhadapan. Oposisi membantu memperebutkan akses, tetapi hasil akhir tetap bergantung pada posisi pion.",
-      "After Ke4, Black moves with the kings facing each other. Opposition helps contest access, but the result still depends on the pawns."
+      "Ke5 merebut oposisi di depan pion sendiri, memaksa raja hitam memberi jalan ke d7 atau f7 sehingga putih menang.",
+      "Ke5 takes direct opposition in front of the pawn, forcing Black’s king aside to secure a winning key square."
     ],
     "theory": [
       [
@@ -1051,6 +2458,61 @@
         "Jangan menyimpulkan menang hanya karena memiliki oposisi.",
         "Do not assume opposition alone guarantees a win."
       ]
+    ],
+    "initialFen": "8/5k2/8/3K4/4P3/8/8/8 b - - 0 1",
+    "setupMove": "Ke7",
+    "variations": [
+      {
+        "id": "opposition-v1",
+        "initialFen": "8/5k2/8/3K4/4P3/8/8/8 b - - 0 1",
+        "setupMove": "Ke7",
+        "fen": "8/4k3/8/3K4/4P3/8/8/8 w - - 1 2",
+        "solution": [
+          "Ke5"
+        ],
+        "hint": [
+          "Maju ke depan pionmu dengan Ke5 untuk merebut oposisi langsung menghadapi raja e7.",
+          "Step in front of your pawn with Ke5 to seize direct opposition against the e7 king."
+        ],
+        "explanation": [
+          "Ke5 merebut oposisi di depan pion sendiri, memaksa raja hitam memberi jalan ke d7 atau f7 sehingga putih menang.",
+          "Ke5 takes direct opposition in front of the pawn, forcing Black’s king aside to secure a winning key square."
+        ]
+      },
+      {
+        "id": "opposition-v2",
+        "initialFen": "3k4/8/8/1K6/2P5/8/8/8 b - - 0 1",
+        "setupMove": "Kc7",
+        "fen": "8/2k5/8/1K6/2P5/8/8/8 w - - 1 2",
+        "solution": [
+          "Kc5"
+        ],
+        "hint": [
+          "Hadapkan raja putih langsung ke raja c7 dengan Kc5 untuk menguasai petak kunci.",
+          "Step directly opposite the c7 king with Kc5 to claim the key squares."
+        ],
+        "explanation": [
+          "Kc5 mengambil oposisi langsung di depan pion c4 sehingga raja hitam terpaksa menyingkir.",
+          "Kc5 seizes direct opposition ahead of the c4 pawn, forcing Black’s king to yield ground."
+        ]
+      },
+      {
+        "id": "opposition-v3",
+        "initialFen": "8/8/5k2/8/3K4/4P3/8/8 w - - 0 1",
+        "setupMove": "Ke4",
+        "fen": "8/8/5k2/8/4K3/4P3/8/8 b - - 1 1",
+        "solution": [
+          "Ke6"
+        ],
+        "hint": [
+          "Gunakan oposisi bertahan: hadang raja putih dengan Ke6 untuk menyelamatkan remis.",
+          "Use defensive opposition: step in front of White’s king with Ke6 to hold the draw."
+        ],
+        "explanation": [
+          "Ke6 mengambil oposisi bertahan sehingga raja putih tidak pernah bisa mendahului pionnya untuk menang.",
+          "Ke6 claims defensive opposition, preventing White’s king from ever getting ahead of its pawn."
+        ]
+      }
     ]
   },
   {
@@ -1058,7 +2520,7 @@
     "category": "Endgame",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "k7/p7/8/4P3/8/8/8/6K1 w - - 0 1",
+    "fen": "8/p1k5/5K2/4P3/8/8/8/8 w - - 1 2",
     "solution": [
       "e6"
     ],
@@ -1071,12 +2533,12 @@
       "Recognize a pawn with no enemy pawn blocking its file or adjacent files."
     ],
     "hint": [
-      "Pion e5 dapat maju ke e6 tanpa lawan pion di lajur d, e, atau f.",
-      "The e5 pawn can advance to e6 with no enemy pawn on d, e, or f."
+      "Pion bebas e5 dikawal raja f6; dorong ke e6 menuju promosi.",
+      "Your passed e5 pawn is escorted by the f6 king; push e6 toward promotion."
     ],
     "explanation": [
-      "e6 mendekatkan pion bebas ke promosi. Pion bebas tetap dapat dihentikan oleh raja atau buah lawan.",
-      "e6 brings the passed pawn closer to promotion. A passed pawn can still be stopped by a king or piece."
+      "e6 melaju dengan kawalan langsung raja putih menuju promosi di e8.",
+      "e6 marches forward under the White king’s escort toward promotion on e8."
     ],
     "theory": [
       [
@@ -1091,6 +2553,61 @@
         "Hitung perlombaan promosi sebelum mendorong otomatis.",
         "Calculate promotion races instead of pushing automatically."
       ]
+    ],
+    "initialFen": "1k6/p7/5K2/4P3/8/8/8/8 b - - 0 1",
+    "setupMove": "Kc7",
+    "variations": [
+      {
+        "id": "passed-pawn-v1",
+        "initialFen": "1k6/p7/5K2/4P3/8/8/8/8 b - - 0 1",
+        "setupMove": "Kc7",
+        "fen": "8/p1k5/5K2/4P3/8/8/8/8 w - - 1 2",
+        "solution": [
+          "e6"
+        ],
+        "hint": [
+          "Pion bebas e5 dikawal raja f6; dorong ke e6 menuju promosi.",
+          "Your passed e5 pawn is escorted by the f6 king; push e6 toward promotion."
+        ],
+        "explanation": [
+          "e6 melaju dengan kawalan langsung raja putih menuju promosi di e8.",
+          "e6 marches forward under the White king’s escort toward promotion on e8."
+        ]
+      },
+      {
+        "id": "passed-pawn-v2",
+        "initialFen": "6k1/5p1p/8/1P6/8/8/5PPP/6K1 b - - 0 1",
+        "setupMove": "Kf8",
+        "fen": "5k2/5p1p/8/1P6/8/8/5PPP/6K1 w - - 1 2",
+        "solution": [
+          "b6"
+        ],
+        "hint": [
+          "Pion bebas luar b5 menarik raja hitam menjauh dari sayap raja; majukan ke b6.",
+          "Your outside b5 passed pawn drags Black’s king away; advance it to b6."
+        ],
+        "explanation": [
+          "b6 memaksa raja hitam menghabiskan tempo mengejar pion di sayap menteri.",
+          "b6 forces Black’s king to march all the way to the queenside to stop promotion."
+        ]
+      },
+      {
+        "id": "passed-pawn-v3",
+        "initialFen": "6k1/8/8/8/3p4/8/7P/6K1 w - - 0 1",
+        "setupMove": "Kf2",
+        "fen": "6k1/8/8/8/3p4/8/5K1P/8 b - - 1 1",
+        "solution": [
+          "d3"
+        ],
+        "hint": [
+          "Dorong pion bebas hitam d4 ke d3 menuju baris pertama.",
+          "Push Black’s passed d4 pawn forward to d3 toward promotion."
+        ],
+        "explanation": [
+          "d3 memaksa raja putih mundur bertahan sambil mempercepat ancaman promosi hitam.",
+          "d3 forces White’s king onto the defensive as Black’s passed pawn nears the first rank."
+        ]
+      }
     ]
   },
   {
@@ -1098,15 +2615,13 @@
     "category": "Endgame",
     "level": "Menengah",
     "minutes": 5,
-    "fen": "6k1/8/8/p3K3/8/8/8/8 w - - 0 1",
+    "fen": "6k1/8/8/p3K3/8/8/7P/8 w - - 0 2",
     "solution": [
-      "Kd5",
+      "Kd4",
       "a4",
-      "Kc4",
+      "Kc3",
       "a3",
-      "Kb3",
-      "a2",
-      "Kxa2"
+      "Kb3"
     ],
     "title": [
       "Aturan kotak pion",
@@ -1117,12 +2632,12 @@
       "Catch a pawn before it promotes."
     ],
     "hint": [
-      "Masuk ke kotak pion lewat Kd5, lalu dekati lajur a.",
-      "Enter the pawn’s square with Kd5, then approach the a-file."
+      "Masuk ke dalam kotak pion a5 dengan Kd4 lalu kejar diagonal menuju lajur a.",
+      "Step inside the a5 pawn’s square with Kd4 and chase diagonally toward the a-file."
     ],
     "explanation": [
-      "Kd5 memasuki kotak pion a5. Pada jalur a4 Kc4 a3 Kb3 a2 Kxa2, raja tiba tepat waktu.",
-      "Kd5 enters the a5 pawn’s square. In a4 Kc4 a3 Kb3 a2 Kxa2, the king arrives in time."
+      "Kd4 memasuki kotak pion a5–a1 tepat waktu sehingga raja putih berhasil menghentikan pion bebas.",
+      "Kd4 enters the a5–a1 promotion square just in time to catch and stop Black’s passed pawn."
     ],
     "theory": [
       [
@@ -1137,6 +2652,69 @@
         "Giliran melangkah, langkah dua petak awal, dan penghalang dapat mengubah perhitungan.",
         "The side to move, initial two-square pushes, and obstacles can change the calculation."
       ]
+    ],
+    "initialFen": "6k1/p7/8/4K3/8/8/7P/8 b - - 0 1",
+    "setupMove": "a5",
+    "variations": [
+      {
+        "id": "pawn-square-v1",
+        "initialFen": "6k1/p7/8/4K3/8/8/7P/8 b - - 0 1",
+        "setupMove": "a5",
+        "fen": "6k1/8/8/p3K3/8/8/7P/8 w - - 0 2",
+        "solution": [
+          "Kd4",
+          "a4",
+          "Kc3",
+          "a3",
+          "Kb3"
+        ],
+        "hint": [
+          "Masuk ke dalam kotak pion a5 dengan Kd4 lalu kejar diagonal menuju lajur a.",
+          "Step inside the a5 pawn’s square with Kd4 and chase diagonally toward the a-file."
+        ],
+        "explanation": [
+          "Kd4 memasuki kotak pion a5–a1 tepat waktu sehingga raja putih berhasil menghentikan pion bebas.",
+          "Kd4 enters the a5–a1 promotion square just in time to catch and stop Black’s passed pawn."
+        ]
+      },
+      {
+        "id": "pawn-square-v2",
+        "initialFen": "8/7p/6k1/8/3K4/8/8/8 b - - 0 1",
+        "setupMove": "h5",
+        "fen": "8/8/6k1/7p/3K4/8/8/8 w - - 0 2",
+        "solution": [
+          "Ke4",
+          "h4",
+          "Kf3"
+        ],
+        "hint": [
+          "Pion hitam melaju ke h5; masuk ke kotak promosinya dengan Ke4 lalu Kf3 untuk menahan remis.",
+          "Black pushed h5; enter its promotion square with Ke4 and Kf3 to catch it."
+        ],
+        "explanation": [
+          "Ke4 diikuti Kf3 membawa raja putih tepat waktu ke dalam kotak pion h5 untuk menyelamatkan permainan.",
+          "Ke4 followed by Kf3 brings White’s king inside the h-pawn’s square in time to hold the draw."
+        ]
+      },
+      {
+        "id": "pawn-square-v3",
+        "initialFen": "8/7p/8/8/3k4/8/P7/6K1 w - - 0 1",
+        "setupMove": "a4",
+        "fen": "8/7p/8/8/P2k4/8/8/6K1 b - - 0 1",
+        "solution": [
+          "Kc4",
+          "a5",
+          "Kb5"
+        ],
+        "hint": [
+          "Kejar pion putih a4 dengan masuk ke kotaknya melalui Kc4 lalu Kb5.",
+          "Catch White’s a4 pawn by stepping into its square with Kc4 and Kb5."
+        ],
+        "explanation": [
+          "Kc4 dan Kb5 menempatkan raja hitam tepat di depan jalur pion a sebelum mencapai a8.",
+          "Kc4 and Kb5 place Black’s king squarely inside the pawn’s path to stop promotion."
+        ]
+      }
     ]
   },
   {
@@ -1144,7 +2722,7 @@
     "category": "Endgame",
     "level": "Menengah",
     "minutes": 5,
-    "fen": "6k1/7p/8/P7/8/8/8/1R4K1 w - - 0 1",
+    "fen": "r5k1/5pp1/7p/P7/8/7P/5PP1/1R4K1 w - - 1 2",
     "solution": [
       "Ra1"
     ],
@@ -1157,12 +2735,12 @@
       "Support a passed pawn from behind."
     ],
     "hint": [
-      "Benteng b1 pindah ke a1 di belakang pion a5.",
-      "Move the b1 rook to a1 behind the a5 pawn."
+      "Hitam menyerang pion bebas a5 dari depan; lindungi dari belakang dengan Ra1.",
+      "Black just attacked your passed a5 pawn; back it up from behind with Ra1."
     ],
     "explanation": [
-      "Ra1 mendukung pion dari belakang: saat pion maju, jangkauan benteng ikut bertambah. Ini pedoman praktis, bukan aturan tanpa pengecualian.",
-      "Ra1 supports the pawn from behind: as the pawn advances, the rook’s range increases. This is a practical guideline, not an exceptionless rule."
+      "Ra1 mengikuti prinsip Tarrasch: mendukung pion bebas dari belakang agar tetap aman untuk maju.",
+      "Ra1 applies Tarrasch’s rule: defending and backing the passed pawn from behind."
     ],
     "theory": [
       [
@@ -1177,6 +2755,61 @@
         "Periksa skak dan keselamatan raja sebelum memindahkan benteng.",
         "Check available checks and king safety before relocating a rook."
       ]
+    ],
+    "initialFen": "4r1k1/5pp1/7p/P7/8/7P/5PP1/1R4K1 b - - 0 1",
+    "setupMove": "Ra8",
+    "variations": [
+      {
+        "id": "rook-behind-pawn-v1",
+        "initialFen": "4r1k1/5pp1/7p/P7/8/7P/5PP1/1R4K1 b - - 0 1",
+        "setupMove": "Ra8",
+        "fen": "r5k1/5pp1/7p/P7/8/7P/5PP1/1R4K1 w - - 1 2",
+        "solution": [
+          "Ra1"
+        ],
+        "hint": [
+          "Hitam menyerang pion bebas a5 dari depan; lindungi dari belakang dengan Ra1.",
+          "Black just attacked your passed a5 pawn; back it up from behind with Ra1."
+        ],
+        "explanation": [
+          "Ra1 mengikuti prinsip Tarrasch: mendukung pion bebas dari belakang agar tetap aman untuk maju.",
+          "Ra1 applies Tarrasch’s rule: defending and backing the passed pawn from behind."
+        ]
+      },
+      {
+        "id": "rook-behind-pawn-v2",
+        "initialFen": "6k1/r4pp1/7p/8/p2PP3/5P1P/6P1/2R3K1 b - - 0 1",
+        "setupMove": "Kf8",
+        "fen": "5k2/r4pp1/7p/8/p2PP3/5P1P/6P1/2R3K1 w - - 1 2",
+        "solution": [
+          "Ra1"
+        ],
+        "hint": [
+          "Aturan Tarrasch juga berlaku saat bertahan: letakkan benteng di belakang pion bebas lawan dengan Ra1.",
+          "Tarrasch’s rule works on defense too: get behind the enemy passed pawn with Ra1."
+        ],
+        "explanation": [
+          "Ra1 menekan pion a4 dari belakang dan mengikat benteng lawan bertahan pasif di depannya.",
+          "Ra1 attacks the a4 pawn from behind while tying Black’s rook down passively in front of it."
+        ]
+      },
+      {
+        "id": "rook-behind-pawn-v3",
+        "initialFen": "1r4k1/5pp1/7p/8/p7/7P/5PP1/4R1K1 w - - 0 1",
+        "setupMove": "Re4",
+        "fen": "1r4k1/5pp1/7p/8/p3R3/7P/5PP1/6K1 b - - 1 1",
+        "solution": [
+          "Ra8"
+        ],
+        "hint": [
+          "Putih baru saja mengancam pion bebas a4; lindungi dari belakang dengan Ra8.",
+          "White just attacked Black’s passed a4 pawn; support it from behind with Ra8."
+        ],
+        "explanation": [
+          "Ra8 melindungi pion bebas a4 dari belakang sambil menyiapkan dorongan a3–a2.",
+          "Ra8 defends the passed a4 pawn from behind while preparing its march down the a-file."
+        ]
+      }
     ]
   },
   {
@@ -1184,7 +2817,7 @@
     "category": "Endgame",
     "level": "Menengah",
     "minutes": 5,
-    "fen": "8/k1P5/2K5/8/8/8/8/8 w - - 0 1",
+    "fen": "8/k1P5/2K5/8/8/8/8/8 w - - 1 2",
     "solution": [
       "c8=R"
     ],
@@ -1197,12 +2830,12 @@
       "Choose a rook so the opponent still has a legal move."
     ],
     "hint": [
-      "c8=Q membuat stalemate. Pilih benteng dengan c8=R.",
-      "c8=Q is stalemate. Choose c8=R instead."
+      "Hati-hati! c8=Q akan membuat raja hitam di a7 stalemate; pilih promosi benteng (c8=R).",
+      "Careful! c8=Q would stalemate Black’s a7 king; underpromote to a rook with c8=R."
     ],
     "explanation": [
-      "Menteri c8 akan menutup semua petak raja a7 tanpa memberi skak. Benteng c8 membiarkan a6 tersedia, sehingga permainan berlanjut.",
-      "A queen on c8 would cover every a7 king exit without checking. A rook on c8 leaves a6 available, so play continues."
+      "c8=R menghindari jebakan stalemate karena membiarkan petak a6 tetap legal bagi raja hitam, lalu putih menang mudah.",
+      "c8=R sidesteps the stalemate trap by leaving a6 open for Black’s king, securing an easy win."
     ],
     "theory": [
       [
@@ -1217,6 +2850,61 @@
         "Promosi boleh menjadi menteri, benteng, gajah, atau kuda; bukan raja.",
         "Promotion choices are queen, rook, bishop, or knight, never a king."
       ]
+    ],
+    "initialFen": "1k6/2P5/2K5/8/8/8/8/8 b - - 0 1",
+    "setupMove": "Ka7",
+    "variations": [
+      {
+        "id": "avoid-stalemate-v1",
+        "initialFen": "1k6/2P5/2K5/8/8/8/8/8 b - - 0 1",
+        "setupMove": "Ka7",
+        "fen": "8/k1P5/2K5/8/8/8/8/8 w - - 1 2",
+        "solution": [
+          "c8=R"
+        ],
+        "hint": [
+          "Hati-hati! c8=Q akan membuat raja hitam di a7 stalemate; pilih promosi benteng (c8=R).",
+          "Careful! c8=Q would stalemate Black’s a7 king; underpromote to a rook with c8=R."
+        ],
+        "explanation": [
+          "c8=R menghindari jebakan stalemate karena membiarkan petak a6 tetap legal bagi raja hitam, lalu putih menang mudah.",
+          "c8=R sidesteps the stalemate trap by leaving a6 open for Black’s king, securing an easy win."
+        ]
+      },
+      {
+        "id": "avoid-stalemate-v2",
+        "initialFen": "6k1/5P2/5K2/8/8/8/8/8 b - - 0 1",
+        "setupMove": "Kh7",
+        "fen": "8/5P1k/5K2/8/8/8/8/8 w - - 1 2",
+        "solution": [
+          "f8=R"
+        ],
+        "hint": [
+          "f8=Q akan mengunci semua petak raja h7 tanpa skak (stalemate); pilih f8=R.",
+          "f8=Q would stalemate the h7 king; underpromote to a rook with f8=R."
+        ],
+        "explanation": [
+          "f8=R membiarkan petak h6 terbuka sehingga hitam wajib melangkah Kh6 lalu terkena Rh8#.",
+          "f8=R leaves h6 available so Black must play Kh6 and walk straight into Rh8#."
+        ]
+      },
+      {
+        "id": "avoid-stalemate-v3",
+        "initialFen": "8/8/8/8/8/2k5/2p5/1K6 w - - 0 1",
+        "setupMove": "Ka2",
+        "fen": "8/8/8/8/8/2k5/K1p5/8 b - - 1 1",
+        "solution": [
+          "c1=R"
+        ],
+        "hint": [
+          "Putih menjebak stalemate di a2! Hindari c1=Q dan pilih promosi benteng c1=R.",
+          "White set a stalemate trap on a2! Avoid c1=Q and underpromote with c1=R."
+        ],
+        "explanation": [
+          "c1=R menghindari stalemate dan memaksa Ka3 yang langsung diselesaikan dengan Ra1#.",
+          "c1=R avoids stalemate and forces Ka3, winning immediately with Ra1#."
+        ]
+      }
     ]
   },
   {
@@ -1224,7 +2912,7 @@
     "category": "Aturan khusus",
     "level": "Pemula",
     "minutes": 3,
-    "fen": "6k1/7p/8/8/8/8/P7/R3K3 w Q - 0 1",
+    "fen": "r3kb1r/pppqpppp/2n2n2/3p1b2/3P1B2/2N1P3/PPPQ1PPP/R3KBNR w KQkq - 4 5",
     "solution": [
       "O-O-O"
     ],
@@ -1237,12 +2925,12 @@
       "Learn the king and rook moves on the queenside."
     ],
     "hint": [
-      "Klik raja e1 lalu c1 untuk O-O-O.",
-      "Select the e1 king, then c1, for O-O-O."
+      "Petak b1, c1, dan d1 sudah kosong; klik raja e1 ke c1 untuk rokade panjang O-O-O.",
+      "b1, c1, and d1 are clear; move the e1 king to c1 for queenside castling (O-O-O)."
     ],
     "explanation": [
-      "O-O-O memindahkan raja e1 ke c1 dan benteng a1 ke d1. Petak b1 harus kosong, tetapi tidak harus bebas serangan karena raja tidak melewatinya.",
-      "O-O-O moves the e1 king to c1 and the a1 rook to d1. b1 must be empty, but need not be unattacked because the king does not cross it."
+      "O-O-O mengamankan raja di c1 dan langsung menempatkan benteng a1 di lajur pusat d1.",
+      "O-O-O tucks the king onto c1 and immediately centralizes the a1 rook on d1."
     ],
     "theory": [
       [
@@ -1257,6 +2945,61 @@
         "Raja tidak boleh skak, melewati skak, atau berakhir dalam skak.",
         "The king cannot start in, cross through, or finish in check."
       ]
+    ],
+    "initialFen": "r3kbnr/pppqpppp/2n5/3p1b2/3P1B2/2N1P3/PPPQ1PPP/R3KBNR b KQkq - 3 4",
+    "setupMove": "Nf6",
+    "variations": [
+      {
+        "id": "long-castle-v1",
+        "initialFen": "r3kbnr/pppqpppp/2n5/3p1b2/3P1B2/2N1P3/PPPQ1PPP/R3KBNR b KQkq - 3 4",
+        "setupMove": "Nf6",
+        "fen": "r3kb1r/pppqpppp/2n2n2/3p1b2/3P1B2/2N1P3/PPPQ1PPP/R3KBNR w KQkq - 4 5",
+        "solution": [
+          "O-O-O"
+        ],
+        "hint": [
+          "Petak b1, c1, dan d1 sudah kosong; klik raja e1 ke c1 untuk rokade panjang O-O-O.",
+          "b1, c1, and d1 are clear; move the e1 king to c1 for queenside castling (O-O-O)."
+        ],
+        "explanation": [
+          "O-O-O mengamankan raja di c1 dan langsung menempatkan benteng a1 di lajur pusat d1.",
+          "O-O-O tucks the king onto c1 and immediately centralizes the a1 rook on d1."
+        ]
+      },
+      {
+        "id": "long-castle-v2",
+        "initialFen": "r3kb1r/pppq1ppp/2np1n2/4p1B1/4P3/2NP1N2/PPPQ1PPP/R3K2R b KQkq - 3 7",
+        "setupMove": "Be7",
+        "fen": "r3k2r/pppqbppp/2np1n2/4p1B1/4P3/2NP1N2/PPPQ1PPP/R3K2R w KQkq - 4 8",
+        "solution": [
+          "O-O-O"
+        ],
+        "hint": [
+          "Amankan raja putih ke sayap menteri sekaligus aktifkan benteng ke lajur d dengan O-O-O.",
+          "Castle queenside (O-O-O) to shelter White’s king and activate the rook on d1."
+        ],
+        "explanation": [
+          "O-O-O menyatukan kedua benteng putih dan menempatkan benteng di belakang menteri pada lajur d.",
+          "O-O-O connects White’s rooks and aligns the d1 rook behind the queen on the d-file."
+        ]
+      },
+      {
+        "id": "long-castle-v3",
+        "initialFen": "r3k2r/1ppqbppp/p1npbn2/4p3/4P3/2NPBN2/PPPQBPPP/2KR3R w kq - 0 9",
+        "setupMove": "Kb1",
+        "fen": "r3k2r/1ppqbppp/p1npbn2/4p3/4P3/2NPBN2/PPPQBPPP/1K1R3R b kq - 1 9",
+        "solution": [
+          "O-O-O"
+        ],
+        "hint": [
+          "Lakukan rokade panjang O-O-O untuk hitam agar raja ke c8 dan benteng ke d8.",
+          "Castle queenside (O-O-O) for Black, moving the king to c8 and rook to d8."
+        ],
+        "explanation": [
+          "O-O-O membawa raja hitam ke sayap menteri sekaligus mengaktifkan benteng di lajur d8.",
+          "O-O-O brings Black’s king to safety on c8 while activating the rook on d8."
+        ]
+      }
     ]
   }
 ]

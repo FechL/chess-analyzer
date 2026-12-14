@@ -31,7 +31,7 @@ describe("Academy lesson workspace", () => {
     expect(initialHtml).toContain('class="academy-theory-details" hidden=""');
     expect(initialHtml).toContain("Prev Lesson");
     expect(initialHtml.indexOf("Prev Lesson")).toBeLessThan(
-      initialHtml.indexOf("Repeat Lesson"),
+      initialHtml.indexOf("Repeat"),
     );
     expect(initialHtml).toContain("Next Variation");
     expect(initialHtml).toContain("Opponent&#x27;s turn");
@@ -60,7 +60,7 @@ describe("Academy lesson workspace", () => {
     );
     expect(guidedHtml).toContain('class="board-arrow"');
     expect(guidedHtml).toMatch(/Ideas to take away\./i);
-    expect(guidedHtml).toContain("Repeat Lesson");
+    expect(guidedHtml).toContain(">Repeat</button>");
 
     // Subsequent variations (Variation 2 & 3) do NOT show the assistance arrow.
     const unassistedV2 = renderToStaticMarkup(
@@ -89,7 +89,7 @@ describe("Academy lesson workspace", () => {
     expect(unassistedV2).toContain("Variation 2 of 3");
     expect(unassistedV2).toContain("Prev Variation");
     expect(unassistedV2.indexOf("Prev Variation")).toBeLessThan(
-      unassistedV2.indexOf("Repeat Lesson"),
+      unassistedV2.indexOf("Repeat"),
     );
     expect(unassistedV3).not.toContain('class="board-arrow"');
     expect(unassistedV3).toContain("Variation 3 of 3");

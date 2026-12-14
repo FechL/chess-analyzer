@@ -490,7 +490,7 @@ const LEGACY_LESSONS: Exercise[] = [
     category: "Taktik",
     level: "Lanjutan",
     minutes: 6,
-    description: "Temukan kombinasi penutup Opera Game.",
+    description: "Korbankan menteri untuk membuka kombinasi skakmat paksa.",
     fen: "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
     solution: ["Qb8+", "Nxb8", "Rd8#"],
     hint: "Korbankan menteri di b8 agar kuda meninggalkan d7.",

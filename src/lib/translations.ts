@@ -828,8 +828,8 @@ export const ENGLISH: Record<string, string> = {
   "Berikan petak pelarian kepada raja bila pertahanan membutuhkannya.":
     "Give your king an escape square when the defense needs one.",
   "Seni pengorbanan Morphy": "Morphy's art of sacrifice",
-  "Temukan kombinasi penutup Opera Game.":
-    "Find the finishing combination from the Opera Game.",
+  "Korbankan menteri untuk membuka kombinasi skakmat paksa.":
+    "Sacrifice the queen to unleash a forced checkmate combination.",
   "Korbankan menteri di b8 agar kuda meninggalkan d7.":
     "Sacrifice the queen on b8 to lure the knight away from d7.",
   "Qb8+ memaksa Nxb8, lalu Rd8#. Semua buah aktif putih bekerja bersama untuk menutup petak raja.":

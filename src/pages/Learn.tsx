@@ -1,5 +1,6 @@
 import { NotationMove, NotationText } from "../components/Notation";
 import { useDesktopBoardSize } from "../hooks/useDesktopBoardSize";
+import { isAcceptableAcademyMove } from "../lib/academy-validation";
 import { openingLines } from "../lib/opening-training";
 import type { OpeningProgress } from "../lib/opening-training";
 import Title from "../components/Title";
@@ -444,6 +445,9 @@ export function AcademyStudy({
         startTraining
         showAssistance={showAssistance}
         initialStep={initialStep}
+        acceptMove={(before, move, after) =>
+          isAcceptableAcademyMove(lesson.id, before, move, after)
+        }
         enableShortcuts={settings.enableShortcuts}
         onComplete={() => {
           const nextSolved = [...new Set([...solvedVariations, variationIndex])];
@@ -1385,6 +1389,7 @@ export function LineTrainer({
   startTraining = false,
   showAssistance = true,
   initialStep = 0,
+  acceptMove,
   puzzleMode = false,
   started = true,
   paused = false,
@@ -1417,6 +1422,11 @@ export function LineTrainer({
   startTraining?: boolean;
   showAssistance?: boolean;
   initialStep?: number;
+  acceptMove?: (
+    before: Chess,
+    move: ReturnType<Chess["move"]>,
+    after: Chess,
+  ) => boolean;
   puzzleMode?: boolean;
   started?: boolean;
   paused?: boolean;
@@ -1447,6 +1457,11 @@ export function LineTrainer({
   const hintUsed = useRef(false);
   const [revealed, setRevealed] = useState(false);
   const [alternateFen, setAlternateFen] = useState<string>();
+  const [alternateMove, setAlternateMove] = useState<{
+    from: string;
+    to: string;
+    san: string;
+  }>();
   const [flipped, setFlipped] = useState(false);
   const [premoves, setPremoves] = useState<Premove[]>([]);
   const [moveFeedback, setMoveFeedback] = useState<PuzzleMoveFeedback>({
@@ -1475,7 +1490,10 @@ export function LineTrainer({
     chess.turn() !== color &&
     (!puzzleMode || (started && !paused));
   const awaitingSetupMove = (puzzleMode || !!workspace) && isOpponent && step === 0;
-  const last = chess.history({ verbose: true }).at(-1);
+  const last =
+    alternateMove && !browsing
+      ? alternateMove
+      : chess.history({ verbose: true }).at(-1);
   const displayedFen = preview?.fen ?? chess.fen();
   const revealHint = () => {
     if (done || preview || !started || paused || isOpponent) return;
@@ -1609,6 +1627,7 @@ export function LineTrainer({
     setShowHint(false);
     setRevealed(false);
     setAlternateFen(undefined);
+    setAlternateMove(undefined);
     setPremoves([]);
     counted.current = false;
     mistaken.current = false;
@@ -1673,7 +1692,8 @@ export function LineTrainer({
       const m = copy.move({ from, to, promotion });
       if (m.san === moves[step]) {
         setStep((s) => s + 1);
-        if (puzzleMode && step + 1 === moves.length) setSolvedSquare(m.to);
+        if ((puzzleMode || workspace) && step + 1 === moves.length)
+          setSolvedSquare(m.to);
         setShowHint(false);
         setMoveFeedback({
           kind: step + 1 === moves.length ? "complete" : "correct",
@@ -1689,11 +1709,22 @@ export function LineTrainer({
         copy.isCheckmate()
       ) {
         setAlternateFen(copy.fen());
+        setAlternateMove({ from: m.from, to: m.to, san: m.san });
         setStep(moves.length);
-        if (puzzleMode) setSolvedSquare(m.to);
+        if (puzzleMode || workspace) setSolvedSquare(m.to);
         setShowHint(false);
         setMoveFeedback({ kind: "complete", move: m.san });
         setFeedback(puzzleMode ? "" : `Tepat! ${m.san} juga memberi skakmat.`);
+        return "correct";
+      }
+      if (step === moves.length - 1 && acceptMove?.(chess, m, copy)) {
+        setAlternateFen(copy.fen());
+        setAlternateMove({ from: m.from, to: m.to, san: m.san });
+        setStep(moves.length);
+        if (puzzleMode || workspace) setSolvedSquare(m.to);
+        setShowHint(false);
+        setMoveFeedback({ kind: "complete", move: m.san });
+        setFeedback(puzzleMode ? "" : "Tepat! Langkahmu sesuai dengan ide pelajaran ini.");
         return "correct";
       }
       setFeedback(
@@ -1792,11 +1823,11 @@ export function LineTrainer({
               label: t("Langkah puzzle kurang tepat"),
               color: "#cc6464",
             }
-          : solvedSquare
+          : solvedSquare && !browsing
             ? {
                 square: solvedSquare,
                 symbol: "✓",
-                label: t("Langkah puzzle benar"),
+                label: t(puzzleMode ? "Langkah puzzle benar" : "Langkah benar"),
                 color: "#4b9b68",
               }
             : undefined
@@ -1942,7 +1973,7 @@ export function LineTrainer({
       actions: (
         <button className="button secondary" onClick={() => reset(true)}>
           <RotateCcw size={14} />
-          {t("Ulangi pelajaran")}
+          {t("Ulangi")}
         </button>
       ),
       complete: done && !browsing,

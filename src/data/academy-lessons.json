@@ -203,8 +203,8 @@
       "Bishop: Long Diagonals"
     ],
     "description": [
-      "Temukan diagonal dari f1 ke c4.",
-      "Find the diagonal from f1 to c4."
+      "Gerakkan gajah sepanjang diagonal terbuka yang sewarna.",
+      "Move the bishop along an open diagonal of its square color."
     ],
     "hint": [
       "Dari f1, geser gajah sepanjang diagonal terang menuju c4.",
@@ -393,8 +393,8 @@
       "Rook: Files and Ranks"
     ],
     "description": [
-      "Gerakkan benteng dari a1 ke a4.",
-      "Move the rook from a1 to a4."
+      "Gerakkan benteng secara lurus sepanjang lajur atau baris kosong.",
+      "Move the rook straight along a clear file or rank."
     ],
     "hint": [
       "Geser benteng a1 secara horizontal sepanjang baris pertama ke lajur terbuka d1.",
@@ -678,8 +678,8 @@
       "Getting Out of Check"
     ],
     "description": [
-      "Selamatkan raja dari serangan benteng.",
-      "Save the king from a rook attack."
+      "Pindahkan raja ke petak aman untuk keluar dari skak.",
+      "Move the king to a safe square to get out of check."
     ],
     "hint": [
       "Baris pertama diserang benteng d1; naikkan raja ke petak aman g2.",
@@ -773,8 +773,8 @@
       "Blocking a Check"
     ],
     "description": [
-      "Gunakan gajah sebagai pelindung raja.",
-      "Use a bishop to shield the king."
+      "Letakkan buah di antara penyerang dan raja untuk menutup jalur skak.",
+      "Place a piece between the attacker and your king to block the check."
     ],
     "hint": [
       "Tarik gajah c4 ke f1 untuk menutup jalur skak benteng d1.",
@@ -963,8 +963,8 @@
       "Piece Values and Captures"
     ],
     "description": [
-      "Ambil menteri yang tidak dijaga.",
-      "Capture an undefended queen."
+      "Pilih dan tangkap buah lawan bernilai tinggi yang tidak dijaga.",
+      "Spot and capture an undefended high-value enemy piece."
     ],
     "hint": [
       "Benteng hitam d5 (5 poin) dibiarkan tanpa penjaga; tangkap dengan kuda c3.",
@@ -1359,8 +1359,8 @@
       "Double Check"
     ],
     "description": [
-      "Buka lajur benteng sambil memberi skak dengan gajah.",
-      "Open a rook file while checking with the bishop."
+      "Serang raja lawan dengan dua buah sekaligus dalam satu langkah.",
+      "Attack the enemy king with two pieces at once in a single move."
     ],
     "hint": [
       "Gerakkan gajah e2 ke b5 untuk memberi skak ganda dengan gajah dan benteng e1 sekaligus.",
@@ -1458,8 +1458,8 @@
       "Remove the Defender"
     ],
     "description": [
-      "Hilangkan kuda yang menjaga menteri lawan.",
-      "Eliminate the knight defending the enemy queen."
+      "Singkirkan buah lawan yang sedang menjaga sasaran atau petak penting.",
+      "Eliminate the enemy piece guarding a key target or mating square."
     ],
     "hint": [
       "Kuda f6 adalah satu-satunya penjaga benteng d5; singkirkan dengan gajah g5 lebih dulu.",
@@ -1751,8 +1751,8 @@
       "Pawn Break"
     ],
     "description": [
-      "Tantang rantai pion dan buka diagonal untuk gajah.",
-      "Challenge a pawn chain and open a bishop diagonal."
+      "Tantang struktur pion lawan untuk membuka jalur bagi buahmu.",
+      "Challenge the opponent’s pawn structure to open lines for your pieces."
     ],
     "hint": [
       "Serang basis rantai pion hitam di d5 dengan terobosan c4.",
@@ -2731,8 +2731,8 @@
       "Rook Behind a Passed Pawn"
     ],
     "description": [
-      "Dukung dorongan pion dari belakang.",
-      "Support a passed pawn from behind."
+      "Tempatkan benteng di belakang pion bebas, baik milik sendiri maupun lawan.",
+      "Place a rook behind a passed pawn—whether supporting yours or stopping the opponent’s."
     ],
     "hint": [
       "Hitam menyerang pion bebas a5 dari depan; lindungi dari belakang dengan Ra1.",

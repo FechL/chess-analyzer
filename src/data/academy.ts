@@ -66,11 +66,13 @@ export const ACADEMY_ENGLISH: Record<string, string> = {
   Variasi: "Variation",
   "Variasi sebelumnya": "Prev Variation",
   "Variasi berikutnya": "Next Variation",
+  Ulangi: "Repeat",
   "Ulangi variasi": "Repeat Variation",
   "Dengan panah bantuan": "With assistance arrow",
   "Tanpa panah bantuan": "No assistance arrow",
   "Tampilkan petunjuk": "Show hint",
   "Sembunyikan petunjuk": "Hide hint",
+  "Langkah benar": "Correct move",
   "Temukan langkah yang sesuai dengan ide pelajaran ini.":
     "Find the move that applies this lesson’s idea.",
 };

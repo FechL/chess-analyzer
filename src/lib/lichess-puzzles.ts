@@ -3,6 +3,8 @@ import { readStorage, writeStorage } from "./chess";
 export type LichessPuzzle = {
   id: string;
   fen: string;
+  setupFen?: string;
+  setupMove?: string;
   solution: string[];
   rating: number;
   themes: string[];
@@ -31,6 +33,10 @@ export function parseLichessPuzzle(value: unknown): LichessPuzzle {
   chess.loadPgn(record.game.pgn);
   while (chess.history().length > record.puzzle.initialPly + 1) chess.undo();
   const fen = chess.fen();
+  const setup = chess.history().length > 0 ? chess.undo() : null;
+  const setupFen = setup ? chess.fen() : undefined;
+  const setupMove = setup?.san;
+  if (setup) chess.move(setup);
   const solution = record.puzzle.solution.map(
     (uci) =>
       chess.move({
@@ -44,6 +50,8 @@ export function parseLichessPuzzle(value: unknown): LichessPuzzle {
     rating: record.puzzle.rating,
     themes: record.puzzle.themes || [],
     fen,
+    setupFen,
+    setupMove,
     solution,
     url: "https://lichess.org/training/" + record.puzzle.id,
   };
@@ -53,7 +61,9 @@ const storageKey = (theme: string, difficulty: string) =>
 const pending = new Map<string, Promise<LichessPuzzle[]>>();
 let networkQueue: Promise<unknown> = Promise.resolve();
 export function cachedPuzzles(theme: string, difficulty: string) {
-  return readStorage<LichessPuzzle[]>(storageKey(theme, difficulty), []);
+  return readStorage<LichessPuzzle[]>(storageKey(theme, difficulty), []).filter(
+    (item) => Boolean(item.setupFen && item.setupMove),
+  );
 }
 
 // Legacy history entries only stored an ID. Backfill their position on demand.

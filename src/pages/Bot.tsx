@@ -83,7 +83,6 @@ export default function BotPage({
   onReview: (game: GameData) => void;
 }) {
   const { t, language } = useI18n();
-  const pageRef = useDesktopBoardSize();
   const mobileLayout = useMobileLayout();
   const [session, setSession] = useState<BotSession>(() =>
     ({ ...restoreBotSession(readStorage(SESSION_KEY, null)), paused: document.hidden }),
@@ -96,6 +95,7 @@ export default function BotPage({
     ...DEFAULT_BOT_OPTIONS,
     ...readStorage<Partial<BotOptions>>(OPTIONS_KEY, {}),
   }));
+  const pageRef = useDesktopBoardSize(`${options.showEvalBar}:${session.started}:${settings.enableShortcuts}`);
   const [tab, setTab] = useState("game");
   const mobileSetup = mobileLayout && !session.started;
   const miniGame = findMiniGame(session.miniGame);

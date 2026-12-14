@@ -114,6 +114,7 @@ export default function HomeGames({
   const [error, setError] = useState("");
   const [libraryPage, setLibraryPage] = useState(1);
   const request = useRef<AbortController | undefined>(undefined);
+  const pendingAutoFetch = useRef<string | null>(null);
   const pages = Math.max(1, Math.ceil(saved.length / 5));
   const page = Math.min(libraryPage, pages);
 
@@ -131,6 +132,9 @@ export default function HomeGames({
     setRecentPage(1);
     setBusy(false);
     setError("");
+    if (selected && pendingAutoFetch.current === selected.id) {
+      void fetchGames(true);
+    }
     return () => request.current?.abort();
   }, [cacheKey]);
 
@@ -151,6 +155,9 @@ export default function HomeGames({
         filter,
       );
       if (!controller.signal.aborted) {
+        if (pendingAutoFetch.current === selected.id) {
+          pendingAutoFetch.current = null;
+        }
         setFeeds((current) => ({
           ...current,
           [cacheKey]: { ...next, visibleLimit: target },
@@ -165,7 +172,12 @@ export default function HomeGames({
         );
       }
     } catch (error) {
-      if (!controller.signal.aborted) setError(onlineError(error));
+      if (!controller.signal.aborted) {
+        if (pendingAutoFetch.current === selected.id) {
+          pendingAutoFetch.current = null;
+        }
+        setError(onlineError(error));
+      }
     } finally {
       if (request.current === controller) setBusy(false);
     }
@@ -253,7 +265,12 @@ export default function HomeGames({
                     ? current
                     : [...current, player],
                 );
-                setSelectedId(player.id);
+                if (player.id === selected?.id) {
+                  void fetchGames(true);
+                } else {
+                  pendingAutoFetch.current = player.id;
+                  setSelectedId(player.id);
+                }
                 setUsername("");
                 setFormError("");
                 setAdding(false);
@@ -319,7 +336,10 @@ export default function HomeGames({
             <select
               aria-label={t("Pemain tersimpan")}
               value={selected.id}
-              onChange={(event) => setSelectedId(event.target.value)}
+              onChange={(event) => {
+                pendingAutoFetch.current = null;
+                setSelectedId(event.target.value);
+              }}
             >
               {players.map((player) => (
                 <option key={player.id} value={player.id}>
@@ -466,39 +486,67 @@ export default function HomeGames({
           <div className="home-player-selector">{addPlayerButton}</div>
         )}
 
-        <div className="home-game-list" aria-busy={busy}>
-          {pageGames
-            .map((item) => (
-              <RecentGameRow
-                key={item.id}
-                item={item}
-                accuracy={accuracies[gameAccuracyKey(item.game)]}
-                username={selected?.username || ""}
-                dateLabel={date(item.date, true)}
-                onOpen={() =>
-                  selected &&
-                  onLoad(gameForUsername(item.game, selected.username))
-                }
-                onCancelAnalysis={() => onCancelAnalysis(item.game)}
-                desktopActions={!mobileLayout}
-                job={backgroundJobs[gameAccuracyKey(item.game)]}
-                onAnalyzeBackground={() => {
-                  if (selected) onAnalyzeBackground([gameForUsername(item.game, selected.username)]);
-                }}
-              />
-            ))}
-          {!games.length && (
-            <p className="home-games-empty">
-              {t(
-                busy
-                  ? "Memuat…"
-                  : selected
-                    ? feed || fallbackFeed
-                      ? "Tidak ada permainan yang cocok dengan filter."
-                      : "Tekan Reload untuk memuat permainan sesuai filter."
-                    : "Tambahkan pemain Chess.com atau Lichess untuk melihat permainan terbarunya.",
+        <div
+          className={`home-game-list${busy ? " is-loading" : ""}`}
+          aria-busy={busy}
+        >
+          {busy && !games.length ? (
+            <div className="home-games-loading" role="status" aria-live="polite">
+              <div className="home-games-loading-header">
+                <LoaderCircle size={15} className="spin" />
+                <span>{t("Memuat…")}</span>
+              </div>
+              {Array.from({ length: 5 }, (_, index) => (
+                <div
+                  className="home-game-skeleton"
+                  key={index}
+                  aria-hidden="true"
+                >
+                  <span className="home-skeleton-block home-skeleton-control" />
+                  <span className="home-skeleton-players">
+                    <span className="home-skeleton-block home-skeleton-line" />
+                    <span className="home-skeleton-block home-skeleton-line is-short" />
+                  </span>
+                  <span className="home-skeleton-block home-skeleton-score" />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <>
+              {pageGames.map((item) => (
+                <RecentGameRow
+                  key={item.id}
+                  item={item}
+                  accuracy={accuracies[gameAccuracyKey(item.game)]}
+                  username={selected?.username || ""}
+                  dateLabel={date(item.date, true)}
+                  onOpen={() =>
+                    selected &&
+                    onLoad(gameForUsername(item.game, selected.username))
+                  }
+                  onCancelAnalysis={() => onCancelAnalysis(item.game)}
+                  desktopActions={!mobileLayout}
+                  job={backgroundJobs[gameAccuracyKey(item.game)]}
+                  onAnalyzeBackground={() => {
+                    if (selected)
+                      onAnalyzeBackground([
+                        gameForUsername(item.game, selected.username),
+                      ]);
+                  }}
+                />
+              ))}
+              {!games.length && (
+                <p className="home-games-empty">
+                  {t(
+                    selected
+                      ? feed || fallbackFeed
+                        ? "Tidak ada permainan yang cocok dengan filter."
+                        : "Tekan Reload untuk memuat permainan sesuai filter."
+                      : "Tambahkan pemain Chess.com atau Lichess untuk melihat permainan terbarunya.",
+                  )}
+                </p>
               )}
-            </p>
+            </>
           )}
         </div>
         {error && (

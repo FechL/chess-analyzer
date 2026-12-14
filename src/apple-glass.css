@@ -911,6 +911,8 @@ kbd {
 .board-export-actions .text-button {
   color: #607797;
   font-size: 11px;
+  padding-block: 0;
+  line-height: 18px;
 }
 .board-under .status-dot {
   background: #8baac7;
@@ -3188,15 +3190,14 @@ textarea::placeholder {
 .bot-workspace > .bot-export-actions {
   grid-column: 2;
   grid-row: 3;
-  align-self: start;
-  min-height: 32px;
+  align-self: center;
 }
 .bot-workspace > .bot-board-under {
   min-width: 0;
   grid-column: 1;
   grid-row: 3;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 8px;
   margin-left: 31px;
@@ -3991,6 +3992,59 @@ textarea::placeholder {
 .home-game-row > svg { flex-shrink: 0; color: var(--muted); }
 .home-game-row:last-child { border-bottom: 0; }
 .home-games-empty { margin: 0; padding: 24px 18px; font-size: 12px; line-height: 1.8; color: var(--muted); }
+.home-game-list.is-loading > .home-game-row {
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+.home-games-loading {
+  display: grid;
+}
+.home-games-loading-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.home-game-skeleton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.home-game-skeleton:last-child { border-bottom: 0; }
+.home-skeleton-players {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 8px;
+}
+.home-skeleton-block {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--muted) 12%, transparent) 25%,
+    color-mix(in srgb, var(--muted) 24%, transparent) 50%,
+    color-mix(in srgb, var(--muted) 12%, transparent) 75%
+  );
+  background-size: 200% 100%;
+  animation: home-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+.home-skeleton-control { width: 72px; height: 28px; flex-shrink: 0; }
+.home-skeleton-line { width: 68%; height: 12px; }
+.home-skeleton-line.is-short { width: 46%; height: 11px; }
+.home-skeleton-score { width: 32px; height: 28px; flex-shrink: 0; }
+@keyframes home-skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-skeleton-block { animation: none; }
+}
 .home-games-footer, .home-library-pagination { padding: 12px 18px; border-top: 1px solid var(--line); }
 .home-games-footer { display: flex; justify-content: center; }
 .home-games-footer .text-button { font-size: 12px; }

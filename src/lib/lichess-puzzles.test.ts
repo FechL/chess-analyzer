@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Chess } from "chess.js";
 import {
+  cachedPuzzles,
   consumePuzzle,
   ensurePuzzles,
   parseLichessPuzzle,
@@ -22,6 +23,12 @@ describe("Lichess puzzle conversion", () => {
     expect(puzzle.solution).toEqual(["Bb5", "a6"]);
     expect(puzzle.url).toBe("https://lichess.org/training/abc12");
     expect(new Chess(puzzle.fen).turn()).toBe("w");
+    expect(puzzle.setupMove).toBe("Nc6");
+    expect(puzzle.setupFen).toBeTruthy();
+    const beforeSetup = new Chess(puzzle.setupFen);
+    expect(beforeSetup.turn()).toBe("b");
+    beforeSetup.move(puzzle.setupMove!);
+    expect(beforeSetup.fen()).toBe(puzzle.fen);
   });
   it("trims game history at initialPly rather than replaying unrelated later moves", () => {
     const puzzle = parseLichessPuzzle({
@@ -29,7 +36,21 @@ describe("Lichess puzzle conversion", () => {
       puzzle: { ...record.puzzle, initialPly: 1, solution: ["g1f3"] },
     });
     expect(puzzle.solution).toEqual(["Nf3"]);
+    expect(puzzle.setupMove).toBe("e5");
     expect(new Chess(puzzle.fen).get("g1")?.type).toBe("n");
+  });
+  it("ignores legacy cached puzzles that lack setup move metadata", () => {
+    const legacy = { ...parseLichessPuzzle(record), setupFen: undefined, setupMove: undefined };
+    const fresh = parseLichessPuzzle(record);
+    const storage = new Map<string, string>([
+      ["kuda-lichess-puzzles-mix-normal", JSON.stringify([legacy, fresh])],
+    ]);
+    vi.stubGlobal("localStorage", {
+      getItem: (key: string) => storage.get(key) ?? null,
+      setItem: (key: string, value: string) => storage.set(key, value),
+    });
+    expect(cachedPuzzles("mix", "normal")).toEqual([fresh]);
+    vi.unstubAllGlobals();
   });
   it("rejects malformed payloads", () => {
     expect(() => parseLichessPuzzle({})).toThrow("tidak valid");

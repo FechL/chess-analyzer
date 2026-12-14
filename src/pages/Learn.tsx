@@ -860,6 +860,27 @@ export function PuzzlesPage({
   const viewedPuzzle = historyEntry ? historyEntry.puzzle : puzzle;
   const color = (viewedPuzzle?.fen.split(" ")[1] as "w" | "b") ?? "w";
   const activeColor = (puzzle?.fen.split(" ")[1] as "w" | "b") ?? "w";
+  const puzzleTrainer = useMemo(() => {
+    if (!puzzle) return undefined;
+    if (puzzle.setupFen && puzzle.setupMove) {
+      return {
+        fen: puzzle.setupFen,
+        moves: [puzzle.setupMove, ...puzzle.solution],
+      };
+    }
+    return { fen: puzzle.fen, moves: puzzle.solution };
+  }, [puzzle]);
+  const historyTrainer = useMemo(() => {
+    const item = historyEntry?.puzzle;
+    if (!item) return undefined;
+    if (item.setupFen && item.setupMove) {
+      return {
+        fen: item.setupFen,
+        moves: [item.setupMove, ...item.solution],
+      };
+    }
+    return { fen: item.fen, moves: item.solution };
+  }, [historyEntry?.puzzle]);
   const activeTheme = PUZZLE_THEMES.find(([id]) => id === theme)?.[1];
   const activeDifficulty = PUZZLE_DIFFICULTIES.find(([id]) => id === difficulty)?.[1];
   return (
@@ -876,11 +897,11 @@ export function PuzzlesPage({
       <div className="analysis-grid">
         <section className="board-section">
           {historyEntry &&
-            (historyEntry.puzzle ? (
+            (historyEntry.puzzle && historyTrainer ? (
               <LineTrainer
                 key={`history:${historyEntry.number}:${historyEntry.id}:${historyAttempt}`}
-                fen={historyEntry.puzzle.fen}
-                moves={historyEntry.puzzle.solution}
+                fen={historyTrainer.fen}
+                moves={historyTrainer.moves}
                 color={color}
                 theme={settings.boardTheme}
                 title={t("Mainkan ulang puzzle")}
@@ -901,11 +922,11 @@ export function PuzzlesPage({
             ))}
           <div hidden={!!historyEntry}>
             {t(
-              puzzle ? (
+              puzzle && puzzleTrainer ? (
                 <LineTrainer
                   key={`${puzzle.id}:${attempt}`}
-                  fen={puzzle.fen}
-                  moves={puzzle.solution}
+                  fen={puzzleTrainer.fen}
+                  moves={puzzleTrainer.moves}
                   color={activeColor}
                   theme={settings.boardTheme}
                   title={t(
@@ -1355,6 +1376,7 @@ export function LineTrainer({
     !done &&
     chess.turn() !== color &&
     (!puzzleMode || (started && !paused));
+  const awaitingSetupMove = puzzleMode && isOpponent && step === 0;
   const last = chess.history({ verbose: true }).at(-1);
   const displayedFen = preview?.fen ?? chess.fen();
   const revealHint = () => {
@@ -1686,12 +1708,13 @@ export function LineTrainer({
         browsing ||
         !training ||
         (!puzzleMode && isOpponent) ||
+        awaitingSetupMove ||
         done ||
         !!preview ||
         (puzzleMode && (!started || paused))
       }
       premove={
-        puzzleMode && training && !done && !preview
+        puzzleMode && training && !done && !preview && !awaitingSetupMove
           ? {
               color,
               moves: premoves,

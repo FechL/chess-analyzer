@@ -271,6 +271,8 @@ export const ENGLISH: Record<string, string> = {
   "Batas permintaan Lichess tercapai. Tunggu sebentar sebelum mencoba lagi.":
     "Lichess rate limit reached. Wait a moment before trying again.",
   Pengaturan: "Settings",
+  "Sembunyikan sidebar": "Hide sidebar",
+  "Tampilkan sidebar": "Show sidebar",
   "Panduan & referensi": "Guide & References",
   "RUANG BERMAIN": "PLAY",
   "TUMBUH & BELAJAR": "LEARN & IMPROVE",

@@ -56,7 +56,7 @@ try {
       run(
         process.execPath,
         ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', process.env.DEV_PORT || '5173'],
-        { VITE_ENABLE_AUTH: process.env.VITE_ENABLE_AUTH ?? 'true' },
+        { VITE_ENABLE_AUTH: process.env.VITE_ENABLE_AUTH ?? 'false' },
       ),
     ];
     await Promise.race(servers);

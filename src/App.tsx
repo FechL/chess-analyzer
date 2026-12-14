@@ -1051,13 +1051,9 @@ function Library({
             <div className="empty-icon">
               <LibraryBig size={36} />
             </div>
-            <Title as="h2">
-              {t(
-                hasFilters
-                  ? "Belum ada yang cocok."
-                  : "Halaman untuk perjalananmu.",
-              )}
-            </Title>
+            {hasFilters && (
+              <Title as="h2">{t("Belum ada yang cocok.")}</Title>
+            )}
             <p>
               {t(
                 hasFilters

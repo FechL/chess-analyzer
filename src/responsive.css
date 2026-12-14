@@ -857,9 +857,10 @@
   }
 }
 
-/* Hide the left navigation before the board's right panel needs to stack. */
-@media (min-width: 761px) and (max-width: 1520px) {
+/* Hide the left navigation only on narrow tablet widths; keep it docked on desktop (>= 1000px). */
+@media (min-width: 761px) and (max-width: 999px) {
   .kuda-shell > aside { display: none; }
+  .kuda-shell .shell-sidebar-expand { display: none; }
   .kuda-shell .shell-mobile-navigation {
     display: inline-flex;
     top: auto;
@@ -867,11 +868,39 @@
   }
   .kuda-shell > .shell-navigation-overlay { display: block; }
 }
-/* A single board column leaves enough room to dock navigation again. */
-@media (min-width: 1000px) and (max-width: 1280px) {
-  .kuda-shell > aside { display: flex; }
-  .kuda-shell .shell-mobile-navigation { display: none; }
-  .kuda-shell > .shell-navigation-overlay { display: none; }
+.kuda-shell > .shell-desktop-sidebar {
+  overflow: hidden;
+  transition:
+    width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease,
+    border-color 180ms ease;
+}
+.kuda-shell > .shell-desktop-sidebar > div:first-child {
+  width: var(--obsidian-dashboard-shell-sidebar-width);
+  flex-shrink: 0;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kuda-shell[data-resizing] > .shell-desktop-sidebar,
+.kuda-shell[data-resizing] > .shell-desktop-sidebar > div:first-child {
+  transition: none;
+}
+.kuda-shell[data-sidebar-collapsed] > .shell-desktop-sidebar {
+  width: 0 !important;
+  opacity: 0;
+  border-right-color: transparent;
+  pointer-events: none;
+}
+.kuda-shell[data-sidebar-collapsed] > .shell-desktop-sidebar > div:first-child {
+  transform: translateX(-18px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kuda-shell > .shell-desktop-sidebar,
+  .kuda-shell > .shell-desktop-sidebar > div:first-child {
+    transition: none;
+  }
+}
+@media (max-width: 999px) {
+  .kuda-shell .shell-sidebar-expand { display: none !important; }
 }
 @media (max-width: 1050px) and (pointer: coarse) {
   .kuda-shell .shell-mobile-navigation { display: none; }

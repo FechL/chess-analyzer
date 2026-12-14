@@ -9,7 +9,7 @@ import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 import { cva, type VariantProps } from "class-variance-authority";
-import { Check, ChevronDown, Menu, X } from "lucide-react";
+import { Check, ChevronDown, Menu, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 import {
   animate,
   AnimatePresence,
@@ -819,6 +819,21 @@ export function DashboardShell({
   );
   const [dragWidth, setDragWidth] = useState<number | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem("kuda-sidebar-collapsed") === "true";
+    } catch {
+      return false;
+    }
+  });
+  const toggleSidebarCollapsed = useCallback((next: boolean) => {
+    setSidebarCollapsed(next);
+    try {
+      localStorage.setItem("kuda-sidebar-collapsed", String(next));
+    } catch {
+      // Ignore storage errors in restricted environments.
+    }
+  }, []);
   const shownTab = useRef(activeTab);
   const isDark = useScopedDark(rootRef, className);
 
@@ -1042,6 +1057,7 @@ export function DashboardShell({
           ref={rootRef}
           {...props}
           data-resizing={dragWidth !== null ? "" : undefined}
+          data-sidebar-collapsed={sidebarCollapsed ? "" : undefined}
           className={cn(
             "obsidian-dashboard-shell @container/dashboard-shell relative flex h-full min-h-0 w-full overflow-hidden bg-(--obsidian-dashboard-shell-background) text-(--obsidian-dashboard-shell-foreground)",
             className,
@@ -1055,9 +1071,15 @@ export function DashboardShell({
         >
           <aside
             id={sidebarId}
-            className="relative hidden w-(--obsidian-dashboard-shell-sidebar-width) shrink-0 flex-col border-r border-(--obsidian-dashboard-shell-border) bg-(--obsidian-dashboard-shell-sidebar) @2xl/dashboard-shell:flex"
+            aria-hidden={sidebarCollapsed || undefined}
+            inert={sidebarCollapsed}
+            className="shell-desktop-sidebar relative hidden w-(--obsidian-dashboard-shell-sidebar-width) shrink-0 flex-col border-r border-(--obsidian-dashboard-shell-border) bg-(--obsidian-dashboard-shell-sidebar) @2xl/dashboard-shell:flex"
           >
-            <SidebarContent {...sidebarProps} onSelect={selectItem} />
+            <SidebarContent
+              {...sidebarProps}
+              onSelect={selectItem}
+              onToggleCollapse={() => toggleSidebarCollapsed(true)}
+            />
             <div
               role="separator"
               aria-orientation="vertical"
@@ -1082,6 +1104,31 @@ export function DashboardShell({
             </div>
           </aside>
 
+          <AnimatePresence>
+            {sidebarCollapsed && (
+              <motion.div
+                key="sidebar-expand"
+                className="shell-sidebar-expand fixed bottom-5 left-4 z-30 hidden @2xl/dashboard-shell:inline-flex"
+                initial={{ opacity: 0, scale: 0.85, x: -10 }}
+                animate={{ opacity: 1, scale: 1, x: 0 }}
+                exit={{ opacity: 0, scale: 0.85, x: -10 }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.2,
+                  ease: EASE_OUT,
+                }}
+              >
+                <DashboardButton
+                  variant="secondary"
+                  size="icon"
+                  aria-label={t("Tampilkan sidebar")}
+                  title={t("Tampilkan sidebar")}
+                  onClick={() => toggleSidebarCollapsed(false)}
+                >
+                  <PanelLeftOpen size={17} aria-hidden />
+                </DashboardButton>
+              </motion.div>
+            )}
+          </AnimatePresence>
           <section
             aria-labelledby={titleId}
             inert={isDrawerOpen}
@@ -1297,6 +1344,7 @@ type SidebarContentProps = {
   navigationLabel: string;
   onSelect: (id: string) => void;
   onClose?: () => void;
+  onToggleCollapse?: () => void;
   closeButtonRef?: Ref<HTMLButtonElement>;
 };
 
@@ -1309,6 +1357,7 @@ const SidebarContent = memo(function SidebarContent({
   navigationLabel,
   onSelect,
   onClose,
+  onToggleCollapse,
   closeButtonRef,
 }: SidebarContentProps) {
   const { t } = useI18n();
@@ -1380,6 +1429,23 @@ const SidebarContent = memo(function SidebarContent({
           )}
         </HoverHighlightList>
       </motion.nav>
+
+      {!onClose && onToggleCollapse && (
+        <div className="shrink-0 px-3 pb-2">
+          <button
+            type="button"
+            className="shell-sidebar-collapse group relative flex h-8 w-full cursor-pointer select-none items-center gap-2 rounded-lg px-2 text-sm font-medium leading-none text-(--obsidian-dashboard-shell-text-muted) outline-none transition-colors duration-150 hover:bg-(--obsidian-dashboard-shell-hover) hover:text-(--obsidian-dashboard-shell-foreground) focus-visible:ring-2 focus-visible:ring-(--obsidian-dashboard-shell-ring)"
+            onClick={onToggleCollapse}
+            aria-label={t("Sembunyikan sidebar")}
+            title={t("Sembunyikan sidebar")}
+          >
+            <PanelLeftClose size={16} className="shrink-0" aria-hidden />
+            <span className="min-w-0 flex-1 truncate text-left">
+              {t("Sembunyikan sidebar")}
+            </span>
+          </button>
+        </div>
+      )}
 
       {t(
         secondaryNavigation && secondaryNavigation.length > 0 && (

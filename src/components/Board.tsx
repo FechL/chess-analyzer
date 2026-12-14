@@ -6,7 +6,7 @@ import type { Annotation } from "../lib/chess";
 import { useAppearance, pieceAsset, DEFAULT_ENGINE_ARROW_COLOR, DEFAULT_ANNOTATION_ARROW_COLOR } from "../lib/preferences";
 import { Chess } from "chess.js";
 import type { Square } from "chess.js";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import {
   annotationColor,
   isAllowedArrow,
@@ -41,6 +41,7 @@ type Props = {
   onEditSquare?: (square: string, piece?: string, from?: string) => void;
   onDeleteDropSquare?: (square: string) => void;
   threatSquares?: string[];
+  overlay?: ReactNode;
   premove?: {
     color: "w" | "b";
     moves: Premove[];
@@ -73,6 +74,7 @@ export default function Board({
   onDeleteDropSquare,
   premove,
   threatSquares = [],
+  overlay,
 }: Props) {
   const { t } = useI18n();
 
@@ -387,17 +389,32 @@ export default function Board({
         role="group"
         aria-label={t("Papan catur interaktif")}
       >
-        {t(
-          [...ranks].flatMap((rank, row) =>
-            [...files].map((file, col) => {
-              const square = file + rank;
-              const p = displayChess.get(square as Square);
-              const badge =
-                moveBadge?.square === square
-                  ? moveBadge
-                  : annotation && lastMove?.to === square && p
-                    ? LABELS[annotation]
+        {(() => {
+          const isCheckmate = !editMode && !compact && chess.isCheckmate();
+          const isDraw = !editMode && !compact && !isCheckmate && chess.isDraw();
+          const turn = chess.turn();
+          return t(
+            [...ranks].flatMap((rank, row) =>
+              [...files].map((file, col) => {
+                const square = file + rank;
+                const p = displayChess.get(square as Square);
+                const outcomeBadge =
+                  p?.type === "k"
+                    ? isCheckmate
+                      ? p.color === turn
+                        ? { symbol: "#", label: "Skakmat", color: "#cc6464" }
+                        : { symbol: "crown", label: "Menang", color: "#478a68" }
+                      : isDraw
+                        ? { symbol: "½", label: "Remis", color: "#7f8c9b" }
+                        : undefined
                     : undefined;
+                const badge =
+                  moveBadge?.square === square
+                    ? moveBadge
+                    : outcomeBadge ??
+                      (annotation && lastMove?.to === square && p
+                        ? LABELS[annotation]
+                        : undefined);
               const pendingSquare = premove?.moves.some(
                 (move) => move.from === square || move.to === square,
               );
@@ -589,6 +606,14 @@ export default function Board({
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M5 12.5l4.8 4.8L19 7.5" />
                           </svg>
+                        ) : badge.symbol === "crown" ? (
+                          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M3.5 18L5.3 8.2l4.3 3.6L12 5.8l2.4 6 4.3-3.6L20.5 18H3.5z" />
+                          </svg>
+                        ) : badge.symbol === "#" ? (
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.9" strokeLinecap="round" aria-hidden="true">
+                            <path d="M9.6 5.2L7.6 18.8M16.4 5.2l-2 13.6M5.2 9.4h13.6M4.4 14.6h13.6" />
+                          </svg>
                         ) : (
                           t(badge.symbol)
                         )}
@@ -604,7 +629,8 @@ export default function Board({
               );
             }),
           ),
-        )}
+        );
+        })()}
         {t(
           arrows.length > 0 && (
             <svg
@@ -714,6 +740,7 @@ export default function Board({
             </div>
           ),
         )}
+        {overlay}
       </div>
     </div>
   );

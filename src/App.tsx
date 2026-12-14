@@ -76,6 +76,11 @@ import type { GameData } from "./lib/chess";
 import { LESSONS, OPENINGS } from "./data/content";
 import { streamRoundGames } from "./lib/lichess-broadcasts";
 import type { LiveBroadcastSession } from "./lib/lichess-broadcasts";
+import {
+  backupFileName,
+  importUserDataBackup,
+  serializeUserDataBackup,
+} from "./lib/user-backup";
 
 const OpeningStudy = lazy(() => import("./pages/OpeningStudy"));
 
@@ -248,6 +253,7 @@ export default function App() {
   const [autoReviewOnLoad, setAutoReviewOnLoad] = useState(false);
   const [toast, setToast] = useState("");
   const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const importDataInputRef = useRef<HTMLInputElement>(null);
   const [completed, setCompleted] = useState<string[]>(() =>
     readStorage("kuda-lessons", []),
   );
@@ -314,6 +320,40 @@ export default function App() {
     setToast(message);
     clearTimeout(toastTimer.current);
     toastTimer.current = setTimeout(() => setToast(""), 3500);
+  };
+  useEffect(() => {
+    try {
+      const pendingToast = sessionStorage.getItem("kuda-import-toast");
+      if (pendingToast) {
+        sessionStorage.removeItem("kuda-import-toast");
+        notify(pendingToast);
+      }
+    } catch {
+      /* Session storage unavailable. */
+    }
+  }, []);
+  const exportUserData = () => {
+    downloadFile(backupFileName(), serializeUserDataBackup());
+    notify("Semua data berhasil diekspor.");
+  };
+  const handleImportUserData = async (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    try {
+      const text = await file.text();
+      importUserDataBackup(text);
+      try {
+        sessionStorage.setItem("kuda-import-toast", "Semua data berhasil diimpor.");
+      } catch {
+        /* Optional post-reload toast. */
+      }
+      window.location.reload();
+    } catch {
+      notify("File cadangan tidak valid.");
+    }
   };
   const [liveBroadcast, setLiveBroadcast] = useState<LiveBroadcastSession>();
   const load = (g: GameData, editCustom = false, live?: LiveBroadcastSession) => {
@@ -573,9 +613,10 @@ export default function App() {
               </label>
             </div>
             )}
-            <div className="settings-section">
+            <div className="settings-section settings-actions">
               <button
                 className="button secondary"
+                type="button"
                 onClick={() => {
                   setSettings({ ...DEFAULT_SETTINGS });
                   setBoardVolume(50);
@@ -586,6 +627,29 @@ export default function App() {
                 <RotateCcw size={15} />
                 {t("Reset ke default")}
               </button>
+              <button
+                className="button secondary"
+                type="button"
+                onClick={exportUserData}
+              >
+                <Download size={15} />
+                {t("Ekspor data")}
+              </button>
+              <button
+                className="button secondary"
+                type="button"
+                onClick={() => importDataInputRef.current?.click()}
+              >
+                <Upload size={15} />
+                {t("Impor data")}
+              </button>
+              <input
+                ref={importDataInputRef}
+                type="file"
+                accept="application/json,.json"
+                hidden
+                onChange={handleImportUserData}
+              />
             </div>
             </div>
       <SettingsBoardPreview boardTheme={settings.boardTheme} pieceTheme={settings.pieceTheme} />

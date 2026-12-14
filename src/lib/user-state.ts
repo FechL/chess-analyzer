@@ -129,6 +129,56 @@ export function stopUserState(clearCache = false) {
     safeRemove(ownerKey);
   }
 }
+export function exportUserStateValues(): StoredValues {
+  const snapshot: StoredValues = {};
+  if (userId) {
+    for (const key of Object.keys(values).sort()) {
+      if (isUserStateKey(key)) snapshot[key] = values[key];
+    }
+    return snapshot;
+  }
+  for (const key of cacheKeys().sort()) {
+    const value = safeGet(key);
+    if (value !== null) snapshot[key] = value;
+  }
+  return snapshot;
+}
+export function replaceUserStateValues(
+  next: StoredValues,
+  options?: { preserveKeys?: string[] },
+): number {
+  const preserve = new Set(options?.preserveKeys ?? []);
+  const entries = Object.entries(next).filter(
+    ([key, value]) =>
+      isUserStateKey(key) && !preserve.has(key) && typeof value === "string",
+  );
+  const nextMap = new Map(entries);
+  const existingKeys = new Set<string>([
+    ...cacheKeys(),
+    ...(userId ? Object.keys(values).filter(isUserStateKey) : []),
+  ]);
+  for (const key of existingKeys) {
+    if (preserve.has(key) || nextMap.has(key)) continue;
+    safeRemove(key);
+    if (userId) {
+      delete values[key];
+      pending[key] = null;
+    }
+  }
+  for (const [key, value] of entries) {
+    safeSet(key, value);
+    if (userId) {
+      values[key] = value;
+      pending[key] = value;
+    }
+  }
+  if (userId) {
+    persistOutbox();
+    notify(Object.keys(pending).length ? "saving" : "saved");
+    if (Object.keys(pending).length) schedule(0);
+  }
+  return entries.length;
+}
 if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
   window.addEventListener("online", () => { if (userId) schedule(0); });
   window.addEventListener("pagehide", () => {

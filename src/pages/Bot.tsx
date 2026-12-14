@@ -844,26 +844,28 @@ export default function BotPage({
                     : undefined
                 }
                 threatSquares={threats}
+                overlay={
+                  ended && !gameOverDismissed ? (
+                    <div
+                      className="promotion-picker bot-game-over-overlay"
+                      role="dialog"
+                      aria-label={gameOverTitle}
+                    >
+                      <p>{gameOverTitle}</p>
+                      <div className="bot-game-over-card">
+                        <span>{statusText}</span>
+                      </div>
+                      <button
+                        type="button"
+                        className="text-button"
+                        onClick={() => setGameOverDismissed(true)}
+                      >
+                        {t("Tutup")}
+                      </button>
+                    </div>
+                  ) : undefined
+                }
               />
-              {ended && !gameOverDismissed && (
-                <div
-                  className="promotion-picker bot-game-over-overlay"
-                  role="dialog"
-                  aria-label={gameOverTitle}
-                >
-                  <p>{gameOverTitle}</p>
-                  <div className="bot-game-over-card">
-                    <span>{statusText}</span>
-                  </div>
-                  <button
-                    type="button"
-                    className="text-button"
-                    onClick={() => setGameOverDismissed(true)}
-                  >
-                    {t("Tutup")}
-                  </button>
-                </div>
-              )}
             </div>
           </div>
           <NavigationControls

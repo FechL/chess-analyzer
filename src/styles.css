@@ -9,7 +9,7 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  font-size: 16px;
+  font-size: 17px;
   --ink: #263c2f;
   --green: #447756;
   --green-dark: #31583f;
@@ -114,7 +114,7 @@ svg {
 }
 
 kbd {
-  font-size: 14px;
+  font-size: 15px;
   border: 1px solid #dce1d6;
   border-radius: 3px;
   background: #fafbf8;
@@ -166,7 +166,7 @@ textarea::placeholder {
   display: flex;
   align-items: center;
   gap: 13px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -187,7 +187,7 @@ textarea::placeholder {
   border: 3px solid white;
   outline: 1px solid #e4e7dc;
   border-radius: 50%;
-  font-size: 14px;
+  font-size: 15px;
   color: #766b55;
   margin-left: 8px;
 }
@@ -224,13 +224,13 @@ textarea::placeholder {
 
 .kuda-shell>aside>div:first-child>div:first-child .text-sm {
   font-family: var(--app-font);
-  font-size: 30px;
+  font-size: 31px;
   font-weight: 800;
   letter-spacing: -1.6px;
 }
 
 .kuda-shell>aside>div:first-child>div:first-child .text-xs {
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 2.5px;
   color: #9aa190;
 }
@@ -240,7 +240,7 @@ textarea::placeholder {
 }
 
 .kuda-shell nav>div>span {
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 1.8px;
   padding: 3px 13px 10px;
   font-weight: 600;
@@ -250,7 +250,7 @@ textarea::placeholder {
   height: 42px;
   gap: 11px;
   padding: 0 13px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -314,14 +314,14 @@ textarea::placeholder {
 
 .sidebar-learning h3 {
   font-family: var(--app-font);
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.6;
   letter-spacing: -0.4px;
   font-weight: 650;
 }
 
 .sidebar-learning p {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.7;
   color: #8b927e;
   margin-top: 7px;
@@ -332,7 +332,7 @@ textarea::placeholder {
   gap: 12px;
   align-items: center;
   color: #587246;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   margin-top: 16px;
 }
@@ -354,7 +354,7 @@ textarea::placeholder {
 .sidebar-progress-label {
   display: block;
   color: #97a087;
-  font-size: 12px;
+  font-size: 13px;
   margin-top: 8px;
 }
 
@@ -363,14 +363,14 @@ textarea::placeholder {
   gap: 6px;
   align-items: center;
   padding-top: 23px;
-  font-size: 12px;
+  font-size: 13px;
   color: #a1a996;
   white-space: nowrap;
 }
 
 .sidebar-bottom>span:last-child {
   margin-left: auto;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .sidebar-bottom .status-dot {
@@ -409,7 +409,7 @@ textarea::placeholder {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 2.1px;
   color: #89947f;
@@ -418,7 +418,7 @@ textarea::placeholder {
 
 .page-intro h1 {
   font-family: var(--app-font);
-  font-size: 32px;
+  font-size: 33px;
   line-height: 1.35;
   letter-spacing: -1.3px;
   font-weight: 560;
@@ -430,7 +430,7 @@ textarea::placeholder {
 
 .page-intro p {
   color: #909889;
-  font-size: 15px;
+  font-size: 16px;
   margin-top: 9px;
   line-height: 1.7;
 }
@@ -447,7 +447,7 @@ textarea::placeholder {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1;
   min-height: 36px;
   border: 1px solid transparent;
@@ -525,7 +525,7 @@ textarea::placeholder {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   color: #65815b;
   background: transparent;
@@ -544,7 +544,7 @@ textarea::placeholder {
 
 .small-label,
 .section-label {
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 1.2px;
   font-weight: 600;
   color: #9aa38e;
@@ -552,7 +552,7 @@ textarea::placeholder {
 }
 
 .subtle-pill {
-  font-size: 13px;
+  font-size: 14px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -576,7 +576,7 @@ textarea::placeholder {
 
 .muted {
   color: #929b8b;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.8;
 }
 
@@ -586,7 +586,7 @@ textarea::placeholder {
   justify-content: center;
   gap: 6px;
   color: #9ca391;
-  font-size: 13px;
+  font-size: 14px;
   margin-top: 27px;
   line-height: 1.8;
 }
@@ -612,21 +612,21 @@ textarea::placeholder {
 }
 
 .game-heading h2 {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   margin-top: 3px;
   letter-spacing: -0.2px;
 }
 
 .game-heading .small-label {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1.3px;
 }
 
 .game-heading .subtle-pill {
   background: #eef1e8;
   color: #9ba68c;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .board-and-eval {
@@ -674,7 +674,7 @@ textarea::placeholder {
 }
 
 .player-name strong {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 550;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -683,7 +683,7 @@ textarea::placeholder {
 
 .player-name>span {
   color: #9da48f;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .player-turn {
@@ -699,7 +699,7 @@ textarea::placeholder {
 
 .player-side {
   margin-left: auto;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1.4px;
   color: #b0b69f;
 }
@@ -800,8 +800,8 @@ textarea::placeholder {
 
 .square>img {
   position: relative;
-  width: 88%;
-  height: 88%;
+  width: 92%;
+  height: 92%;
   user-select: none;
   z-index: 1;
   filter: drop-shadow(0 2px 1px #18332b20);
@@ -815,7 +815,7 @@ textarea::placeholder {
 
 .coordinate {
   position: absolute;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 650;
   pointer-events: none;
   z-index: 2;
@@ -888,7 +888,7 @@ textarea::placeholder {
   left: 0;
   right: 0;
   text-align: center;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   color: #f8faf3;
 }
@@ -934,13 +934,13 @@ textarea::placeholder {
 }
 
 .move-position {
-  font-size: 12px;
+  font-size: 13px;
   color: #7e8975;
 }
 
 .move-position>span {
   color: #b2baa7;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .board-under {
@@ -950,7 +950,7 @@ textarea::placeholder {
   justify-content: space-between;
   gap: 10px;
   margin: 13px 0 0 33px;
-  font-size: 12px;
+  font-size: 13px;
   color: #a1aa94;
 }
 
@@ -976,13 +976,13 @@ textarea::placeholder {
   gap: 7px;
   align-items: center;
   color: #82906f;
-  font-size: 13px;
+  font-size: 14px;
   margin-left: 32px;
   margin-top: 12px;
 }
 
 .variation-notice button {
-  font-size: 13px;
+  font-size: 14px;
   color: #447756;
   text-decoration: underline;
 }
@@ -1024,7 +1024,7 @@ textarea::placeholder {
 }
 
 .promotion-picker p {
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .analysis-panel {
@@ -1047,7 +1047,7 @@ textarea::placeholder {
 .panel-tabs>button:not(.icon-button) {
   height: 100%;
   position: relative;
-  font-size: 14px;
+  font-size: 15px;
   color: #9ba28e;
   display: flex;
   align-items: center;
@@ -1099,13 +1099,13 @@ textarea::placeholder {
 }
 
 .engine-chip>strong {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 550;
   color: #607552;
 }
 
 .engine-chip>span {
-  font-size: 11px;
+  font-size: 12px;
   color: #9fac90;
   border: 1px solid #e5eadf;
   padding: 1px 4px;
@@ -1113,7 +1113,7 @@ textarea::placeholder {
 }
 
 .local-state {
-  font-size: 11px;
+  font-size: 12px;
   color: #9caa8b;
   display: flex;
   align-items: center;
@@ -1145,7 +1145,7 @@ textarea::placeholder {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1.15px;
 }
 
@@ -1169,7 +1169,7 @@ textarea::placeholder {
 }
 
 .accuracy-scores>div>span:nth-child(2) {
-  font-size: 13px;
+  font-size: 14px;
   color: #a1a991;
 }
 
@@ -1177,7 +1177,7 @@ textarea::placeholder {
   font-family: var(--app-font);
   margin-left: auto;
   margin-right: 10px;
-  font-size: 28px;
+  font-size: 29px;
   font-weight: 550;
   letter-spacing: -1.5px;
   color: #4c6245;
@@ -1185,7 +1185,7 @@ textarea::placeholder {
 }
 
 .accuracy-scores strong small {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 400;
   letter-spacing: 0;
   margin-left: 2px;
@@ -1224,7 +1224,7 @@ textarea::placeholder {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 15px;
   border: 1px solid #456d4d;
   border-radius: 5px;
   padding: 11px 10px;
@@ -1236,7 +1236,7 @@ textarea::placeholder {
   min-width: 0;
   flex: 0 0 auto;
   gap: 5px;
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
 }
 
@@ -1291,23 +1291,23 @@ textarea::placeholder {
   display: grid;
   grid-template-columns: 16px 1fr;
   align-items: center;
-  font-size: 15px;
+  font-size: 16px;
   gap: 5px 2px;
 }
 
 .classification-summary>div>span {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
 }
 
 .classification-summary strong {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   color: #8d9b80;
 }
 
 .classification-summary small {
-  font-size: 11px;
+  font-size: 12px;
   color: #a0a98e;
   grid-column: 1/3;
   white-space: nowrap;
@@ -1320,12 +1320,12 @@ textarea::placeholder {
   border-block: 1px solid #e9eddf;
   background: #f7f9f2;
   padding: 9px 17px;
-  font-size: 13px;
+  font-size: 14px;
   color: #7d8b70;
 }
 
 .notation-heading>span:last-child {
-  font-size: 11px;
+  font-size: 12px;
   color: #b1baa2;
 }
 
@@ -1348,7 +1348,7 @@ textarea::placeholder {
 }
 
 .move-number {
-  font-size: 13px;
+  font-size: 14px;
   color: #abb39f;
   text-align: center;
 }
@@ -1359,7 +1359,7 @@ textarea::placeholder {
   justify-content: space-between;
   padding: 6px 10px;
   color: #75836b;
-  font-size: 14px;
+  font-size: 15px;
   border-radius: 4px;
   text-align: left;
   min-width: 0;
@@ -1376,7 +1376,7 @@ textarea::placeholder {
 }
 
 .move-symbol {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -1405,7 +1405,7 @@ textarea::placeholder {
 }
 
 .coach-label>strong {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 550;
   color: #748658;
 }
@@ -1413,11 +1413,11 @@ textarea::placeholder {
 .coach-move {
   margin-left: auto;
   color: #6b8551;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .coach-card p {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.85;
   color: #919d7e;
   margin-top: 7px;
@@ -1425,7 +1425,7 @@ textarea::placeholder {
 
 .coach-card>.text-button {
   margin-top: 9px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .analysis-bottom {
@@ -1457,13 +1457,13 @@ textarea::placeholder {
 }
 
 .card-heading h3 {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   color: #75856b;
 }
 
 .card-heading>span {
-  font-size: 11px;
+  font-size: 12px;
   color: #aeb69e;
 }
 
@@ -1485,7 +1485,7 @@ textarea::placeholder {
   display: grid;
   place-items: center;
   color: #aeb79d;
-  font-size: 12px;
+  font-size: 13px;
   pointer-events: none;
 }
 
@@ -1508,7 +1508,7 @@ textarea::placeholder {
   display: flex;
   justify-content: space-between;
   color: #b4bda3;
-  font-size: 11px;
+  font-size: 12px;
   padding-inline: 2px;
 }
 
@@ -1534,12 +1534,12 @@ textarea::placeholder {
 }
 
 .opening-callout .small-label {
-  font-size: 11px;
+  font-size: 12px;
   color: #9da98a;
 }
 
 .opening-callout h3 {
-  font-size: 15px;
+  font-size: 16px;
   letter-spacing: -0.2px;
   font-weight: 550;
   margin-top: 3px;
@@ -1547,7 +1547,7 @@ textarea::placeholder {
 }
 
 .opening-callout p {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.7;
   color: #a4af92;
   margin-top: 5px;
@@ -1555,7 +1555,7 @@ textarea::placeholder {
 }
 
 .opening-callout .text-button {
-  font-size: 13px;
+  font-size: 14px;
   margin-top: 8px;
 }
 
@@ -1564,7 +1564,7 @@ textarea::placeholder {
   justify-content: space-between;
   align-items: center;
   margin-top: 22px;
-  font-size: 12px;
+  font-size: 13px;
   color: #a7b198;
 }
 
@@ -1580,7 +1580,7 @@ textarea::placeholder {
 }
 
 .workspace-footer .text-button {
-  font-size: 12px;
+  font-size: 13px;
   color: #97a586;
 }
 
@@ -1596,11 +1596,11 @@ textarea::placeholder {
 }
 
 .evaluation-head .section-label {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .evaluation-head h2 {
-  font-size: 35px;
+  font-size: 36px;
   line-height: 1.1;
   margin-top: 8px;
   letter-spacing: -1.5px;
@@ -1608,13 +1608,13 @@ textarea::placeholder {
 }
 
 .evaluation-head p {
-  font-size: 13px;
+  font-size: 14px;
   color: #8c9b7c;
   margin-top: 6px;
 }
 
 .depth-badge {
-  font-size: 13px;
+  font-size: 14px;
   color: #93a080;
   background: #f1f5e9;
   padding: 6px 9px;
@@ -1629,12 +1629,12 @@ textarea::placeholder {
 }
 
 .line-heading h3 {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
 }
 
 .line-heading .text-button {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .engine-line {
@@ -1652,7 +1652,7 @@ textarea::placeholder {
 }
 
 .line-index {
-  font-size: 12px;
+  font-size: 13px;
   color: #a7b297;
   background: #eef2e5;
   border-radius: 3px;
@@ -1674,17 +1674,17 @@ textarea::placeholder {
 
 .variation-depth {
   color: #8a9979;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .engine-line strong {
-  font-size: 15px;
+  font-size: 16px;
   color: #729362;
   font-weight: 600;
 }
 
 .engine-line p {
-  font-size: 14px;
+  font-size: 15px;
   word-spacing: 5px;
   color: #8a9979;
   margin-top: 6px;
@@ -1707,12 +1707,12 @@ textarea::placeholder {
 }
 
 .engine-explainer strong {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
 }
 
 .engine-explainer p {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.8;
   color: #a2ae90;
   margin-top: 4px;
@@ -1729,13 +1729,13 @@ textarea::placeholder {
 }
 
 .notes-panel h3 {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 500;
   letter-spacing: -0.4px;
 }
 
 .notes-panel p {
-  font-size: 14px;
+  font-size: 15px;
   color: #9ea88e;
   line-height: 1.8;
   margin-top: 8px;
@@ -1746,7 +1746,7 @@ textarea::placeholder {
   margin-top: 22px;
   margin-bottom: 8px;
   color: #8c9d7a;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .notes-panel textarea {
@@ -1755,14 +1755,14 @@ textarea::placeholder {
   background: #fafcf5;
   border-radius: 6px;
   padding: 12px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.8;
   resize: vertical;
   min-height: 130px;
 }
 
 .saved-note {
-  font-size: 12px;
+  font-size: 13px;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -1772,7 +1772,7 @@ textarea::placeholder {
 
 .empty-inline {
   padding: 25px 17px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.8;
   color: #a4b092;
   text-align: center;
@@ -1817,13 +1817,13 @@ textarea::placeholder {
 
 .modal-heading h2 {
   font-family: var(--app-font);
-  font-size: 20px;
+  font-size: 21px;
   letter-spacing: -0.7px;
   font-weight: 600;
 }
 
 .modal-description {
-  font-size: 15px;
+  font-size: 16px;
   color: #8f9b83;
   line-height: 1.9;
   margin-bottom: 20px;
@@ -1838,7 +1838,7 @@ textarea::placeholder {
 
 .field-label {
   display: block;
-  font-size: 14px;
+  font-size: 15px;
   color: #7f9072;
   margin-bottom: 9px;
 }
@@ -1849,7 +1849,7 @@ textarea::placeholder {
   border: 1px solid #dfe6d5;
   border-radius: 7px;
   font-family: var(--app-font);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.8;
   padding: 14px;
   resize: vertical;
@@ -1864,7 +1864,7 @@ textarea::placeholder {
 }
 
 .import-options .text-button {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .error-message {
@@ -1874,14 +1874,14 @@ textarea::placeholder {
   background: #fbefea;
   color: #b06c5d;
   padding: 10px 12px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.7;
   margin: 12px;
   border-radius: 5px;
 }
 
 .error-message>button {
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .modal .error-message {
@@ -1898,13 +1898,13 @@ textarea::placeholder {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font-size: 15px;
+  font-size: 16px;
   color: #718565;
   margin-bottom: 12px;
 }
 
 .settings-section>label>strong {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   color: #547847;
 }
@@ -1922,7 +1922,7 @@ textarea::placeholder {
   padding: 9px;
   border: 1px solid #e2e7d8;
   border-radius: 5px;
-  font-size: 13px;
+  font-size: 14px;
   color: #87977a;
   background: #fff;
 }
@@ -1969,13 +1969,13 @@ textarea::placeholder {
 .range-labels {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: 13px;
   color: #aab39a;
   margin-top: 7px;
 }
 
 .settings-section p {
-  font-size: 13px;
+  font-size: 14px;
   color: #a1ad90;
   line-height: 1.9;
   margin-top: 12px;
@@ -1987,7 +1987,7 @@ select {
   border-radius: 5px;
   background: #fff;
   padding: 10px;
-  font-size: 14px;
+  font-size: 15px;
   color: #7d8e6c;
 }
 
@@ -2002,12 +2002,12 @@ select {
 }
 
 .settings-engine strong {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
 }
 
 .settings-engine p {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.8;
   margin-top: 4px;
   color: #9daa8c;
@@ -2020,13 +2020,13 @@ select {
 }
 
 .prose {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.9;
   color: #87977a;
 }
 
 .prose h3 {
-  font-size: 20px;
+  font-size: 21px;
   line-height: 1.4;
   letter-spacing: -0.7px;
   margin-block: 12px;
@@ -2057,7 +2057,7 @@ select {
 .prose .about-legal-note {
   margin-top: 14px;
   margin-bottom: 0;
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.65;
   opacity: 0.85;
 }
@@ -2081,14 +2081,14 @@ select {
 }
 
 .help-sources strong {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   color: #718963;
   display: block;
 }
 
 .help-sources span {
-  font-size: 12px;
+  font-size: 13px;
   color: #a9b596;
   display: block;
   margin-top: 4px;
@@ -2108,7 +2108,7 @@ select {
   padding: 9px 12px;
   border-radius: 9px;
   z-index: 100;
-  font-size: 15px;
+  font-size: 16px;
   color: #68855b;
   max-width: 90vw;
 }
@@ -2133,7 +2133,7 @@ select {
 
 .learning-page .page-intro h1,
 .library-page .page-intro h1 {
-  font-size: 37px;
+  font-size: 38px;
   line-height: 1.3;
 }
 
@@ -2161,7 +2161,7 @@ select {
 
 .learning-counter strong {
   font-family: var(--app-font);
-  font-size: 36px;
+  font-size: 37px;
   font-weight: 500;
   letter-spacing: -1px;
   color: #749361;
@@ -2169,7 +2169,7 @@ select {
 
 .learning-counter>span {
   color: #a0ac8f;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.8;
 }
 
@@ -2184,7 +2184,7 @@ select {
 }
 
 .feature-chess-icon {
-  font-size: 60px;
+  font-size: 61px;
   line-height: 1;
   color: #9eb982;
   width: 62px;
@@ -2193,14 +2193,14 @@ select {
 
 .feature-banner h2 {
   font-family: var(--app-font);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.5px;
   margin-top: 5px;
 }
 
 .feature-banner p {
-  font-size: 14px;
+  font-size: 15px;
   color: #99a889;
   line-height: 1.8;
   margin-top: 7px;
@@ -2219,7 +2219,7 @@ select {
 }
 
 .catalog-toolbar h3 {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   color: #8c9b7c;
 }
@@ -2234,7 +2234,7 @@ select {
 }
 
 .segmented>button {
-  font-size: 14px;
+  font-size: 15px;
   color: #96a285;
   white-space: nowrap;
   padding: 8px 12px;
@@ -2269,7 +2269,7 @@ select {
   border: 0;
   width: 100%;
   min-width: 0;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .opening-grid {
@@ -2348,7 +2348,7 @@ select {
   position: absolute;
   left: 13px;
   top: 13px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 1px;
   background: #f9fcf1bf;
@@ -2364,7 +2364,7 @@ select {
   top: 11px;
   background: #f8fff3e3;
   padding: 4px 6px;
-  font-size: 12px;
+  font-size: 13px;
   display: flex;
   gap: 4px;
   align-items: center;
@@ -2380,12 +2380,12 @@ select {
   display: flex;
   justify-content: space-between;
   color: #b0bba1;
-  font-size: 12px;
+  font-size: 13px;
   margin-bottom: 9px;
 }
 
 .opening-card-meta>span:first-child {
-  font-size: 12px;
+  font-size: 13px;
   color: #839770;
 }
 
@@ -2394,7 +2394,7 @@ select {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 550;
   letter-spacing: -0.4px;
 }
@@ -2409,7 +2409,7 @@ select {
 }
 
 .opening-card p {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.9;
   color: #a4af96;
   margin-top: 8px;
@@ -2421,7 +2421,7 @@ select {
   flex-wrap: wrap;
   gap: 7px;
   font-family: var(--app-font);
-  font-size: 12px;
+  font-size: 13px;
   color: #a4b290;
   margin-top: 14px;
   padding-top: 12px;
@@ -2442,14 +2442,14 @@ select {
 
 .study-theory h3 {
   font-family: var(--app-font);
-  font-size: 24px;
+  font-size: 25px;
   font-weight: 550;
   letter-spacing: -0.8px;
   margin-top: 18px;
 }
 
 .study-theory>p {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.9;
   color: #9ba88c;
   margin-top: 12px;
@@ -2467,14 +2467,14 @@ select {
   align-items: flex-start;
   border-bottom: 1px solid #e9eedf;
   padding: 13px 0;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.8;
   color: #8c9c7b;
 }
 
 .study-theory li>span {
   font-family: var(--app-font);
-  font-size: 14px;
+  font-size: 15px;
   color: #bac7ab;
   flex-shrink: 0;
   padding-top: 2px;
@@ -2493,7 +2493,7 @@ select {
 }
 
 .study-tip p {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.9;
   color: #9aaa89;
   margin: 0;
@@ -2510,7 +2510,7 @@ select {
   display: flex;
   gap: 6px;
   align-items: center;
-  font-size: 14px;
+  font-size: 15px;
   color: #b0bca1;
   padding: 0 0 10px;
   border-bottom: 2px solid transparent;
@@ -2526,13 +2526,13 @@ select {
   align-items: center;
   gap: 7px;
   color: #92a47b;
-  font-size: 13px;
+  font-size: 14px;
   margin-bottom: 12px;
 }
 
 .trainer-instruction>span:last-child {
   margin-left: auto;
-  font-size: 13px;
+  font-size: 14px;
   color: #b8c1a9;
 }
 
@@ -2544,7 +2544,7 @@ select {
   display: flex;
   gap: 8px;
   align-items: flex-start;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.9;
   padding: 13px 0;
   color: #a0ad8c;
@@ -2572,7 +2572,7 @@ select {
   color: #aaa06c;
   border: 1px solid #ebe6ce;
   padding: 12px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.9;
   border-radius: 6px;
   margin-top: 13px;
@@ -2596,13 +2596,13 @@ select {
 }
 
 .academy-progress strong {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   color: #8c9e79;
 }
 
 .academy-progress span {
-  font-size: 13px;
+  font-size: 14px;
   color: #b0bba0;
 }
 
@@ -2625,7 +2625,7 @@ select {
 
 .academy-feature h2 {
   font-family: var(--app-font);
-  font-size: 25px;
+  font-size: 26px;
   letter-spacing: -0.9px;
   line-height: 1.5;
   font-weight: 550;
@@ -2633,7 +2633,7 @@ select {
 }
 
 .academy-feature p {
-  font-size: 14px;
+  font-size: 15px;
   color: #9dac8c;
   max-width: 330px;
   line-height: 1.9;
@@ -2697,7 +2697,7 @@ select {
 .illustration-spark {
   position: absolute;
   color: #aac28c;
-  font-size: 32px;
+  font-size: 33px;
 }
 
 .spark-1 {
@@ -2708,7 +2708,7 @@ select {
 .spark-2 {
   right: 22px;
   top: 64px;
-  font-size: 22px;
+  font-size: 23px;
 }
 
 .illustration-note {
@@ -2724,7 +2724,7 @@ select {
   border: 1px solid #dde7d1;
   border-radius: 7px;
   z-index: 4;
-  font-size: 13px;
+  font-size: 14px;
   color: #8caa72;
   transform: rotate(-5deg);
 }
@@ -2778,7 +2778,7 @@ select {
 }
 
 .lesson-number {
-  font-size: 15px;
+  font-size: 16px;
   color: #c1cbb5;
 }
 
@@ -2787,23 +2787,23 @@ select {
   gap: 5px;
   align-items: center;
   color: #95b17b;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .lesson-card .small-label {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1.1px;
 }
 
 .lesson-card h3 {
-  font-size: 18px;
+  font-size: 19px;
   letter-spacing: -0.4px;
   font-weight: 550;
   margin-top: 7px;
 }
 
 .lesson-card p {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.8;
   color: #a7b298;
   margin-top: 8px;
@@ -2817,7 +2817,7 @@ select {
   border-top: 1px solid #ecf0e3;
   padding-top: 13px;
   margin-top: 18px;
-  font-size: 12px;
+  font-size: 13px;
   color: #b2bea2;
   gap: 7px;
 }
@@ -2841,19 +2841,19 @@ select {
 
 .puzzle-counter strong {
   font-family: var(--app-font);
-  font-size: 27px;
+  font-size: 28px;
   font-weight: 500;
   letter-spacing: -1px;
 }
 
 .puzzle-counter strong>span {
-  font-size: 17px;
+  font-size: 18px;
   color: #c3ceba;
 }
 
 .puzzle-counter>span {
   color: #a3b192;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .puzzle-layout {
@@ -2878,13 +2878,13 @@ select {
 }
 
 .puzzle-title h2 {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 500;
   letter-spacing: -0.3px;
 }
 
 .puzzle-title>span:last-child {
-  font-size: 13px;
+  font-size: 14px;
   color: #b3c0a1;
   margin-left: auto;
 }
@@ -2908,7 +2908,7 @@ select {
 }
 
 .puzzle-sidebar-head h3 {
-  font-size: 21px;
+  font-size: 22px;
   font-weight: 500;
   letter-spacing: -0.7px;
   line-height: 1.5;
@@ -2916,7 +2916,7 @@ select {
 }
 
 .puzzle-sidebar-head p {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.9;
   color: #a5b294;
   margin-top: 10px;
@@ -2941,7 +2941,7 @@ select {
 }
 
 .puzzle-list-item>span {
-  font-size: 14px;
+  font-size: 15px;
   color: #b4c0a4;
 }
 
@@ -2950,14 +2950,14 @@ select {
 }
 
 .puzzle-list-item strong {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   color: #8c9f79;
   display: block;
 }
 
 .puzzle-list-item small {
-  font-size: 12px;
+  font-size: 13px;
   color: #b1bda1;
   display: block;
   margin-top: 5px;
@@ -3002,14 +3002,14 @@ select {
 
 .puzzle-stat strong {
   font-family: var(--app-font);
-  font-size: 21px;
+  font-size: 22px;
   font-weight: 500;
   letter-spacing: -0.5px;
   color: #7d9469;
 }
 
 .puzzle-stat span {
-  font-size: 11px;
+  font-size: 12px;
   color: #a3b192;
 }
 
@@ -3034,7 +3034,7 @@ select {
 
 .puzzle-side-info > p {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.75;
   color: #a5b294;
 }
@@ -3080,7 +3080,7 @@ select {
 .chess-clock {
   font-family: var(--app-font);
   font-variant-numeric: tabular-nums;
-  font-size: 21px;
+  font-size: 22px;
   letter-spacing: 1px;
   background: #eef2e5;
   border: 1px solid #e2e9d6;
@@ -3109,7 +3109,7 @@ select {
 }
 
 .bot-board-actions>.button {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .bot-config {
@@ -3169,20 +3169,20 @@ select {
 }
 
 .bot-persona .small-label {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1.7px;
 }
 
 .bot-persona h2 {
   font-family: var(--app-font);
-  font-size: 26px;
+  font-size: 27px;
   font-weight: 550;
   letter-spacing: -0.8px;
   margin-top: 5px;
 }
 
 .bot-persona p {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.9;
   color: #a4b292;
   margin: 9px auto 0;
@@ -3197,7 +3197,7 @@ select {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: 15px;
   color: #839970;
   font-weight: 500;
   margin-bottom: 10px;
@@ -3226,7 +3226,7 @@ select {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 13px;
+  font-size: 14px;
   background: #ecf1e2;
   color: #a5b494;
   flex-shrink: 0;
@@ -3238,14 +3238,14 @@ select {
 
 .bot-levels strong {
   display: block;
-  font-size: 14px;
+  font-size: 15px;
   color: #94a880;
   font-weight: 500;
 }
 
 .bot-levels small {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   color: #b1bfa1;
   margin-top: 3px;
   white-space: nowrap;
@@ -3281,7 +3281,7 @@ select {
   border-radius: 5px;
   padding: 8px;
   color: #a5b594;
-  font-size: 13px;
+  font-size: 14px;
   height: 39px;
 }
 
@@ -3300,7 +3300,7 @@ select {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 14px;
   color: #a1b38e;
   margin-top: 15px;
   line-height: 1.7;
@@ -3316,14 +3316,14 @@ select {
 
 .bot-config>.text-button.full {
   margin-top: 12px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .bot-note {
   display: flex;
   gap: 6px;
   align-items: flex-start;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.9;
   color: #b3c0a3;
   margin-top: 15px;
@@ -3346,7 +3346,7 @@ select {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 15px;
   color: #8fa97a;
   padding: 14px;
   background: #eff5e6;
@@ -3362,7 +3362,7 @@ select {
 
 .bot-game-status>.text-button {
   margin-left: auto;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .spin {
@@ -3410,11 +3410,11 @@ select {
 }
 
 .saved-game-card>.small-label {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .saved-game-card h3 {
-  font-size: 17px;
+  font-size: 18px;
   letter-spacing: -0.5px;
   font-weight: 500;
   line-height: 1.6;
@@ -3422,14 +3422,14 @@ select {
 }
 
 .saved-game-card p {
-  font-size: 14px;
+  font-size: 15px;
   color: #a3b190;
   line-height: 1.9;
   margin-top: 8px;
 }
 
 .saved-game-card p>span {
-  font-size: 12px;
+  font-size: 13px;
   color: #bec9ae;
   margin: 0 5px;
 }
@@ -3444,7 +3444,7 @@ select {
 }
 
 .saved-card-bottom>span {
-  font-size: 13px;
+  font-size: 14px;
   color: #b2c09d;
   flex: 1;
 }
@@ -3452,11 +3452,11 @@ select {
 .saved-card-bottom .button {
   min-height: 30px;
   padding: 7px 10px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .saved-card-bottom .text-button {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .empty-state {
@@ -3471,14 +3471,14 @@ select {
 
 .empty-state h3,
 .empty-state h2 {
-  font-size: 23px;
+  font-size: 24px;
   letter-spacing: -0.7px;
   font-weight: 500;
   margin-top: 18px;
 }
 
 .empty-state p {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.9;
   color: #a8b698;
   margin-top: 10px;
@@ -3531,7 +3531,7 @@ select {
   }
 
   .coach-card p {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .review-overview {
@@ -3555,11 +3555,11 @@ select {
   }
 
   .page-intro h1 {
-    font-size: 37px;
+    font-size: 38px;
   }
 
   .page-intro p {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .opening-card-art {
@@ -3581,12 +3581,12 @@ select {
   }
 
   .page-intro h1 {
-    font-size: 26px;
+    font-size: 27px;
     letter-spacing: -1px;
   }
 
   .intro-actions .button {
-    font-size: 13px;
+    font-size: 14px;
     padding: 9px 11px;
     gap: 6px;
   }
@@ -3612,7 +3612,7 @@ select {
   }
 
   .opening-callout h3 {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .classification-summary {
@@ -3620,7 +3620,7 @@ select {
   }
 
   .coach-card p {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .analysis-panel .move-list {
@@ -3628,7 +3628,7 @@ select {
   }
 
   .accuracy-scores strong {
-    font-size: 25px;
+    font-size: 26px;
   }
 
   .opening-grid,
@@ -3641,16 +3641,16 @@ select {
   }
 
   .opening-card h3 {
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .opening-card p {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .learning-page .page-intro h1,
   .library-page .page-intro h1 {
-    font-size: 30px;
+    font-size: 31px;
   }
 
   .feature-banner {
@@ -3659,7 +3659,7 @@ select {
   }
 
   .feature-banner h2 {
-    font-size: 18px;
+    font-size: 19px;
   }
 
   .learning-counter {
@@ -3673,7 +3673,7 @@ select {
   }
 
   .learning-counter strong {
-    font-size: 30px;
+    font-size: 31px;
   }
 
   .catalog-toolbar {
@@ -3681,7 +3681,7 @@ select {
   }
 
   .academy-feature h2 {
-    font-size: 23px;
+    font-size: 24px;
   }
 
   .hero-piece.piece-2 {
@@ -3697,7 +3697,7 @@ select {
   }
 
   .lesson-bottom>span:last-child {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .bot-layout {
@@ -3732,7 +3732,7 @@ select {
   }
 
   .page-intro p {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .analysis-grid {
@@ -3785,7 +3785,7 @@ select {
   }
 
   .coach-card p {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .analysis-bottom {
@@ -3821,11 +3821,11 @@ select {
   }
 
   .academy-progress strong {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .academy-progress span {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .academy-progress svg {
@@ -3931,7 +3931,7 @@ select {
   }
 
   .kuda-shell nav button {
-    font-size: 15px;
+    font-size: 16px;
     gap: 8px;
     padding-inline: 10px;
   }
@@ -3945,7 +3945,7 @@ select {
   }
 
   .page-intro h1 {
-    font-size: 24px;
+    font-size: 25px;
   }
 
   .page-intro .intro-actions {
@@ -3953,7 +3953,7 @@ select {
   }
 
   .intro-actions .button {
-    font-size: 12px;
+    font-size: 13px;
     padding: 8px;
   }
 
@@ -3962,7 +3962,7 @@ select {
   }
 
   .breadcrumb {
-    font-size: 15px;
+    font-size: 16px;
     gap: 9px;
   }
 
@@ -3992,7 +3992,7 @@ select {
   }
 
   .workspace-footer {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .board-under>span:last-child {
@@ -4001,7 +4001,7 @@ select {
 
   .learning-page .page-intro h1,
   .library-page .page-intro h1 {
-    font-size: 27px;
+    font-size: 28px;
   }
 
   .learning-page .page-intro p,
@@ -4018,7 +4018,7 @@ select {
   }
 
   .academy-feature h2 {
-    font-size: 22px;
+    font-size: 23px;
   }
 
   .academy-illustration {
@@ -4044,11 +4044,11 @@ select {
 
   .opening-card p {
     min-height: 0;
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .opening-card h3 {
-    font-size: 18px;
+    font-size: 19px;
   }
 
   .feature-banner {
@@ -4064,20 +4064,20 @@ select {
   }
 
   .feature-banner h2 {
-    font-size: 17px;
+    font-size: 18px;
     line-height: 1.6;
   }
 
   .feature-banner p {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .feature-banner .small-label {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .segmented>button {
-    font-size: 12px;
+    font-size: 13px;
     padding: 7px 9px;
   }
 
@@ -4124,15 +4124,15 @@ select {
   }
 
   .puzzle-title h2 {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .puzzle-title .subtle-pill {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .puzzle-navigation .button {
-    font-size: 13px;
+    font-size: 14px;
     padding: 9px 10px;
   }
 
@@ -4145,20 +4145,20 @@ select {
   }
 
   .lesson-card h3 {
-    font-size: 18px;
+    font-size: 19px;
   }
 
   .lesson-card p {
-    font-size: 15px;
+    font-size: 16px;
     min-height: 0;
   }
 
   .lesson-bottom>span:last-child {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .lesson-bottom {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .library-page .page-intro {
@@ -4167,16 +4167,16 @@ select {
   }
 
   .library-page .page-intro>.button {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .study-theory>h3 {
-    font-size: 22px;
+    font-size: 23px;
   }
 
   .study-theory>p,
   .study-theory li {
-    font-size: 15px;
+    font-size: 16px;
   }
 }
 
@@ -4192,11 +4192,11 @@ select {
   }
 
   .page-intro h1 {
-    font-size: 26px;
+    font-size: 27px;
   }
 
   .page-intro p {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .intro-actions {
@@ -4207,7 +4207,7 @@ select {
   }
 
   .intro-actions .button {
-    font-size: 14px;
+    font-size: 15px;
     min-height: 34px;
     padding: 9px 12px;
   }
@@ -4229,11 +4229,11 @@ select {
   }
 
   .game-heading h2 {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .game-heading .subtle-pill {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .board-controls {
@@ -4254,12 +4254,12 @@ select {
   }
 
   .coordinate {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .square>img {
-    width: 91%;
-    height: 91%;
+    width: 95%;
+    height: 95%;
   }
 
   .player-row {
@@ -4276,7 +4276,7 @@ select {
   }
 
   .player-name strong {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .workspace-footer {
@@ -4294,7 +4294,7 @@ select {
   }
 
   .modal-heading h2 {
-    font-size: 18px;
+    font-size: 19px;
   }
 
   .board-theme-options {
@@ -4302,7 +4302,7 @@ select {
   }
 
   .board-theme-options>button {
-    font-size: 12px;
+    font-size: 13px;
     gap: 4px;
     padding: 8px 6px;
     flex-wrap: wrap;
@@ -4318,11 +4318,11 @@ select {
   }
 
   .accuracy-scores strong {
-    font-size: 28px;
+    font-size: 29px;
   }
 
   .coach-card p {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .profile-avatar {
@@ -4337,7 +4337,7 @@ select {
 
   .breadcrumb {
     gap: 6px;
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .kuda-shell>section>header>div {
@@ -4350,7 +4350,7 @@ select {
   }
 
   .academy-feature h2 {
-    font-size: 21px;
+    font-size: 22px;
   }
 
   .academy-feature p {
@@ -4364,11 +4364,11 @@ select {
 
   .learning-page .page-intro h1,
   .library-page .page-intro h1 {
-    font-size: 28px;
+    font-size: 29px;
   }
 
   .trainer-actions .button {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .bot-board-actions {
@@ -4377,7 +4377,7 @@ select {
   }
 
   .bot-board-actions .button {
-    font-size: 12px;
+    font-size: 13px;
     padding: 8px 9px;
   }
 
@@ -4386,17 +4386,17 @@ select {
   }
 
   .bot-game-status {
-    font-size: 13px;
+    font-size: 14px;
     flex-wrap: wrap;
   }
 
   .chess-clock {
-    font-size: 18px;
+    font-size: 19px;
     min-width: 70px;
   }
 
   .color-choices>button {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .bot-config {
@@ -4404,35 +4404,35 @@ select {
   }
 
   .bot-levels strong {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .bot-levels small {
-    font-size: 12px;
-  }
-
-  .bot-note {
     font-size: 13px;
   }
 
-  .config-group>label {
-    font-size: 15px;
-  }
-
-  .checkbox-label {
+  .bot-note {
     font-size: 14px;
   }
 
-  .bot-persona p {
+  .config-group>label {
+    font-size: 16px;
+  }
+
+  .checkbox-label {
     font-size: 15px;
+  }
+
+  .bot-persona p {
+    font-size: 16px;
   }
 
   .puzzle-title h2 {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .puzzle-navigation .button {
-    font-size: 12px;
+    font-size: 13px;
     gap: 4px;
     padding-inline: 8px;
   }
@@ -4448,16 +4448,16 @@ select {
   }
 
   .empty-state h2 {
-    font-size: 21px;
+    font-size: 22px;
   }
 
   .content-note {
-    font-size: 12px;
+    font-size: 13px;
     text-align: center;
   }
 
   .toast {
-    font-size: 14px;
+    font-size: 15px;
     width: max-content;
     max-width: calc(100vw - 32px);
   }
@@ -4490,7 +4490,7 @@ select {
 }
 
 .kuda-shell nav>div>div>span {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1.25px;
   padding: 0 11px 9px;
 }
@@ -4519,7 +4519,7 @@ select {
 }
 
 .sidebar-learning h3 {
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.65;
 }
 
@@ -4533,7 +4533,7 @@ select {
 
 .sidebar-learning button {
   margin-top: 12px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .sidebar-progress {
@@ -4541,16 +4541,16 @@ select {
 }
 
 .sidebar-progress-label {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .sidebar-bottom {
   padding-top: 16px;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .sidebar-bottom>span:last-child {
-  font-size: 10px;
+  font-size: 11px;
 }
 
 @media (max-height: 790px) {
@@ -4563,12 +4563,12 @@ select {
   }
 
   .sidebar-learning h3 {
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.65;
   }
 
   .sidebar-learning button {
-    font-size: 12px;
+    font-size: 13px;
     margin-top: 8px;
   }
 
@@ -4577,7 +4577,7 @@ select {
   }
 
   .sidebar-progress-label {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .sidebar-footer-content {
@@ -4643,7 +4643,7 @@ select {
 }
 
 .critical-symbol {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
   width: 23px;
   text-align: center;
@@ -4654,37 +4654,37 @@ select {
 }
 
 .critical-moment strong {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   color: #789164;
 }
 
 .critical-moment>div>span {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   color: #9ba98a;
   margin-top: 4px;
 }
 
 .critical-loss {
-  font-size: 16px;
+  font-size: 17px;
   color: #b08a61;
   text-align: right;
 }
 
 .critical-loss>small {
   display: block;
-  font-size: 10px;
+  font-size: 11px;
   color: #b7b397;
   margin-top: 4px;
 }
 
 .critical-moments .card-heading h3 {
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .critical-moments .card-heading>span {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 @media (max-width: 760px) {

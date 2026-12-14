@@ -1,6 +1,7 @@
 import { useDesktopBoardSize } from "../hooks/useDesktopBoardSize";
 import { useMobileLayout } from "../hooks/useMobileLayout";
 import Title from "../components/Title";
+import Select from "../components/Select";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Chess } from "chess.js";
 import type { Color } from "chess.js";
@@ -997,27 +998,50 @@ export default function BotPage({
                         {language === "en" ? "Games" : "Mini Game Lainnya"}
                       </Title>
                       <div className="bot-mini-selects">
-                        <select
+                        <Select
                           id="bot-mini-category"
                           value={miniGame?.category ?? "full"}
-                          onChange={(event) => selectMiniGame(BOT_MINI_GAMES.find((game) => game.category === event.target.value)?.id ?? null)}
-                        >
-                          <option value="full">{language === "en" ? "Full Game" : "Permainan Biasa"}</option>
-                          {MINI_GAME_CATEGORIES.map((category) => (
-                            <option key={category.id} value={category.id}>
-                              {language === "en" ? category.en : category.idLabel}
-                            </option>
-                          ))}
-                        </select>
-                        {miniGame && <select
-                          aria-label={language === "en" ? "Training Position" : "Posisi Latihan"}
-                          value={miniGame.id}
-                          onChange={(event) => selectMiniGame(event.target.value)}
-                        >
-                          {BOT_MINI_GAMES.filter((game) => game.category === miniGame.category).map((game) => (
-                            <option key={game.id} value={game.id}>{game.name[language]}</option>
-                          ))}
-                        </select>}
+                          onChange={(next) =>
+                            selectMiniGame(
+                              BOT_MINI_GAMES.find(
+                                (game) => game.category === next,
+                              )?.id ?? null,
+                            )
+                          }
+                          options={[
+                            {
+                              value: "full",
+                              label:
+                                language === "en"
+                                  ? "Full Game"
+                                  : "Permainan Biasa",
+                            },
+                            ...MINI_GAME_CATEGORIES.map((category) => ({
+                              value: category.id,
+                              label:
+                                language === "en"
+                                  ? category.en
+                                  : category.idLabel,
+                            })),
+                          ]}
+                        />
+                        {miniGame && (
+                          <Select
+                            aria-label={
+                              language === "en"
+                                ? "Training Position"
+                                : "Posisi Latihan"
+                            }
+                            value={miniGame.id}
+                            onChange={(next) => selectMiniGame(next)}
+                            options={BOT_MINI_GAMES.filter(
+                              (game) => game.category === miniGame.category,
+                            ).map((game) => ({
+                              value: game.id,
+                              label: game.name[language],
+                            }))}
+                          />
+                        )}
                       </div>
                     </div>
                     <div className="config-group">

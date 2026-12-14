@@ -1,4 +1,5 @@
 import Title from "./Title";
+import Select from "./Select";
 import { useId } from "react";
 import { useI18n } from "../lib/i18n";
 import { FULL_ENGINE_ENABLED } from "../lib/features";
@@ -33,19 +34,22 @@ export default function EngineOptions({
     <div className="engine-options">
       <div className="settings-section">
         <Title as="label" htmlFor={`${id}-engine`}>{t("Pilih engine")}</Title>
-        <select
+        <Select
           id={`${id}-engine`}
           value={FULL_ENGINE_ENABLED ? value.engine : "lite"}
-          onChange={(e) => {
+          onChange={(next) => {
             onChange({
               ...value,
-              engine: e.target.value as EngineOptionsValue["engine"],
+              engine: next as EngineOptionsValue["engine"],
             });
           }}
-        >
-          <option value="lite">{t("Stockfish 19 Lite")}</option>
-          {FULL_ENGINE_ENABLED && <option value="full">{t("Stockfish 19 Full")}</option>}
-        </select>
+          options={[
+            { value: "lite", label: t("Stockfish 19 Lite") },
+            ...(FULL_ENGINE_ENABLED
+              ? [{ value: "full", label: t("Stockfish 19 Full") }]
+              : []),
+          ]}
+        />
       </div>
       <div className="settings-section">
         <label className="board-sound-setting">
@@ -67,26 +71,23 @@ export default function EngineOptions({
       </div>
       <div className="settings-section">
         <Title as="label" htmlFor={`${id}-depth`}>{t("Batas depth")}</Title>
-        <select
+        <Select
           id={`${id}-depth`}
-          value={value.engineDepth}
-          onChange={(e) =>
+          value={String(value.engineDepth)}
+          onChange={(next) =>
             onChange({
               ...value,
-              engineDepth: Number(e.target.value),
+              engineDepth: Number(next),
             })
           }
-        >
-          <option value={0}>{t("Otomatis · mengikuti waktu")}</option>
-          {t(
-            [8, 12, 16, 20, 24, 30].map((depth) => (
-              <option key={depth} value={depth}>
-                {t("Depth ")}
-                {t(depth)}
-              </option>
-            )),
-          )}
-        </select>
+          options={[
+            { value: "0", label: t("Otomatis · mengikuti waktu") },
+            ...[8, 12, 16, 20, 24, 30].map((depth) => ({
+              value: String(depth),
+              label: `${t("Depth ")}${depth}`,
+            })),
+          ]}
+        />
       </div>
       <div className="settings-section">
         <Title as="label" htmlFor={`${id}-time`}>
@@ -177,24 +178,20 @@ export default function EngineOptions({
       )}
       <div className="settings-section">
         <Title as="label" htmlFor={`${id}-variations`}>{t("Jumlah variasi")}</Title>
-        <select
+        <Select
           id={`${id}-variations`}
-          value={value.multiPV}
-          onChange={(e) =>
+          value={String(value.multiPV)}
+          onChange={(next) =>
             onChange({
               ...value,
-              multiPV: Number(e.target.value),
+              multiPV: Number(next),
             })
           }
-        >
-          {t(
-            [1, 2, 3].map((count) => (
-              <option key={count} value={count}>
-                {t(`${count} variasi`)}
-              </option>
-            )),
-          )}
-        </select>
+          options={[1, 2, 3].map((count) => ({
+            value: String(count),
+            label: t(`${count} variasi`),
+          }))}
+        />
       </div>
     </div>
   );

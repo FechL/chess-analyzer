@@ -3,6 +3,7 @@ import { useDesktopBoardSize } from "../hooks/useDesktopBoardSize";
 import { openingLines } from "../lib/opening-training";
 import type { OpeningProgress } from "../lib/opening-training";
 import Title from "../components/Title";
+import Select from "../components/Select";
 // i18n: rendered text
 import { useI18n } from "@/lib/i18n";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
@@ -1115,39 +1116,31 @@ export function PuzzlesPage({
                   <div className="puzzle-options">
                     <div className="puzzle-filter">
                       <label htmlFor="puzzle-theme">{t("Tema puzzle")}</label>
-                      <select
+                      <Select
                         id="puzzle-theme"
                         value={theme}
-                        onChange={(e) => setTheme(e.target.value)}
-                      >
-                        {t(
-                          PUZZLE_THEMES.map(([id, label]) => (
-                            <option key={id} value={id}>
-                              {t(label)}
-                            </option>
-                          )),
-                        )}
-                      </select>
+                        onChange={setTheme}
+                        options={PUZZLE_THEMES.map(([id, label]) => ({
+                          value: id,
+                          label: t(label),
+                        }))}
+                      />
                     </div>
                     <div className="puzzle-filter">
                       <label htmlFor="puzzle-difficulty">
                         {t("Kesulitan")}
                       </label>
-                      <select
+                      <Select
                         id="puzzle-difficulty"
                         value={difficulty}
-                        onChange={(e) =>
-                          setDifficulty(e.target.value as PuzzleDifficulty)
+                        onChange={(next) =>
+                          setDifficulty(next as PuzzleDifficulty)
                         }
-                      >
-                        {t(
-                          PUZZLE_DIFFICULTIES.map(([id, label]) => (
-                            <option key={id} value={id}>
-                              {t(label)}
-                            </option>
-                          )),
-                        )}
-                      </select>
+                        options={PUZZLE_DIFFICULTIES.map(([id, label]) => ({
+                          value: id,
+                          label: t(label),
+                        }))}
+                      />
                     </div>
                     <div className="puzzle-filter">
                       <label className="board-sound-setting">

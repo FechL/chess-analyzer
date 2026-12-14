@@ -19,7 +19,7 @@
   flex-wrap: wrap;
   gap: 10px 18px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 .opening-study-progress > span {
   display: inline-flex;
@@ -56,12 +56,12 @@
   min-width: max-content;
   gap: 4px;
   padding-inline: 5px;
-  font-size: 10px;
+  font-size: 11px;
   white-space: nowrap;
 }
 .opening-study-panel .panel-tabs small {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 400;
 }
 .opening-mode-picker {
@@ -79,15 +79,15 @@
   justify-content: center;
   gap: 5px;
   padding-inline: 5px;
-  font-size: 12px;
+  font-size: 13px;
 }
 .opening-mode-picker .segmented small {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
 }
 .opening-mode-picker > p {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
   margin: 9px 0 0;
 }
@@ -97,11 +97,11 @@
   gap: 12px;
   margin-top: 12px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 .opening-variation-item .opening-lock-reason {
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.6;
 }
 .opening-lesson-panel {
@@ -120,7 +120,7 @@
 }
 .opening-current-line h2 {
   color: var(--ink);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
   margin: 0;
   min-width: 0;
@@ -130,11 +130,11 @@
 }
 .opening-current-line > span:last-child {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   white-space: nowrap;
 }
 .opening-current-line .subtle-pill {
-  font-size: 10px;
+  font-size: 11px;
 }
 .opening-coach {
   border: 1px solid rgb(111 150 195 / 18%);
@@ -148,10 +148,10 @@
 }
 .opening-coach .small-label {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 .opening-coach h3 {
-  font-size: 22px;
+  font-size: 23px;
   line-height: 1.5;
   color: var(--ink);
   margin: 7px 0 9px;
@@ -166,7 +166,7 @@
 .opening-coach p,
 .opening-lesson-theory > p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.85;
   margin: 0;
 }
@@ -177,7 +177,7 @@
 .opening-coach > small {
   display: block;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.7;
   margin-top: 9px;
 }
@@ -197,7 +197,7 @@
 }
 .opening-lesson-theory h3 {
   color: var(--ink);
-  font-size: 13px;
+  font-size: 14px;
   margin: 19px 0 10px;
 }
 .opening-lesson-theory ol {
@@ -212,12 +212,12 @@
   align-items: baseline;
   gap: 10px;
   color: var(--ink);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.75;
 }
 .opening-lesson-theory li > span {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 .opening-study-tip {
   display: flex;
@@ -234,14 +234,14 @@
 }
 .opening-study-tip p {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.8;
   margin: 0;
 }
 .opening-lesson-panel .notation-heading {
   margin: 18px -18px 0;
   padding: 12px 18px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .opening-lesson-panel .move-list {
   margin: 0 -18px;
@@ -257,7 +257,7 @@
   margin: 0;
   padding: 12px 18px;
   border-radius: 0;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
 }
 .opening-study-footer > span:last-child {
@@ -281,14 +281,14 @@
   justify-content: space-between;
   gap: 10px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   margin-bottom: 12px;
 }
 .opening-browse-banner .text-button {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 10px;
+  font-size: 11px;
 }
 .opening-result {
   padding: 16px 14px;
@@ -299,13 +299,13 @@
 }
 .opening-result p {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.8;
   margin: 14px 0 8px;
 }
 .opening-result > small {
   display: block;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
 }
 .opening-action-dock .button {
@@ -315,7 +315,7 @@
   justify-content: center;
   gap: 6px;
   min-width: 0;
-  font-size: 11px;
+  font-size: 12px;
   padding: 10px 7px;
   white-space: normal;
   line-height: 1.5;
@@ -346,10 +346,10 @@
   display: grid;
   gap: 4px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 10px;
 }
 .opening-result-stats strong {
-  font-size: 20px;
+  font-size: 21px;
   color: var(--ink);
   font-weight: 550;
 }
@@ -366,12 +366,12 @@
   color: #6d9b96;
 }
 .opening-review-empty h2 {
-  font-size: 18px;
+  font-size: 19px;
   color: var(--ink);
   margin: 14px 0 0;
 }
 .opening-review-empty p {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.8;
 }
@@ -398,13 +398,13 @@
 .opening-review-summary h2 {
   margin: 5px 0 8px;
   color: var(--ink);
-  font-size: 16px;
+  font-size: 17px;
 }
 .opening-review-summary p,
 .opening-review-setup p {
   margin: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.75;
 }
 .opening-review-metrics {
@@ -420,16 +420,16 @@
   border: 1px solid var(--line);
   border-radius: 9px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 .opening-review-metrics strong {
   color: var(--ink);
-  font-size: 19px;
+  font-size: 20px;
 }
 .opening-review-setup h3 {
   margin: 0 0 6px;
   color: var(--ink);
-  font-size: 12px;
+  font-size: 13px;
 }
 .opening-review-toggle {
   display: flex;
@@ -444,12 +444,12 @@
   gap: 3px;
 }
 .opening-review-toggle strong {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 550;
 }
 .opening-review-toggle small {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.55;
 }
 .opening-review-setup .opening-review-lock {
@@ -474,7 +474,7 @@
   background: rgb(130 185 163 / 9%);
   color: var(--ink);
   text-align: center;
-  font-size: 12px;
+  font-size: 13px;
 }
 .opening-review-outcome > svg {
   color: #518e80;
@@ -489,7 +489,7 @@
   flex-wrap: wrap;
   gap: 8px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 .opening-review-session-top strong {
   color: var(--ink);
@@ -503,7 +503,7 @@
 .opening-review-session .notation-heading {
   margin: 18px -18px 0;
   padding: 12px 18px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .opening-review-session .opening-coach p {
   margin-top: 8px;
@@ -528,7 +528,7 @@
   width: auto;
 }
 .opening-variations-panel .search-input input {
-  font-size: 11px;
+  font-size: 12px;
   min-width: 0;
   width: 100%;
 }
@@ -538,7 +538,7 @@
   gap: 12px;
   padding: 0 18px 12px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   white-space: nowrap;
 }
 .opening-variation-status .opening-continue-learn {
@@ -597,7 +597,7 @@
   min-width: 0;
 }
 .opening-variation-item strong {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.65;
   font-weight: 500;
   overflow: hidden;
@@ -606,7 +606,7 @@
 }
 .opening-variation-item small {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 .opening-variation-actions {
   display: grid;
@@ -630,11 +630,11 @@
 .opening-load-more {
   margin: 16px auto;
   display: block;
-  font-size: 11px;
+  font-size: 12px;
 }
 .opening-list-empty {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   text-align: center;
   padding: 22px 10px;
 }
@@ -644,7 +644,7 @@
   text-align: center;
   padding: 12px 18px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   text-decoration: none;
 }
 .opening-data-credit:hover {
@@ -685,7 +685,7 @@
     flex-wrap: wrap;
   }
   .opening-study-progress {
-    font-size: 10px;
+    font-size: 11px;
   }
 }
 @media (max-width: 600px) {
@@ -749,13 +749,13 @@
 }
 .opening-overview-intro h2 {
   margin: 0 0 8px;
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.5;
 }
 .opening-overview-panel p {
   margin: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.9;
 }
 .opening-overview-moves {
@@ -763,7 +763,7 @@
   padding: 11px 12px;
   border-radius: 8px;
   background: rgb(141 174 206 / 10%);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.8;
 }
 .opening-overview-panel > section {
@@ -771,7 +771,7 @@
 }
 .opening-overview-panel h3 {
   margin: 0 0 10px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--ink);
 }
@@ -780,7 +780,7 @@
   align-items: center;
   gap: 7px;
   margin: 16px 0 6px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
   color: var(--ink);
 }
@@ -810,18 +810,18 @@
   border: 1px solid var(--line);
   border-radius: 6px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.7;
 }
 .opening-overview-panel .opening-study-tip p {
-  font-size: 12px;
+  font-size: 13px;
 }
 .opening-overview-sources {
   padding-top: 18px;
   border-top: 1px solid var(--line);
 }
 .opening-overview-sources > p {
-  font-size: 11px;
+  font-size: 12px;
 }
 .opening-overview-sources ul {
   list-style: none;
@@ -835,14 +835,14 @@
   align-items: center;
   gap: 6px;
   color: var(--ink);
-  font-size: 12px;
+  font-size: 13px;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .opening-overview-sources small {
   display: block;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.7;
   margin-top: 3px;
 }

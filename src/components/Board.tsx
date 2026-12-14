@@ -570,16 +570,6 @@ export default function Board({
                       />
                     ),
                   )}
-                  {premoveIndex >= 0 && (
-                    <span
-                      className="premove-number"
-                      aria-label={
-                        t("Antrean premove") + " " + (premoveIndex + 1)
-                      }
-                    >
-                      {premoveIndex + 1}
-                    </span>
-                  )}
                   {t(
                     badge && (
                       <span

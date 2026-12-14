@@ -1,5 +1,6 @@
 // i18n: rendered text
 import { useI18n } from "@/lib/i18n";
+import Select from "./Select";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, LoaderCircle, Search } from "lucide-react";
 import { readStorage, writeStorage, type GameData } from "../lib/chess";
@@ -144,12 +145,11 @@ export default function OnlineImport({
       {t(
         archives.length > 0 && (
           <label className="online-month">
-            <select
+            <Select
               value={month}
               aria-label={t("Arsip bulan")}
               disabled={busy}
-              onChange={(e) => {
-                const url = e.target.value;
+              onChange={(url) => {
                 setMonth(url);
                 setGames([]);
                 setLimit(20);
@@ -162,26 +162,23 @@ export default function OnlineImport({
                   }
                 });
               }}
-            >
-              {t(
-                archives.map((url) => {
-                  const [year, month] = url.split("/").slice(-2).map(Number);
-                  return (
-                    <option key={url} value={url}>
-                      {t(
-                        new Date(
-                          Date.UTC(year, month - 1, 1),
-                        ).toLocaleDateString(t("id-ID"), {
-                          month: "long",
-                          year: "numeric",
-                          timeZone: "UTC",
-                        }),
-                      )}
-                    </option>
-                  );
-                }),
-              )}
-            </select>
+              options={archives.map((url) => {
+                const [year, archiveMonth] = url
+                  .split("/")
+                  .slice(-2)
+                  .map(Number);
+                return {
+                  value: url,
+                  label: new Date(
+                    Date.UTC(year, archiveMonth - 1, 1),
+                  ).toLocaleDateString(t("id-ID"), {
+                    month: "long",
+                    year: "numeric",
+                    timeZone: "UTC",
+                  }),
+                };
+              })}
+            />
           </label>
         ),
       )}

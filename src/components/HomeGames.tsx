@@ -32,6 +32,7 @@ import type {
 import { useI18n } from "../lib/i18n";
 import Title from "./Title";
 import RecentGameRow from "./RecentGameRow";
+import Select from "./Select";
 import { gameAccuracyKey, readGameAccuracies } from "../lib/game-accuracy";
 import {
   DashboardPopover,
@@ -282,17 +283,16 @@ export default function HomeGames({
               }
             }}
           >
-            <select
+            <Select
               aria-label={t("Platform pemain")}
               value={source}
               disabled={checkingPlayer}
-              onChange={(event) =>
-                setSource(event.target.value as SavedPlayer["source"])
-              }
-            >
-              <option value="chesscom">Chess.com</option>
-              <option value="lichess">Lichess</option>
-            </select>
+              onChange={(next) => setSource(next as SavedPlayer["source"])}
+              options={[
+                { value: "chesscom", label: "Chess.com" },
+                { value: "lichess", label: "Lichess" },
+              ]}
+            />
             <input
               aria-label={t("Username")}
               placeholder={t("Username")}
@@ -333,20 +333,18 @@ export default function HomeGames({
         )}
         {!adding && selected && (
           <div className="home-player-selector">
-            <select
+            <Select
               aria-label={t("Pemain tersimpan")}
               value={selected.id}
-              onChange={(event) => {
+              onChange={(next) => {
                 pendingAutoFetch.current = null;
-                setSelectedId(event.target.value);
+                setSelectedId(next);
               }}
-            >
-              {players.map((player) => (
-                <option key={player.id} value={player.id}>
-                  {platform(player)} · {player.username}
-                </option>
-              ))}
-            </select>
+              options={players.map((player) => ({
+                value: player.id,
+                label: `${platform(player)} · ${player.username}`,
+              }))}
+            />
             <button
               className="icon-button"
               aria-label={t("Hapus pemain tersimpan")}
@@ -389,82 +387,78 @@ export default function HomeGames({
                 <div className="home-game-date-filters">
                   <label>
                     {t("Tahun")}
-                    <select
+                    <Select
                       aria-label={t("Tahun permainan")}
-                      value={filter.year || ""}
-                      onChange={(event) =>
+                      value={filter.year ? String(filter.year) : ""}
+                      onChange={(next) =>
                         setFilter({
-                          year: Number(event.target.value) || undefined,
+                          year: Number(next) || undefined,
                         })
                       }
-                    >
-                      <option value="">{t("Semua tahun")}</option>
-                      {Array.from(
-                        { length: currentYear - 1899 },
-                        (_, n) => currentYear - n,
-                      ).map((n) => (
-                        <option key={n} value={n}>
-                          {n}
-                        </option>
-                      ))}
-                    </select>
+                      options={[
+                        { value: "", label: t("Semua tahun") },
+                        ...Array.from(
+                          { length: currentYear - 1899 },
+                          (_, n) => currentYear - n,
+                        ).map((n) => ({ value: String(n), label: String(n) })),
+                      ]}
+                    />
                   </label>
                   <label>
                     {t("Bulan")}
-                    <select
+                    <Select
                       aria-label={t("Bulan permainan")}
                       disabled={!filter.year}
-                      value={filter.month || ""}
-                      onChange={(event) =>
+                      value={filter.month ? String(filter.month) : ""}
+                      onChange={(next) =>
                         setFilter({
                           year: filter.year,
-                          month: Number(event.target.value) || undefined,
+                          month: Number(next) || undefined,
                         })
                       }
-                    >
-                      <option value="">{t("Semua bulan")}</option>
-                      {Array.from({ length: 12 }, (_, n) => n + 1).map((n) => (
-                        <option key={n} value={n}>
-                          {new Date(
-                            Date.UTC(2020, n - 1, 1),
-                          ).toLocaleDateString(t("id-ID"), {
-                            month: "long",
-                            timeZone: "UTC",
-                          })}
-                        </option>
-                      ))}
-                    </select>
+                      options={[
+                        { value: "", label: t("Semua bulan") },
+                        ...Array.from({ length: 12 }, (_, n) => n + 1).map(
+                          (n) => ({
+                            value: String(n),
+                            label: new Date(
+                              Date.UTC(2020, n - 1, 1),
+                            ).toLocaleDateString(t("id-ID"), {
+                              month: "long",
+                              timeZone: "UTC",
+                            }),
+                          }),
+                        ),
+                      ]}
+                    />
                   </label>
                   <label>
                     {t("Hari")}
-                    <select
+                    <Select
                       aria-label={t("Hari permainan")}
                       disabled={!filter.year || !filter.month}
-                      value={filter.day || ""}
-                      onChange={(event) =>
+                      value={filter.day ? String(filter.day) : ""}
+                      onChange={(next) =>
                         setFilter({
                           ...filter,
-                          day: Number(event.target.value) || undefined,
+                          day: Number(next) || undefined,
                         })
                       }
-                    >
-                      <option value="">{t("Semua tanggal")}</option>
-                      {Array.from(
-                        {
-                          length:
-                            filter.year && filter.month
-                              ? new Date(
-                                  Date.UTC(filter.year, filter.month, 0),
-                                ).getUTCDate()
-                              : 31,
-                        },
-                        (_, n) => n + 1,
-                      ).map((n) => (
-                        <option key={n} value={n}>
-                          {n}
-                        </option>
-                      ))}
-                    </select>
+                      options={[
+                        { value: "", label: t("Semua tanggal") },
+                        ...Array.from(
+                          {
+                            length:
+                              filter.year && filter.month
+                                ? new Date(
+                                    Date.UTC(filter.year, filter.month, 0),
+                                  ).getUTCDate()
+                                : 31,
+                          },
+                          (_, n) => n + 1,
+                        ).map((n) => ({ value: String(n), label: String(n) })),
+                      ]}
+                    />
                   </label>
                 </div>
                 <button

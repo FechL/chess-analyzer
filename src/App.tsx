@@ -7,6 +7,7 @@ import { AboutPage } from "./components/AboutModal";
 import MobileNavigation from "./components/MobileNavigation";
 import MorePage from "./pages/More";
 import Title from "./components/Title";
+import Select from "./components/Select";
 import LibraryGames from "./components/LibraryGames";
 import { useMobileLayout } from "./hooks/useMobileLayout";
 import { useBackgroundAnalysis } from "./hooks/useBackgroundAnalysis";
@@ -465,18 +466,19 @@ export default function App() {
             </div>
             <div className="settings-section">
               <Title as="label" htmlFor="app-language">{t("Bahasa")}</Title>
-              <select
+              <Select
                 id="app-language"
                 value={settings.language}
-                onChange={(e) => {
-                  const language = e.target.value as Settings["language"];
+                onChange={(next) => {
+                  const language = next as Settings["language"];
                   setLanguage(language);
                   setSettings((s) => ({ ...s, language }));
                 }}
-              >
-                <option value="id">{t("Bahasa Indonesia")}</option>
-                <option value="en">{t("English")}</option>
-              </select>
+                options={[
+                  { value: "id", label: t("Bahasa Indonesia") },
+                  { value: "en", label: t("English") },
+                ]}
+              />
             </div>
             <div className="settings-section">
               <label className="board-sound-setting">
@@ -949,9 +951,24 @@ function Library({
           <span>{t("Favorit")}</span>
         </button>
         <label>
-          <select aria-label={t("Jenis permainan")} value={kind} onChange={(event) => setKind(event.target.value as LibraryKind)}>
-            {([ ["all", "Semua jenis"], ["live", "Live"], ["bot", "Lawan bot"], ["free", "Analisis bebas"], ["chesscom", "Chess.com"], ["lichess", "Lichess"], ["pgn", "PGN"], ["fen", "FEN"], ["collection", "Koleksi"] ] as const).map(([value, label]) => <option key={value} value={value}>{t(label)}</option>)}
-          </select>
+          <Select
+            aria-label={t("Jenis permainan")}
+            value={kind}
+            onChange={(next) => setKind(next as LibraryKind)}
+            options={(
+              [
+                ["all", "Semua jenis"],
+                ["live", "Live"],
+                ["bot", "Lawan bot"],
+                ["free", "Analisis bebas"],
+                ["chesscom", "Chess.com"],
+                ["lichess", "Lichess"],
+                ["pgn", "PGN"],
+                ["fen", "FEN"],
+                ["collection", "Koleksi"],
+              ] as const
+            ).map(([value, label]) => ({ value, label: t(label) }))}
+          />
         </label>
         {hasFilters && <button className="text-button library-clear-filters" aria-label={t("Hapus filter")} title={t("Hapus filter")} onClick={() => {setSearch(""); setFavorites(false); setKind("all");}}><span>{t("Hapus filter")}</span><X size={15} /></button>}
       </div>

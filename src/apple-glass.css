@@ -771,7 +771,8 @@ kbd {
 .board-controls > .icon-button {
   justify-self: end;
 }
-.puzzle-page .board-controls {
+.puzzle-page .board-controls,
+.puzzle-page .puzzle-board-under {
   margin-left: 0;
 }
 .board-control-actions {

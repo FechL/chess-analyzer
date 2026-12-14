@@ -49,7 +49,6 @@ import {
   historyOf,
   LABELS,
   material,
-  positionAt,
   pvToSan,
   readStorage,
   toPgn,
@@ -242,9 +241,48 @@ export default function Analysis({
   const reviewId = useRef(0);
   const autoReviewStarted = useRef(false);
   const evaluationCache = useRef(new Map<string, Evaluation>());
-  const history = useMemo(() => historyOf(game), [game]);
-  const position = useMemo(() => positionAt(game, ply), [game, ply]);
-  const fen = position.fen();
+  const mainHistory = useMemo(
+    () => historyOf(mainGame),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [mainGame.startFen, mainGame.moves],
+  );
+  const mainBookMoves = useMemo(
+    () =>
+      mainHistory.map((move) =>
+        findBookMove(move.before, move.from + move.to + (move.promotion ?? "")),
+      ),
+    [mainHistory],
+  );
+  const { history, bookMoves } = useMemo(() => {
+    if (!activeVariation) {
+      return { history: mainHistory, bookMoves: mainBookMoves };
+    }
+    let commonLen = 0;
+    while (
+      commonLen < mainHistory.length &&
+      commonLen < game.moves.length &&
+      mainGame.moves[commonLen] === game.moves[commonLen]
+    ) {
+      commonLen++;
+    }
+    const prefixHistory = mainHistory.slice(0, commonLen);
+    const prefixBook = mainBookMoves.slice(0, commonLen);
+    const chess = new Chess(
+      commonLen === 0 ? game.startFen : mainHistory[commonLen - 1].after,
+    );
+    const suffixHistory = game.moves
+      .slice(commonLen)
+      .map((san) => chess.move(san));
+    const suffixBook = suffixHistory.map((move) =>
+      findBookMove(move.before, move.from + move.to + (move.promotion ?? "")),
+    );
+    return {
+      history: [...prefixHistory, ...suffixHistory],
+      bookMoves: [...prefixBook, ...suffixBook],
+    };
+  }, [activeVariation, game.moves, game.startFen, mainGame.moves, mainHistory, mainBookMoves]);
+  const fen = ply === 0 ? game.startFen : (history[ply - 1]?.after ?? game.startFen);
+  const position = useMemo(() => new Chess(fen), [fen]);
   useEffect(() => {
     onPositionChange(fen);
   }, [fen, onPositionChange]);
@@ -256,16 +294,12 @@ export default function Analysis({
     if (review.length) {
       writeStorage("kuda-last-review", { pgn: toPgn(mainGame), items: review });
       saveGameAccuracy(mainGame, review);
-      if (retainReview(review, historyOf(mainGame)).length === mainGame.moves.length) saveGameReview(mainGame, review);
+      if (retainReview(review, mainHistory).length === mainGame.moves.length)
+        saveGameReview(mainGame, review);
     }
-  }, [mainGame, review]);
-  const bookMoves = useMemo(
-    () =>
-      history.map((move) =>
-        findBookMove(move.before, move.from + move.to + (move.promotion ?? "")),
-      ),
-    [history],
-  );
+    // Only re-persist when the main line or review items change, not on variation edits.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mainGame.startFen, mainGame.moves, mainHistory, review]);
   const displayReview = useMemo(
     () =>
       retainReview(review, history).map((item) =>
@@ -443,7 +477,7 @@ export default function Analysis({
   };
   function playMove(from: string, to: string, promotion = "q") {
     try {
-      const c = positionAt(game, ply);
+      const c = new Chess(fen);
       const m = c.move({ from, to, promotion });
       if (game.moves[ply] === m.san) {
         setPly(ply + 1);
@@ -719,16 +753,20 @@ export default function Analysis({
     }
     return "—";
   };
-  const mainHistory = historyOf(mainGame);
-  const mainBookMoves = mainHistory.map((move) =>
-    findBookMove(move.before, move.from + move.to + (move.promotion || "")),
+  const mainReview = useMemo(
+    () =>
+      retainReview(review, mainHistory).map((item) =>
+        mainBookMoves[item.ply - 1]
+          ? { ...item, annotation: "book" as const }
+          : item,
+      ),
+    [review, mainHistory, mainBookMoves],
   );
-  const mainReview = retainReview(review, mainHistory).map((item) =>
-    mainBookMoves[item.ply - 1]
-      ? { ...item, annotation: "book" as const }
-      : item,
+  const scores = useMemo(
+    () => gameAccuracy(mainGame, review),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [mainGame.startFen, mainGame.moves, review],
   );
-  const scores = useMemo(() => gameAccuracy(mainGame, review), [mainGame, review]);
   const accuracy = (color: "w" | "b") => (color === "w" ? scores.white : scores.black) ?? "—";
   const coachText = currentBook
     ? `${currentMove.san} adalah Book Move dalam ${currentBook.name} (${currentBook.eco}).`

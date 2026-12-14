@@ -298,12 +298,31 @@ export function MoveList({
 }) {
   const { t } = useI18n();
 
+  const mainHistory = useMemo(() => {
+    if (!variations.length) return [];
+    const chess = new Chess(startFen);
+    return moves.map((san) => chess.move(san));
+  }, [variations.length, startFen, moves]);
+
   const variationRatings = useMemo(
     () =>
       new Map(
         variations.map((branch) => {
-          const chess = new Chess(startFen);
-          const history = branch.moves.map((san) => chess.move(san));
+          let commonLen = 0;
+          while (
+            commonLen < mainHistory.length &&
+            commonLen < branch.moves.length &&
+            moves[commonLen] === branch.moves[commonLen]
+          ) {
+            commonLen++;
+          }
+          const chess = new Chess(
+            commonLen === 0 ? startFen : mainHistory[commonLen - 1].after,
+          );
+          const history = [
+            ...mainHistory.slice(0, commonLen),
+            ...branch.moves.slice(commonLen).map((san) => chess.move(san)),
+          ];
           const items = new Map(
             retainReview(positionReviews, history).map((item) => [
               item.ply,
@@ -313,6 +332,9 @@ export function MoveList({
           return [
             branch.id,
             history.map((move, index) => {
+              if (index < branch.forkPly) {
+                return { book: undefined, label: undefined };
+              }
               const book = findBookMove(
                 move.before,
                 move.from + move.to + (move.promotion || ""),
@@ -326,7 +348,7 @@ export function MoveList({
           ];
         }),
       ),
-    [variations, startFen, positionReviews],
+    [variations, mainHistory, moves, startFen, positionReviews],
   );
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {

@@ -18,7 +18,7 @@ import type { LibraryKind } from "./lib/library-filter";
 import { titleCase } from "./lib/title-case";
 // i18n: rendered text
 import { useI18n } from "@/lib/i18n";
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDownToLine,
   ArrowRight,
@@ -188,10 +188,13 @@ export default function App() {
       ? OPENINGS.find((opening) => opening.id === route.split("/")[1])
       : undefined;
   const [game, setGame] = useState<GameData>(restoreGame);
-  const [analysisFen, setAnalysisFen] = useState(() => {
-    const g = restoreGame();
-    return positionAt(g, g.moves.length).fen();
-  });
+  const analysisFenRef = useRef<string | undefined>(undefined);
+  if (analysisFenRef.current === undefined) {
+    analysisFenRef.current = positionAt(game, game.moves.length).fen();
+  }
+  const handlePositionChange = useCallback((nextFen: string) => {
+    analysisFenRef.current = nextFen;
+  }, []);
   const [revision, setRevision] = useState(0);
   const [settings, setSettings] = useState<Settings>(() => {
     const stored = {
@@ -212,10 +215,31 @@ export default function App() {
   const [saved, setSaved] = useState<SavedGame[]>(() =>
     readStorage("kuda-library", []),
   );
-  const currentPgn = useMemo(() => toPgn(game), [game]);
+  const currentPgn = useMemo(
+    () => toPgn(game),
+    // Variations are not part of toPgn output; avoid replaying the full game on variation edits.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [
+      game.startFen,
+      game.moves,
+      game.event,
+      game.white,
+      game.black,
+      game.result,
+      game.whiteElo,
+      game.blackElo,
+      game.timeControl,
+      game.moveTimes,
+      game.moveDurations,
+    ],
+  );
+  const savedPgns = useMemo(
+    () => new Set(saved.map((item) => toPgn(item.game))),
+    [saved],
+  );
   const gameIsSaved = useMemo(
-    () => saved.some((item) => toPgn(item.game) === currentPgn),
-    [saved, currentPgn],
+    () => savedPgns.has(currentPgn),
+    [savedPgns, currentPgn],
   );
   const [modal, setModal] = useState<
     "import" | "new-game" | undefined
@@ -308,7 +332,7 @@ export default function App() {
         readGameReview(g).length !== g.moves.length &&
         g.moves.length > 0,
     );
-    setAnalysisFen(positionAt(g, g.moves.length).fen());
+    analysisFenRef.current = positionAt(g, g.moves.length).fen();
     setRevision((r) => r + 1);
     navigate("analysis/game");
     setModal(undefined);
@@ -662,7 +686,7 @@ export default function App() {
               backgroundReview={backgroundAnalysis.jobs[gameAccuracyKey(game)]?.reviews}
               liveBroadcast={liveBroadcast}
               onCustomEditingChange={setCustomEditing}
-              onPositionChange={setAnalysisFen}
+              onPositionChange={handlePositionChange}
             />
           ),
         )}
@@ -670,7 +694,7 @@ export default function App() {
           page === "bot" && (
             <BotPage
               settings={pageSettings}
-              analysisFen={analysisFen}
+              analysisFen={analysisFenRef.current}
               onReview={load}
             />
           ),

@@ -653,6 +653,11 @@
 .opening-study-shortcuts {
   margin: 0;
 }
+@media (min-width: 1281px) {
+  .opening-study-grid:has(.eval-bar) > .opening-study-shortcuts {
+    margin-left: 31px;
+  }
+}
 .opening-study-page .board-and-eval > .eval-bar {
   flex: 0 0 18px;
   min-height: 0;

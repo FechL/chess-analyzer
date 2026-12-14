@@ -1434,7 +1434,7 @@ const SidebarContent = memo(function SidebarContent({
         <div className="shrink-0 px-3 pb-2">
           <button
             type="button"
-            className="shell-sidebar-collapse group relative flex h-8 w-full cursor-pointer select-none items-center gap-2 rounded-lg px-2 text-sm font-medium leading-none text-(--obsidian-dashboard-shell-text-muted) outline-none transition-colors duration-150 hover:bg-(--obsidian-dashboard-shell-hover) hover:text-(--obsidian-dashboard-shell-foreground) focus-visible:ring-2 focus-visible:ring-(--obsidian-dashboard-shell-ring)"
+            className="shell-sidebar-collapse group relative flex h-8 w-full cursor-pointer select-none items-center gap-2 rounded-lg px-2 text-sm font-medium leading-none text-(--obsidian-dashboard-shell-text-subtle) outline-none transition-colors duration-150 hover:bg-(--obsidian-dashboard-shell-hover) hover:text-(--obsidian-dashboard-shell-foreground) focus-visible:ring-2 focus-visible:ring-(--obsidian-dashboard-shell-ring)"
             onClick={onToggleCollapse}
             aria-label={t("Sembunyikan sidebar")}
             title={t("Sembunyikan sidebar")}

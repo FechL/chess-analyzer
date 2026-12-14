@@ -21,7 +21,39 @@ export function useDesktopBoardSize(layoutKey = "") {
       const boardRect = board.getBoundingClientRect();
       // The evaluation bar adds width beside the board, but no extra height.
       const evaluationWidth = section.getBoundingClientRect().width - boardRect.width;
-      const surroundingHeight = page.getBoundingClientRect().height - boardRect.height;
+      const pageStyle = getComputedStyle(page);
+      const pagePaddingY =
+        (parseFloat(pageStyle.paddingTop) || 0) +
+        (parseFloat(pageStyle.paddingBottom) || 0);
+      const header = page.querySelector<HTMLElement>(".board-page-header");
+      const headerHeight = header
+        ? header.getBoundingClientRect().height +
+          (parseFloat(getComputedStyle(header).marginBottom) || 0)
+        : 0;
+      const controlsHeight = Math.max(
+        0,
+        section.getBoundingClientRect().height - boardRect.height,
+      );
+      const grid = page.querySelector<HTMLElement>(".analysis-grid");
+      const gridRowGap = grid ? parseFloat(getComputedStyle(grid).rowGap) || 0 : 0;
+      const isBot = !!grid?.classList.contains("bot-workspace");
+      const under = page.querySelector<HTMLElement>(".board-under");
+      const exp = page.querySelector<HTMLElement>(
+        ".analysis-export-actions, .bot-export-actions",
+      );
+      const footerHeight = Math.max(
+        under ? under.getBoundingClientRect().height : 0,
+        exp ? exp.getBoundingClientRect().height : 0,
+      );
+      const footerGap = footerHeight > 0 ? gridRowGap + (isBot ? 4 : 0) : 0;
+      const headerGap = isBot && header ? gridRowGap : 0;
+      const surroundingHeight =
+        pagePaddingY +
+        headerHeight +
+        headerGap +
+        controlsHeight +
+        footerGap +
+        footerHeight;
       const available = viewport.clientHeight - surroundingHeight - 2;
       const column = Math.max(200, Math.floor(available + evaluationWidth));
       const value = `${column}px`;

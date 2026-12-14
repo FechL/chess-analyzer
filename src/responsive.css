@@ -820,9 +820,23 @@
     max-width: 620px;
     margin-inline: auto;
   }
-  .page .analysis-grid > .board-section:has(.eval-bar) {
-    width: min(100%, 649px);
-    max-width: 649px;
+  .page .analysis-grid > .board-section > .board-and-eval {
+    position: relative;
+  }
+  .page .analysis-grid > .board-section > .board-and-eval > .eval-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: calc(100% + 11px);
+    height: 100%;
+    margin-block: 0;
+  }
+  .page .analysis-grid > .board-section .board-controls {
+    width: 100%;
+    margin-left: 0;
+  }
+  .page .analysis-grid > .board-under {
+    margin-inline: auto;
   }
   .bot-workspace > .bot-player-header,
   .analysis-page .workspace-toolbar > .analysis-player-header {
@@ -841,10 +855,18 @@
 /* Maximize the desktop analysis board within both viewport dimensions. */
 @media (min-width: 1281px) {
   .page.viewport-board-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
     padding-bottom: 14px;
     --desktop-board-column: calc(100dvh - 180px);
     --desktop-analysis-gap: 24px;
     --desktop-analysis-panel-min: 360px;
+  }
+  .page.viewport-board-layout > .workspace-toolbar {
+    flex: 0 0 auto;
   }
   .page.viewport-board-layout > :is(.workspace-toolbar, .analysis-grid) {
     grid-template-columns:
@@ -852,8 +874,60 @@
       minmax(var(--desktop-analysis-panel-min), 1fr);
     column-gap: var(--desktop-analysis-gap);
   }
-  .page.bot-page .bot-workspace > :is(.bot-board-under, .bot-export-actions) {
+  .page.viewport-board-layout > .analysis-grid {
+    flex: 1 1 0;
+    min-height: 0;
+    grid-template-rows: auto minmax(18px, 1fr);
+    align-items: start;
+  }
+  .page.viewport-board-layout > .analysis-grid > .board-section {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .page.viewport-board-layout > .analysis-grid > .board-under {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+  .page.viewport-board-layout > .analysis-grid > .analysis-sidebar {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    min-height: 0;
+    align-self: stretch;
+  }
+  .page.viewport-board-layout > .analysis-grid:has(> .analysis-export-actions) > .analysis-sidebar {
+    margin-bottom: 30px;
+  }
+  .page.viewport-board-layout > .analysis-grid > .analysis-export-actions {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+  }
+  .page.bot-page.viewport-board-layout > .bot-workspace {
+    grid-template-rows: auto auto minmax(22px, 1fr);
+  }
+  .page.bot-page.viewport-board-layout > .bot-workspace > .bot-board-area {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .page.bot-page.viewport-board-layout > .bot-workspace > .bot-board-under {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: start;
     margin-top: 4px;
+  }
+  .page.bot-page.viewport-board-layout > .bot-workspace > .bot-sidebar {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    min-height: 0;
+    align-self: stretch;
+    margin-bottom: 30px;
+  }
+  .page.bot-page.viewport-board-layout > .bot-workspace > .bot-export-actions {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
+    margin-top: 0;
   }
 }
 

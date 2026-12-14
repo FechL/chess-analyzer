@@ -1,5 +1,6 @@
-import { ArrowLeft, ArrowRight, BookOpen, Cpu, Grid2X2, LayoutDashboard, ShieldCheck, Swords, Target } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Grid2X2, LayoutDashboard, Palette, Scale, ShieldCheck, Swords } from "lucide-react";
 import { useI18n } from "../lib/i18n";
+import { AUTH_ENABLED } from "../lib/features";
 import { Modal } from "./Common";
 import Title from "./Title";
 
@@ -13,16 +14,19 @@ const features = [
 ] as const;
 
 const sources = [
-  { name: "Lichess", href: "https://lichess.org/features", icon: BookOpen, description: "Permainan publik, database opening, dan puzzle" },
-  { name: "Chess.com", href: "https://www.chess.com/analysis", icon: Grid2X2, description: "Permainan publik dan referensi ulasan permainan" },
-  { name: "Chessify", href: "https://chessify.me/analysis", icon: Cpu, description: "Referensi fitur analisis dan variasi engine" },
-  { name: "ChessTempo", href: "https://chesstempo.com/chess-tactics/", icon: Target, description: "Referensi latihan dan motif taktik" },
-  { name: "ObsidianUI", href: "https://www.obsidianui.dev/docs/dashboard-shell", icon: LayoutDashboard, description: "Komponen antarmuka berbasis React dan Tailwind" },
   { name: "Stockfish.js", href: "https://github.com/nmrugg/stockfish.js", icon: Swords, description: "Engine lokal WebAssembly · GPL v3" },
+  { name: "Lichess", href: "https://lichess.org/features", icon: BookOpen, description: "Permainan publik, database opening, dan puzzle · CC0" },
+  { name: "Chess.com PubAPI", href: "https://www.chess.com/news/view/published-data-api", icon: Grid2X2, description: "Impor permainan publik (tidak berafiliasi dengan Chess.com)" },
+  { name: "Chess Pieces", href: "/pieces/ATTRIBUTION.md", icon: Palette, description: "Cburnett & Merida (GPL v2+), Celtic (MIT) via Lichess" },
+  { name: "ObsidianUI", href: "https://www.obsidianui.dev/docs/dashboard-shell", icon: LayoutDashboard, description: "Komponen antarmuka berbasis React dan Tailwind · MIT" },
+  { name: "Lisensi & Hak Cipta", href: "/THIRD_PARTY_NOTICES.md", icon: Scale, description: "GNU GPL v3 · Atribusi pihak ketiga & sumber kode", translateName: true },
 ];
 
 function AboutContent() {
   const { t } = useI18n();
+  const storageNotice = AUTH_ENABLED
+    ? "Stockfish berjalan di browser. State akun, permainan, catatan, dan progres belajar disimpan di PostgreSQL. Browser menyimpan cache agar perubahan tetap tersedia saat koneksi terputus. Mengambil permainan publik atau puzzle memerlukan koneksi internet."
+    : "Stockfish berjalan di browser. Permainan, catatan, dan progres belajar disimpan di perangkat ini. Mengambil permainan publik atau puzzle memerlukan koneksi internet.";
   return (
     <div className="help-layout">
         <div className="prose">
@@ -35,15 +39,21 @@ function AboutContent() {
           </ul>
           <div className="study-tip">
             <ShieldCheck size={18} />
-            <p>{t("Stockfish berjalan di browser. State akun, permainan, catatan, dan progres belajar disimpan di PostgreSQL. Browser menyimpan cache agar perubahan tetap tersedia saat koneksi terputus. Mengambil permainan publik atau puzzle memerlukan koneksi internet.")}</p>
+            <p>{t(storageNotice)}</p>
           </div>
+          <p className="about-legal-note">
+            {t("Kuda Chess Studio © 2026 FechL · Lisensi GNU GPL v3. Proyek independen dan tidak berafiliasi dengan Lichess maupun Chess.com.")}{" "}
+            <a href="/LICENSE.txt" target="_blank" rel="noreferrer">GPL v3</a>
+            {" · "}
+            <a href="https://github.com/FechL/chess-analyzer" target="_blank" rel="noreferrer">GitHub</a>
+          </p>
         </div>
         <div className="help-sources">
           <span className="section-label">{t("SUMBER & TEKNOLOGI")}</span>
-          {sources.map(({ name, href, icon: Icon, description }) => (
+          {sources.map(({ name, href, icon: Icon, description, translateName }) => (
             <a key={name} href={href} target="_blank" rel="noreferrer">
               <Icon size={18} />
-              <div><strong>{name}</strong><span>{t(description)}</span></div>
+              <div><strong>{translateName ? t(name) : name}</strong><span>{t(description)}</span></div>
               <ArrowRight size={15} />
             </a>
           ))}

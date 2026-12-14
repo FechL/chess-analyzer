@@ -5,9 +5,9 @@ import { ensureDevEnv, projectRoot as root } from './env.mjs';
 ensureDevEnv();
 const children = new Set();
 let stopping = false;
-function run(command, args) {
+function run(command, args, extraEnv = {}) {
   return new Promise((resolveRun, reject) => {
-    const child = spawn(command, args, { cwd: root, stdio: 'inherit', env: process.env });
+    const child = spawn(command, args, { cwd: root, stdio: 'inherit', env: { ...process.env, ...extraEnv } });
     children.add(child);
     child.once('error', reject);
     child.once('exit', code => {
@@ -53,7 +53,11 @@ try {
     }
     if (!healthy) throw new Error('The API did not become ready.');
     const servers = [api,
-      run(process.execPath, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', process.env.DEV_PORT || '5173']),
+      run(
+        process.execPath,
+        ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', process.env.DEV_PORT || '5173'],
+        { VITE_ENABLE_AUTH: process.env.VITE_ENABLE_AUTH ?? 'true' },
+      ),
     ];
     await Promise.race(servers);
     stop();

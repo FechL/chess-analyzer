@@ -2054,6 +2054,14 @@ select {
   text-decoration: underline;
 }
 
+.prose .about-legal-note {
+  margin-top: 14px;
+  margin-bottom: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  opacity: 0.85;
+}
+
 .help-sources>.section-label {
   display: block;
   margin-bottom: 15px;

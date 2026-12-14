@@ -2,7 +2,36 @@
 
 Aplikasi catur localhost dengan pilihan bahasa Indonesia/Inggris, komponen **ObsidianUI Dashboard Shell**, React, TypeScript, Tailwind CSS v4, chess.js, dan **Stockfish 19 lite WebAssembly**.
 
-## Menjalankan
+## Mode Static & Deploy Cloudflare Pages (Default / Non-Komersial)
+
+Secara default, aplikasi berjalan dalam **mode static-only** tanpa login dan tanpa database (`VITE_ENABLE_AUTH=false`). Seluruh data permainan, catatan, koleksi, preferensi, dan progres belajar disimpan secara lokal di `localStorage` browser, dan Stockfish 19 Lite (~1,8 MB) berjalan sepenuhnya di browser pengguna.
+
+Menjalankan mode static secara lokal (tanpa Docker/PostgreSQL):
+
+```bash
+npm install
+npm run prepare:engine
+npm run dev:web
+```
+
+Build produksi untuk Cloudflare Pages:
+
+```bash
+npm run build
+```
+
+Pengaturan **Cloudflare Pages** (Connect to Git):
+- **Framework preset:** Vite
+- **Build command:** `npm run build`
+- **Build output directory:** `dist`
+- **Node.js version:** `22` (atau `NODE_VERSION=22` di Environment Variables)
+- **Custom domain:** Tambahkan domain kamu di menu *Custom domains* pada proyek Cloudflare Pages (SSL/TLS & CDN otomatis aktif).
+
+Header cache & keamanan sudah dikonfigurasi di `public/_headers`, dan SPA fallback di `public/_redirects`. Varian Stockfish Full (~95 MB) dinonaktifkan secara default agar seluruh file `dist/` jauh di bawah batas 25 MiB per file Cloudflare Pages.
+
+> **Persiapan mode komersial / VPS (Akun + PostgreSQL):** Seluruh kode login (`src/components/AuthGate.tsx`, `src/pages/Profile.tsx`) dan backend PostgreSQL (`server/`, `compose.yaml`) tetap dipertahankan di repository. Untuk mengaktifkannya kembali saat siap deploy di VPS, cukup set `VITE_ENABLE_AUTH=true` (dan opsional `VITE_ENABLE_FULL_ENGINE=true`).
+
+## Menjalankan Mode Full-Stack (Dengan Akun & PostgreSQL)
 
 Memerlukan **Node.js 22.12+** (disarankan 24 LTS), npm, dan Docker dengan Docker Compose.
 
@@ -142,6 +171,10 @@ Data akun disimpan dalam PostgreSQL. Menghapus cache browser tidak menghapus sta
 - `src/data/content.ts`: materi dan jalur latihan.
 - `scripts/prepare-engine.mjs`: menyalin worker/WASM tanpa memodifikasi engine.
 - `docs/RESEARCH.md`: sumber riset dan keputusan produk.
-- `THIRD_PARTY_NOTICES.md`: atribusi dan lisensi.
+- `LICENSE`: lisensi utama proyek (GNU GPL v3).
+- `THIRD_PARTY_NOTICES.md`: atribusi dan lisensi pihak ketiga.
 
-Engine Stockfish.js/Stockfish berlisensi GPL v3. Aset bidak memiliki lisensi tersendiri; lihat notices sebelum mendistribusikan aplikasi.
+## Lisensi & Hak Cipta
+
+Kuda Chess Studio dilisensikan di bawah **GNU General Public License v3.0 (GPL-3.0)** — lihat [LICENSE](LICENSE) dan [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).  
+Proyek ini bersifat independen dan **tidak berafiliasi dengan Lichess maupun Chess.com**. Engine Stockfish/Stockfish.js berlisensi GPL v3, aset bidak Cburnett & Merida berlisensi GPL v2+, bidak Celtic berlisensi MIT, data opening/puzzle Lichess berlisensi CC0, dan ObsidianUI berlisensi MIT.

@@ -1,7 +1,8 @@
 import { NotationMove } from "./components/Notation";
 import SettingsBoardPreview from "./components/SettingsBoardPreview";
 import ProfilePage from "./pages/Profile";
-import { useAuth } from "./lib/auth-context";
+import { useOptionalAuth } from "./lib/auth-context";
+import { AUTH_ENABLED, FULL_ENGINE_ENABLED } from "./lib/features";
 import { AboutPage } from "./components/AboutModal";
 import MobileNavigation from "./components/MobileNavigation";
 import MorePage from "./pages/More";
@@ -142,7 +143,8 @@ function restoreGame() {
 }
 export default function App() {
   const { t } = useI18n();
-  const { user } = useAuth();
+  const auth = useOptionalAuth();
+  const authEnabled = AUTH_ENABLED && !!auth;
   useEffect(() => { migrateGameAccuracies(); }, []);
 
   const soundVolume = useBoardVolume();
@@ -163,7 +165,7 @@ export default function App() {
     writeStorage("kuda-study-routes", next);
   }, [route, studyRoutes]);
   const routePage = route.split("/")[0];
-  const page = routePage === "home" || (!mobileLayout && routePage === "more")
+  const page = routePage === "home" || (!mobileLayout && routePage === "more") || (!authEnabled && routePage === "profile")
     ? "analysis"
     : TITLES[routePage] ? routePage : "analysis";
   const [analysisActive, setAnalysisActive] = useState(() =>
@@ -188,10 +190,16 @@ export default function App() {
     return positionAt(g, g.moves.length).fen();
   });
   const [revision, setRevision] = useState(0);
-  const [settings, setSettings] = useState<Settings>(() => ({
-    ...DEFAULT_SETTINGS,
-    ...readStorage("kuda-settings", {}),
-  }));
+  const [settings, setSettings] = useState<Settings>(() => {
+    const stored = {
+      ...DEFAULT_SETTINGS,
+      ...readStorage("kuda-settings", {}),
+    };
+    return {
+      ...stored,
+      engine: FULL_ENGINE_ENABLED && stored.engine === "full" ? "full" : "lite",
+    };
+  });
   const pageSettings = mobileLayout ? { ...settings, enableShortcuts: false } : settings;
   const updatePageSettings = (next: Settings) => setSettings((current) => ({
     ...next,
@@ -573,7 +581,7 @@ export default function App() {
         }}
         navigation={nav}
         secondaryNavigation={[
-          { id: "profile", label: user.displayName || user.username, preserveLabel: true, icon: UserRound },
+          ...(authEnabled && auth ? [{ id: "profile", label: auth.user.displayName || auth.user.username, preserveLabel: true, icon: UserRound }] : []),
           { id: "settings", label: "Pengaturan", icon: Settings2 },
           { id: "about", label: "Tentang", icon: Info },
         ]}
@@ -583,7 +591,7 @@ export default function App() {
         navigationLabel="Navigasi Kuda Chess Studio"
 
       >
-        {page === "profile" && <ProfilePage onBack={() => navigate(mobileLayout ? "more" : "analysis")} />}
+        {authEnabled && page === "profile" && <ProfilePage onBack={() => navigate(mobileLayout ? "more" : "analysis")} />}
         {page === "settings" && (
           <div className="page settings-page">
             <header className="settings-page-header">

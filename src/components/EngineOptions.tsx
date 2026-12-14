@@ -1,6 +1,7 @@
 import Title from "./Title";
 import { useId } from "react";
 import { useI18n } from "../lib/i18n";
+import { FULL_ENGINE_ENABLED } from "../lib/features";
 import type { Settings } from "../App";
 
 export type EngineOptionsValue = Pick<
@@ -34,7 +35,7 @@ export default function EngineOptions({
         <Title as="label" htmlFor={`${id}-engine`}>{t("Pilih engine")}</Title>
         <select
           id={`${id}-engine`}
-          value={value.engine}
+          value={FULL_ENGINE_ENABLED ? value.engine : "lite"}
           onChange={(e) => {
             onChange({
               ...value,
@@ -43,7 +44,7 @@ export default function EngineOptions({
           }}
         >
           <option value="lite">{t("Stockfish 19 Lite")}</option>
-          <option value="full">{t("Stockfish 19 Full")}</option>
+          {FULL_ENGINE_ENABLED && <option value="full">{t("Stockfish 19 Full")}</option>}
         </select>
       </div>
       <div className="settings-section">

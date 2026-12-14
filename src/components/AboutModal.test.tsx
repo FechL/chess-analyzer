@@ -19,8 +19,12 @@ describe("About content", () => {
       ">About<", "Review full games", "Play against a bot", "Learn opening lines",
       "Solve Lichess puzzles", "Learn piece movement", "Save games, mark favorites",
       "Loading public games or puzzles requires an internet connection.",
+      "stored on this device",
+      "GNU GPL v3",
+      "not affiliated with Lichess or Chess.com",
       "SOURCES &amp; TECHNOLOGY", "Interface components built with React and Tailwind",
     ]) expect(html).toContain(text);
+    expect(html).not.toContain("PostgreSQL");
     expect(html).not.toContain("<kbd");
     expect(html).not.toContain("Pintasan");
     expect(html).not.toContain("9 tutorial");

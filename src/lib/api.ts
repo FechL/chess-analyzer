@@ -37,7 +37,7 @@ export function accountError(error: unknown, language: "id" | "en") {
     USERNAME_INVALID: ["Username harus 3–24 karakter: huruf, angka, atau garis bawah.", "Use 3–24 letters, numbers, or underscores for your username."],
     USERNAME_TAKEN: ["Username tersebut sudah digunakan.", "That username is already taken."],
     PASSWORD_INVALID: ["Password minimal 6 karakter dan maksimal 128 karakter.", "Use a password between 6 and 128 characters."],
-    CREDENTIALS_INVALID: ["Password salah. Periksa username dan password Anda.", "Incorrect password. Check your username and password."],
+    CREDENTIALS_INVALID: ["Username atau password salah", "Wrong username or password"],
     CURRENT_PASSWORD_INVALID: ["Password saat ini salah.", "Your current password is incorrect."],
     PROFILE_INVALID: ["Nama tampilan maksimal 60 karakter dan bio maksimal 500 karakter.", "Use up to 60 characters for your display name and 500 for your bio."],
     TRY_LATER: ["Terlalu banyak percobaan. Silakan coba lagi nanti.", "Too many attempts. Please try again later."],

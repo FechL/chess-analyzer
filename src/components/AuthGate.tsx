@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { Eye, EyeOff, LoaderCircle, LogIn } from "lucide-react";
-import { api, accountError } from "../lib/api";
+import { api, accountError, ApiError } from "../lib/api";
 import type { Account } from "../lib/api";
 import { AuthContext } from "../lib/auth-context";
 import { flushUserState, hydrateUserState, legacyState, readUserStorageValue, stopUserState } from "../lib/user-state";
@@ -126,15 +126,20 @@ function AccountForm({ hasLegacy, onAuthenticate }: {
   const [importLocal, setImportLocal] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [credentialError, setCredentialError] = useState("");
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (registering && password !== confirmation) { setError(t("Konfirmasi password tidak cocok.")); return; }
     setBusy(true);
     setError("");
+    setCredentialError("");
     try {
       const result = await api<{ user: Account }>(`/auth/${registering ? "register" : "login"}`, { method: "POST", body: { username, password } });
       await onAuthenticate(result.user, registering && hasLegacy && importLocal);
-    } catch (cause) { setError(accountError(cause, language)); }
+    } catch (cause) {
+      const wrongCredentials = cause instanceof ApiError && cause.code === "CREDENTIALS_INVALID";
+      (wrongCredentials ? setCredentialError : setError)(accountError(cause, language));
+    }
     finally { setBusy(false); }
   }
   return (
@@ -142,14 +147,16 @@ function AccountForm({ hasLegacy, onAuthenticate }: {
       <main className="auth-card">
         <div className="auth-brand"><span className="brand-icon"><img src="/pieces/wN.svg" alt="" /></span><div><strong>kuda</strong><small>CHESS STUDIO</small></div></div>
         <h1>{t(registering ? "Buat Akun" : "Masuk")}</h1>
-        <p className="auth-intro">{t("Simpan permainan, preferensi, dan progres Anda dalam satu akun.")}</p>
         <form onSubmit={submit} className="account-form">
           <label htmlFor="auth-username">{t("Username")}</label>
           <input id="auth-username" autoComplete="username" autoCapitalize="none" spellCheck={false} required minLength={3} maxLength={24} pattern="[a-zA-Z0-9_]{3,24}" value={username} disabled={busy} onChange={event => setUsername(event.target.value)} />
           {registering && <small>{t("3–24 karakter: huruf, angka, atau garis bawah. Username tidak membedakan huruf besar dan kecil.")}</small>}
-          <label htmlFor="auth-password">{t("Password")}</label>
+          <div className="password-label">
+            <label htmlFor="auth-password">{t("Password")}</label>
+            {credentialError && <span id="auth-password-error" role="alert">{credentialError}</span>}
+          </div>
           <div className="password-input">
-            <input id="auth-password" type={visible ? "text" : "password"} autoComplete={registering ? "new-password" : "current-password"} required minLength={registering ? 6 : undefined} maxLength={128} value={password} disabled={busy} onChange={event => setPassword(event.target.value)} />
+            <input id="auth-password" type={visible ? "text" : "password"} autoComplete={registering ? "new-password" : "current-password"} aria-invalid={!!credentialError} aria-describedby={credentialError ? "auth-password-error" : undefined} required minLength={registering ? 6 : undefined} maxLength={128} value={password} disabled={busy} onChange={event => setPassword(event.target.value)} />
             <button type="button" className="icon-button" aria-label={t(visible ? "Sembunyikan password" : "Tampilkan password")} onClick={() => setVisible(value => !value)}>{visible ? <EyeOff size={17} /> : <Eye size={17} />}</button>
           </div>
           {registering && <><label htmlFor="auth-confirm">{t("Konfirmasi Password")}</label><input id="auth-confirm" type={visible ? "text" : "password"} autoComplete="new-password" required minLength={6} maxLength={128} value={confirmation} disabled={busy} onChange={event => setConfirmation(event.target.value)} /></>}
@@ -157,7 +164,7 @@ function AccountForm({ hasLegacy, onAuthenticate }: {
           {error && <p className="error-message" role="alert">{error}</p>}
           <button className="button primary" type="submit" disabled={busy}>{busy ? <LoaderCircle size={16} className="spin" /> : <LogIn size={16} />}{t(registering ? "Buat Akun" : "Masuk")}</button>
         </form>
-        <button className="text-button auth-switch" disabled={busy} onClick={() => { setRegistering(value => !value); setError(""); setPassword(""); setConfirmation(""); }}>{t(registering ? "Sudah punya akun? Masuk" : "Belum punya akun? Daftar")}</button>
+        <button className="text-button auth-switch" disabled={busy} onClick={() => { setRegistering(value => !value); setError(""); setCredentialError(""); setPassword(""); setConfirmation(""); }}>{t(registering ? "Sudah punya akun? Masuk" : "Belum punya akun? Daftar")}</button>
         <div className="auth-language"><button className="text-button" onClick={() => setLanguage("en")}>English</button><span>·</span><button className="text-button" onClick={() => setLanguage("id")}>Indonesia</button></div>
       </main>
     </div>

@@ -10,22 +10,46 @@
   max-width: calc(100% - 32px);
   height: 620px;
   max-height: 88dvh;
-  overflow-x: hidden;
+  overflow: hidden;
 }
-.new-game-modal .modal-inner { min-width: 0; }
-.new-game-modal .import-source-options { flex-wrap: wrap; }
+/* The card never shows a scrollbar: the textarea and game lists absorb the leftover height. */
+.modal.new-game-modal[open] { display: flex; flex-direction: column; }
+.new-game-modal .modal-inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  padding: 18px 24px 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  /* Only reachable on very short screens, so nothing gets cut off there. */
+  scrollbar-width: none;
+}
+.new-game-modal .modal-inner::-webkit-scrollbar { display: none; }
+.new-game-modal .modal-inner > * { flex-shrink: 0; }
+.new-game-modal .modal-heading { margin-bottom: 10px; }
+.new-game-modal .import-source-options { flex-wrap: wrap; margin-bottom: 12px; }
 .new-game-modal .import-source-options > button { min-width: 0; }
-.new-game-modal .new-game-local-options { margin-bottom: 16px; }
-.new-game-modal .new-game-pgn-link { margin-top: 20px; }
-.new-game-modal .import-textarea {
+.new-game-modal .new-game-local-options { margin-bottom: 10px; }
+.new-game-modal .import-options { margin-top: 8px; }
+.new-game-modal .error-message { margin: 8px 0 0; padding: 7px 12px; font-size: 12px; line-height: 1.6; }
+.new-game-modal .modal-actions { margin-top: 10px; }
+.new-game-modal .new-game-pgn-link { margin-top: 12px; }
+.new-game-modal .new-game-pgn-link .field-label { margin-bottom: 6px; }
+.new-game-modal .modal-inner > .import-textarea {
   box-sizing: border-box;
-  height: 156px;
-  min-height: 156px;
-  max-height: 156px;
+  flex: 1 1 0;
+  height: auto;
+  min-height: 56px;
   resize: none;
   overflow-y: auto;
 }
-.new-game-modal .online-game-list { margin-top: 16px; }
+.new-game-modal .modal-inner > :is(.online-import, .saved-import-list) { flex: 1 1 0; min-height: 0; }
+.new-game-modal .saved-import-list { align-content: start; max-height: none; }
+.new-game-modal .modal-inner > .online-import { display: flex; flex-direction: column; }
+.new-game-modal .modal-inner > .online-import > * { flex-shrink: 0; }
+.new-game-modal .modal-inner > .online-import > .online-game-list { flex-shrink: 1; min-height: 0; max-height: none; margin-top: 12px; }
 .new-game-modal :is(input, select, textarea) { max-width: 100%; min-width: 0; }
 @media (max-width: 760px), (max-width: 1050px) and (pointer: coarse) {
   .modal.new-game-modal {
@@ -38,7 +62,6 @@
     max-height: none;
     border: 0;
     border-radius: 0;
-    overflow-y: auto;
   }
   .modal.new-game-modal .modal-inner {
     padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));

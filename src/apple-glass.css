@@ -4240,8 +4240,7 @@ textarea::placeholder {
 .auth-brand .brand-icon img { width: 34px; height: 34px; }
 .auth-brand strong { display: block; font-size: 26px; }
 .auth-brand small { display: block; font-size: 9px; letter-spacing: 2px; color: var(--muted); margin-top: 2px; }
-.auth-card h1 { font-size: 23px; margin: 0 0 10px; }
-.auth-intro { color: var(--muted); font-size: 12px; line-height: 1.8; margin-bottom: 20px; }
+.auth-card h1 { font-size: 23px; margin: 0 0 16px; }
 .account-form { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
 .account-form label { font-size: 12px; margin-top: 7px; }
 .account-form :is(input:not([type="checkbox"]), textarea) {
@@ -4259,6 +4258,8 @@ textarea::placeholder {
 .account-form small { color: var(--muted); font-size: 10px; line-height: 1.7; }
 .account-form > .button { align-self: flex-start; margin-top: 12px; }
 .auth-card .account-form > .button { align-self: stretch; }
+.password-label { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+.password-label span { color: #e05252; font-size: 11px; }
 .password-input { display: flex; position: relative; align-items: center; }
 .account-form .password-input input { padding-right: 42px; }
 .password-input .icon-button { position: absolute; right: 7px; }

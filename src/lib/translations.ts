@@ -44,7 +44,6 @@ export const ENGLISH: Record<string, string> = {
   "Memuat akun…": "Loading your account…",
   "Masuk": "Sign In",
   "Buat Akun": "Create Account",
-  "Simpan permainan, preferensi, dan progres Anda dalam satu akun.": "Keep your games, preferences, and progress together in one account.",
   "3–24 karakter: huruf, angka, atau garis bawah. Username tidak membedakan huruf besar dan kecil.": "3–24 letters, numbers, or underscores. Usernames are case-insensitive.",
   "Konfirmasi Password": "Confirm Password",
   "Konfirmasi password tidak cocok.": "The passwords do not match.",

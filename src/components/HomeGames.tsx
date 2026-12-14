@@ -33,6 +33,8 @@ import { useI18n } from "../lib/i18n";
 import Title from "./Title";
 import RecentGameRow from "./RecentGameRow";
 import Select from "./Select";
+import HomeLiveBroadcasts from "./HomeLiveBroadcasts";
+import type { LiveBroadcastSession } from "../lib/lichess-broadcasts";
 import { gameAccuracyKey, readGameAccuracies } from "../lib/game-accuracy";
 import {
   DashboardPopover,
@@ -67,7 +69,7 @@ export default function HomeGames({
   onCancelAnalysis,
 }: {
   saved: SavedGame[];
-  onLoad: (game: GameData) => void;
+  onLoad: (game: GameData, live?: LiveBroadcastSession) => void;
   backgroundJobs: BackgroundAnalysisJobs;
   onAnalyzeBackground: (games: GameData[]) => void;
   onCancelAnalysis: (game: GameData) => void;
@@ -637,6 +639,8 @@ export default function HomeGames({
           </nav>
         ) : <div className="home-library-pagination" aria-hidden="true" />}
       </section>
+
+      <HomeLiveBroadcasts onLoad={onLoad} />
     </div>
   );
 }

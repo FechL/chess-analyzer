@@ -135,6 +135,7 @@ export default function Analysis({
   autoReviewOnLoad,
   onAutoReviewStarted,
   backgroundReview,
+  liveBroadcast,
 }: {
   game: GameData;
   setGame: (game: GameData) => void;
@@ -151,6 +152,7 @@ export default function Analysis({
   customEditing: boolean;
   onCustomEditingChange: (editing: boolean) => void;
   backgroundReview?: ReviewMove[];
+  liveBroadcast?: { roundId: string; gameId: string; tournamentName: string; roundName: string };
 }) {
   const { t } = useI18n();
   const mobileLayout = useMobileLayout();
@@ -185,6 +187,16 @@ export default function Analysis({
     result: "*",
   } : next);
   const [ply, setPly] = useState(game.moves.length);
+  const prevMainMovesRef = useRef(mainGame.moves.length);
+  useEffect(() => {
+    const prevLen = prevMainMovesRef.current;
+    prevMainMovesRef.current = mainGame.moves.length;
+    if (liveBroadcast && !activeVariation && mainGame.moves.length > prevLen) {
+      setPly((current) =>
+        current >= prevLen ? mainGame.moves.length : current,
+      );
+    }
+  }, [mainGame.moves.length, liveBroadcast, activeVariation]);
   useEffect(() => {
     if (
       activeVariation &&
@@ -770,6 +782,15 @@ export default function Analysis({
               setPly(0);
               onCustomEditingChange(true);
             }}><Pencil size={16} /><span className="workspace-action-label">{t("Edit")}</span></button>
+          )}
+          {liveBroadcast && (
+            <span
+              className="home-live-badge analysis-live-badge"
+              title={`${liveBroadcast.tournamentName} · ${liveBroadcast.roundName}`}
+            >
+              <span className="home-live-dot" aria-hidden="true" />
+              LIVE
+            </span>
           )}
           {t(
             !customEditing && (

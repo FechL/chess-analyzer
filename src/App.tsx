@@ -74,6 +74,8 @@ import {
 } from "./lib/chess";
 import type { GameData } from "./lib/chess";
 import { LESSONS, OPENINGS } from "./data/content";
+import { streamRoundGames } from "./lib/lichess-broadcasts";
+import type { LiveBroadcastSession } from "./lib/lichess-broadcasts";
 
 const OpeningStudy = lazy(() => import("./pages/OpeningStudy"));
 
@@ -289,14 +291,17 @@ export default function App() {
     clearTimeout(toastTimer.current);
     toastTimer.current = setTimeout(() => setToast(""), 3500);
   };
-  const load = (g: GameData, editCustom = false) => {
+  const [liveBroadcast, setLiveBroadcast] = useState<LiveBroadcastSession>();
+  const load = (g: GameData, editCustom = false, live?: LiveBroadcastSession) => {
     const backgroundJob = backgroundAnalysis.jobs[gameAccuracyKey(g)];
     setAnalysisActive(true);
     writeStorage("kuda-analysis-open", true);
+    setLiveBroadcast(live);
     setGame(g);
     setCustomEditing(editCustom);
     setAutoReviewOnLoad(
       !editCustom &&
+        !live &&
         !["Bebas", "Kustom"].includes(g.source || "") &&
         settings.autoAnalyzeImported &&
         !["queued", "running", "complete"].includes(backgroundJob?.status || "") &&
@@ -309,12 +314,41 @@ export default function App() {
     setModal(undefined);
   };
   const returnToAnalysisHome = () => {
+    setLiveBroadcast(undefined);
     setAnalysisActive(false);
     writeStorage("kuda-analysis-open", false);
     setShowLeaveAnalysis(false);
     setRoute("analysis");
     location.hash = "analysis";
   };
+  useEffect(() => {
+    if (!analysisBoard || !liveBroadcast) return;
+    const controller = new AbortController();
+    void streamRoundGames(
+      liveBroadcast.roundId,
+      (updates) => {
+        if (controller.signal.aborted) return;
+        const match = updates.find((item) => item.id === liveBroadcast.gameId);
+        if (!match) return;
+        setGame((current) => {
+          if (
+            current.moves.length === match.game.moves.length &&
+            current.result === match.game.result &&
+            current.moves[current.moves.length - 1] ===
+              match.game.moves[match.game.moves.length - 1]
+          ) {
+            return current;
+          }
+          return { ...match.game, variations: current.variations };
+        });
+        if (!match.ongoing) setLiveBroadcast(undefined);
+      },
+      controller.signal,
+    ).catch(() => {
+      // Keep the last received position if the stream disconnects.
+    });
+    return () => controller.abort();
+  }, [analysisBoard, liveBroadcast]);
   const save = () => {
     const existing = saved.find((s) => toPgn(s.game) === toPgn(game));
     if (existing) {
@@ -605,7 +639,7 @@ export default function App() {
         )}
         {page === "about" && <AboutPage onBack={() => navigate(mobileLayout ? "more" : "analysis")} />}
         {page === "more" && <MorePage onNavigate={navigate} />}
-        {page === "analysis" && !analysisBoard && <HomePage saved={saved} onLoad={load} onNewGame={() => setModal("new-game")} backgroundJobs={backgroundAnalysis.jobs} onCancelAnalysis={backgroundAnalysis.cancel} onAnalyzeBackground={games => backgroundAnalysis.enqueue(games, settings.engine)} />}
+        {page === "analysis" && !analysisBoard && <HomePage saved={saved} onLoad={(g, live) => load(g, false, live)} onNewGame={() => setModal("new-game")} backgroundJobs={backgroundAnalysis.jobs} onCancelAnalysis={backgroundAnalysis.cancel} onAnalyzeBackground={games => backgroundAnalysis.enqueue(games, settings.engine)} />}
         {t(
           analysisBoard && (
             <Analysis
@@ -619,13 +653,14 @@ export default function App() {
               onImport={() => setModal("import")}
               onNewGame={() => setModal("new-game")}
               onBackHome={() => {
-                if (!gameIsSaved && !["Chess.com", "Lichess"].includes(game.source || "")) setShowLeaveAnalysis(true);
+                if (!gameIsSaved && !["Chess.com", "Lichess", "Lichess Broadcast"].includes(game.source || "")) setShowLeaveAnalysis(true);
                 else returnToAnalysisHome();
               }}
               autoReviewOnLoad={autoReviewOnLoad}
               onAutoReviewStarted={() => setAutoReviewOnLoad(false)}
               customEditing={customEditing}
               backgroundReview={backgroundAnalysis.jobs[gameAccuracyKey(game)]?.reviews}
+              liveBroadcast={liveBroadcast}
               onCustomEditingChange={setCustomEditing}
               onPositionChange={setAnalysisFen}
             />

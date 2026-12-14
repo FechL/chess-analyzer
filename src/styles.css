@@ -81,7 +81,7 @@ button {
     box-shadow 0.18s;
 }
 
-button:not(:disabled):active {
+button:not(:disabled):not(.square):active {
   transform: translateY(0.5px);
 }
 

@@ -577,7 +577,21 @@ export default function Board({
                         style={{ background: badge.color }}
                         aria-label={t(badge.label)}
                       >
-                        {t(badge.symbol)}
+                        {badge.symbol === "★" ? (
+                          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2.4l2.92 5.92 6.53.95-4.73 4.61 1.12 6.5L12 17.3l-5.84 3.08 1.12-6.5-4.73-4.61 6.53-.95L12 2.4z" />
+                          </svg>
+                        ) : badge.symbol === "×" ? (
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6L6 18" />
+                          </svg>
+                        ) : badge.symbol === "✓" ? (
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M5 12.5l4.8 4.8L19 7.5" />
+                          </svg>
+                        ) : (
+                          t(badge.symbol)
+                        )}
                       </span>
                     ),
                   )}

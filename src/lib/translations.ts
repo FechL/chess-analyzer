@@ -250,6 +250,26 @@ export const ENGLISH: Record<string, string> = {
   "Opening explorer": "Opening Explorer",
   "Akademi catur": "Chess Academy",
   "Koleksi permainan": "Game Library",
+  "Turnamen live": "Live Broadcasts",
+  "Pratinjau puzzle": "Puzzle Preview",
+  "Buka puzzle": "Open puzzles",
+  "Mulai puzzle": "Solve puzzle",
+  "Latihan taktik harian": "Daily tactics training",
+  "Kembali ke daftar turnamen": "Back to tournaments",
+  "Muat ulang siaran": "Reload broadcasts",
+  "Pilih ronde": "Select round",
+  "Tidak ada turnamen live saat ini.": "No live tournaments right now.",
+  "Belum ada permainan pada ronde ini.": "No games in this round yet.",
+  "Halaman turnamen live": "Live broadcast pages",
+  "Halaman permainan siaran": "Broadcast game pages",
+  "Gagal memuat daftar turnamen live dari Lichess.":
+    "Failed to load live tournaments from Lichess.",
+  "Gagal memuat ronde turnamen dari Lichess.":
+    "Failed to load tournament rounds from Lichess.",
+  "Gagal memuat permainan ronde ini dari Lichess.":
+    "Failed to load games for this round from Lichess.",
+  "Batas permintaan Lichess tercapai. Tunggu sebentar sebelum mencoba lagi.":
+    "Lichess rate limit reached. Wait a moment before trying again.",
   Pengaturan: "Settings",
   "Panduan & referensi": "Guide & References",
   "RUANG BERMAIN": "PLAY",

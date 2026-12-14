@@ -5,6 +5,7 @@ import HomeGames from "../components/HomeGames";
 import type { SavedGame } from "../App";
 import type { GameData } from "../lib/chess";
 import type { BackgroundAnalysisJobs } from "../lib/background-analysis";
+import type { LiveBroadcastSession } from "../lib/lichess-broadcasts";
 
 export default function HomePage({
   saved,
@@ -15,7 +16,7 @@ export default function HomePage({
   onCancelAnalysis,
 }: {
   saved: SavedGame[];
-  onLoad: (game: GameData) => void;
+  onLoad: (game: GameData, live?: LiveBroadcastSession) => void;
   onNewGame: () => void;
   backgroundJobs: BackgroundAnalysisJobs;
   onAnalyzeBackground: (games: GameData[]) => void;

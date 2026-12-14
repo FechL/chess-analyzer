@@ -252,7 +252,8 @@ export default function App() {
   const [customEditing, setCustomEditing] = useState(false);
   const [autoReviewOnLoad, setAutoReviewOnLoad] = useState(false);
   const [toast, setToast] = useState("");
-  const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [toastKey, setToastKey] = useState(0);
+  const [toastClosing, setToastClosing] = useState(false);
   const importDataInputRef = useRef<HTMLInputElement>(null);
   const [completed, setCompleted] = useState<string[]>(() =>
     readStorage("kuda-lessons", []),
@@ -301,7 +302,6 @@ export default function App() {
     window.addEventListener("kuda-progress", update);
     return () => window.removeEventListener("kuda-progress", update);
   }, []);
-  useEffect(() => () => clearTimeout(toastTimer.current), []);
   const navigate = (id: string, catalog = false) => {
     if (id === "help") id = "about";
     if (!catalog && (id === "openings" || id === "academy")) {
@@ -316,11 +316,27 @@ export default function App() {
     setRoute(target);
     location.hash = target;
   };
-  const notify = (message: string) => {
-    setToast(message);
-    clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(""), 3500);
+  const dismissToast = () => {
+    setToastClosing(true);
   };
+  const notify = (message: string) => {
+    setToastClosing(false);
+    setToast(message);
+    setToastKey((k) => k + 1);
+  };
+  useEffect(() => {
+    if (!toast || toastClosing) return;
+    const timer = window.setTimeout(() => setToastClosing(true), 15000);
+    return () => window.clearTimeout(timer);
+  }, [toast, toastKey, toastClosing]);
+  useEffect(() => {
+    if (!toastClosing) return;
+    const timer = window.setTimeout(() => {
+      setToast("");
+      setToastClosing(false);
+    }, 220);
+    return () => window.clearTimeout(timer);
+  }, [toastClosing]);
   useEffect(() => {
     try {
       const pendingToast = sessionStorage.getItem("kuda-import-toast");
@@ -842,14 +858,18 @@ export default function App() {
       )}
       {t(
         toast && (
-          <div className="toast" role="status">
+          <div
+            key={toastKey}
+            className={`toast${toastClosing ? " is-leaving" : ""}`}
+            role="status"
+          >
             <span>
               <Check size={15} />
             </span>
             {t(toast)}
             <button
               className="icon-button"
-              onClick={() => setToast("")}
+              onClick={dismissToast}
               aria-label={t("Tutup notifikasi")}
             >
               <X size={14} />

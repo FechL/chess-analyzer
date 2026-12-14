@@ -1605,6 +1605,39 @@ textarea::placeholder {
   -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
 }
+.toast:not(.keyboard-toggle-toast) {
+  animation: toast-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.toast:not(.keyboard-toggle-toast).is-leaving {
+  pointer-events: none;
+  animation: toast-exit 0.22s ease-in forwards;
+}
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+@keyframes toast-exit {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, 12px) scale(0.96);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast:not(.keyboard-toggle-toast),
+  .toast:not(.keyboard-toggle-toast).is-leaving {
+    animation: none;
+  }
+}
 .toast > span {
   background: linear-gradient(#e5f2ff, #d3e6fc);
   color: #5b789e;
@@ -3832,7 +3865,7 @@ textarea::placeholder {
 .home-page {
   max-width: 1200px;
   margin-inline: auto;
-  padding: clamp(24px, 5vw, 64px);
+  padding: clamp(18px, 2.5vw, 32px) clamp(24px, 5vw, 64px) clamp(24px, 5vw, 64px);
 }
 .home-welcome {
   display: flex;
@@ -4195,19 +4228,36 @@ textarea::placeholder {
 .home-player-form > .error-message { grid-column: 1 / -1; }
 .home-game-row[data-recent-game] { gap: 8px; padding-block: 14px; }
 .home-game-row[data-recent-game] > .home-recent-analysis {
+  position: relative;
   flex: 0 0 auto;
-  min-width: 162px;
-  display: grid;
+  min-width: 0;
+  display: flex;
   align-self: stretch;
   align-items: center;
   gap: 0;
   text-align: right;
 }
-.home-recent-analysis-value, .home-recent-analysis-links { grid-area: 1 / 1; width: 100%; }
-.home-recent-analysis-value { display: grid; align-items: center; }
+.home-recent-analysis-value {
+  display: grid;
+  align-items: center;
+}
 .home-recent-analysis .home-recent-accuracy { display: grid; gap: 5px; color: var(--muted); font-size: 12px; line-height: 19px; font-weight: 400; text-align: right; }
-.home-recent-analysis-links { display: grid; justify-items: end; gap: 5px; visibility: hidden; }
-.home-game-row:is(:hover, :focus-visible, :has(.home-recent-analysis-links button:focus-visible)) .home-recent-analysis-links { visibility: visible; }
+.home-recent-analysis-links {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+  visibility: hidden;
+  pointer-events: none;
+}
+.home-game-row:is(:hover, :focus-visible, :has(.home-recent-analysis-links button:focus-visible)) .home-recent-analysis-links {
+  visibility: visible;
+  pointer-events: auto;
+}
 .home-game-row:is(:hover, :focus-visible, :has(.home-recent-analysis-links button:focus-visible)) .home-recent-analysis-value { visibility: hidden; }
 .home-recent-analysis-links .text-button { font-size: 12px; padding: 0; line-height: 19px; white-space: nowrap; }
 .home-recent-analysis-progress { display: grid; align-items: center; justify-items: end; text-align: right; font-size: 12px; color: var(--muted); }
@@ -4816,6 +4866,10 @@ textarea::placeholder {
 .home-live-icon {
   flex-shrink: 0;
   color: #d94c4c;
+}
+.home-section-icon {
+  flex-shrink: 0;
+  color: var(--muted);
 }
 .home-live-back {
   flex-shrink: 0;

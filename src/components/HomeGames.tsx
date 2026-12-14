@@ -3,6 +3,8 @@ import {
   ArrowRight,
   CalendarDays,
   Check,
+  FolderHeart,
+  History,
   X,
   LoaderCircle,
   UserPlus,
@@ -225,7 +227,10 @@ export default function HomeGames({
         aria-label={t("Permainan pemain tersimpan")}
       >
         <div className="home-games-heading">
-          <Title as="h2">{t("Permainan terbaru")}</Title>
+          <div className="home-live-title">
+            <History size={15} className="home-section-icon" aria-hidden="true" />
+            <Title as="h2">{t("Permainan terbaru")}</Title>
+          </div>
           <div>
             {!mobileLayout && (
               <button className="text-button" disabled={!selected || !batchAvailable} onClick={() => {
@@ -585,7 +590,10 @@ export default function HomeGames({
 
       <section className="home-games-panel home-library-games" aria-label={t("Koleksi permainan")}>
         <div className="home-games-heading">
-          <Title as="h2">{t("Koleksi permainan")}</Title>
+          <div className="home-live-title">
+            <FolderHeart size={15} className="home-section-icon" aria-hidden="true" />
+            <Title as="h2">{t("Koleksi permainan")}</Title>
+          </div>
           <div>
             <a className="text-button" href="#library">
               {t("Buka koleksi")}

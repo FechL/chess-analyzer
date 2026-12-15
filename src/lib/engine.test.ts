@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_POSITION } from "chess.js";
-import { LocalEngine } from "./engine";
+import { LocalEngine, validateEngineFen } from "./engine";
 
 class WorkerStub {
   static instances: WorkerStub[] = [];
@@ -118,5 +118,46 @@ describe("Stockfish UCI lifecycle", () => {
     expect(result.cp).toBe(-10000);
     expect(result.bestmove).toBe("");
     expect(worker.messages.some((m) => m.startsWith("go "))).toBe(false);
+  });
+  it("validates custom FEN piece limits and rejects without killing the worker", async () => {
+    expect(validateEngineFen(DEFAULT_POSITION)).toBeUndefined();
+    // 2 white queens + 7 pawns (16 pieces total, 1 promoted pawn) is valid
+    expect(
+      validateEngineFen("rnbqkbnr/pppppppp/8/8/3Q4/8/PPPPPPP1/RNBQKBNR w KQkq - 0 1"),
+    ).toBeUndefined();
+    // 17 white pieces (extra queen with all 8 pawns) is rejected
+    expect(
+      validateEngineFen("rnbqkbnr/pppppppp/8/8/3Q4/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"),
+    ).toContain("batas buah catur standar");
+    // 16 pieces but 3 knights + 8 pawns (impossible promotion) is rejected
+    expect(
+      validateEngineFen("rnbqkbnr/pppppppp/8/8/3N4/8/PPPPPPPP/RNB1KBNR w KQkq - 0 1"),
+    ).toContain("batas buah catur standar");
+    // Non-mover in check is rejected
+    expect(
+      validateEngineFen("4k3/8/8/8/8/8/4Q3/4K3 w - - 0 1"),
+    ).toContain("skak");
+
+    const { engine, worker } = await ready();
+    await expect(
+      engine.analyze("rnbqkbnr/pppppppp/8/8/3Q4/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"),
+    ).rejects.toThrow("batas buah catur standar");
+    // Worker must NOT be terminated and must still analyze subsequent valid positions
+    expect(worker.terminate).not.toHaveBeenCalled();
+    expect(worker.messages.some((m) => m.startsWith("position fen"))).toBe(false);
+
+    const next = engine.analyze(DEFAULT_POSITION, { ms: 200 });
+    await flush();
+    expect(worker.messages.at(-1)).toBe("go movetime 200");
+    worker.emit("info depth 10 score cp 20 pv e2e4");
+    worker.emit("bestmove e2e4");
+    expect((await next).bestmove).toBe("e2e4");
+  });
+  it("reports a runtime error instead of a load error if the worker crashes after readyok", async () => {
+    const { engine, worker } = await ready();
+    const pending = engine.analyze(DEFAULT_POSITION, { ms: 200 });
+    await flush();
+    worker.onerror?.();
+    await expect(pending).rejects.toThrow("posisi tidak didukung oleh Stockfish");
   });
 });

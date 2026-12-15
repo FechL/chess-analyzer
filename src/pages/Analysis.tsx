@@ -39,7 +39,7 @@ import {
   NavigationShortcutHint,
 } from "../components/Common";
 import { useEngine } from "../hooks/useEngine";
-import { LocalEngine } from "../lib/engine";
+import { LocalEngine, validateEngineFen } from "../lib/engine";
 import { analyzeGame } from "../lib/game-analysis";
 import {
   annotate,
@@ -95,10 +95,14 @@ function updatePositionFen(
     const moving = rows[fr][fc];
     if (!moving || (current.toLowerCase() === "k" && current !== moving))
       return undefined;
+    if (moving.toLowerCase() === "p" && (r === 0 || r === 7)) return undefined;
     rows[fr][fc] = "";
     rows[r][c] = moving;
   } else if (piece === "delete") rows[r][c] = "";
-  else if (piece) rows[r][c] = piece;
+  else if (piece) {
+    if (piece.toLowerCase() === "p" && (r === 0 || r === 7)) return undefined;
+    rows[r][c] = piece;
+  }
   const placement = rows
     .map((cells) => {
       let result = "",
@@ -313,6 +317,10 @@ export default function Analysis({
   const currentBook = bookMoves[ply - 1];
   const currentReview = displayReview.find((r) => r.ply === ply);
   const result = evaluation?.fen === fen ? evaluation : undefined;
+  const customFenWarning = useMemo(
+    () => (customEditing ? validateEngineFen(game.startFen) : undefined),
+    [customEditing, game.startFen],
+  );
 
   useEffect(() => {
     if (
@@ -1364,6 +1372,11 @@ export default function Analysis({
                         {t(" Reset")}
                       </button>
                     </div>
+                    {customFenWarning && (
+                      <div className="error-message" role="alert">
+                        {t(customFenWarning)}
+                      </div>
+                    )}
                     <button
                       className="button primary"
                       onClick={() => {

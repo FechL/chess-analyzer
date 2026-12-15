@@ -1,6 +1,61 @@
-import { Chess } from "chess.js";
+import { Chess, type Square } from "chess.js";
 import { parseInfo } from "./chess";
 import type { EngineLine, Evaluation } from "./chess";
+
+export function validateEngineFen(fen: string): string | undefined {
+  let chess: Chess;
+  try {
+    chess = new Chess(fen);
+  } catch {
+    return "Posisi FEN tidak valid.";
+  }
+  const counts = {
+    w: { k: 0, q: 0, r: 0, b: 0, n: 0, p: 0, total: 0 },
+    b: { k: 0, q: 0, r: 0, b: 0, n: 0, p: 0, total: 0 },
+  };
+  let wk: [number, number, Square] | undefined;
+  let bk: [number, number, Square] | undefined;
+  const board = chess.board();
+  for (let r = 0; r < 8; r++) {
+    for (let f = 0; f < 8; f++) {
+      const piece = board[r][f];
+      if (!piece) continue;
+      const bucket = counts[piece.color];
+      bucket[piece.type]++;
+      bucket.total++;
+      if (piece.type === "p" && (r === 0 || r === 7)) {
+        return "Pion tidak boleh berada di baris 1 atau 8.";
+      }
+      if (piece.type === "k") {
+        if (piece.color === "w") wk = [r, f, piece.square];
+        else bk = [r, f, piece.square];
+      }
+    }
+  }
+  if (counts.w.k !== 1 || counts.b.k !== 1 || !wk || !bk) {
+    return "Setiap sisi harus memiliki tepat satu raja.";
+  }
+  if (Math.abs(wk[0] - bk[0]) <= 1 && Math.abs(wk[1] - bk[1]) <= 1) {
+    return "Kedua raja tidak boleh bersebelahan.";
+  }
+  const turn = chess.turn();
+  const opponentKing = turn === "w" ? bk[2] : wk[2];
+  if (chess.isAttacked(opponentKing, turn)) {
+    return "Raja lawan tidak boleh sedang skak saat bukan gilirannya.";
+  }
+  for (const color of ["w", "b"] as const) {
+    const c = counts[color];
+    const promotedExtras =
+      Math.max(0, c.q - 1) +
+      Math.max(0, c.r - 2) +
+      Math.max(0, c.b - 2) +
+      Math.max(0, c.n - 2);
+    if (c.p > 8 || c.total > 16 || c.p + promotedExtras > 8) {
+      return "Posisi kustom melebihi batas buah catur standar (maks. 16 buah per sisi, termasuk promosi dari pion yang hilang) sehingga tidak dapat dianalisis Stockfish.";
+    }
+  }
+  return undefined;
+}
 
 export class LocalEngine {
   private worker: Worker;
@@ -16,6 +71,7 @@ export class LocalEngine {
   private readyResolve!: () => void;
   private readyReject!: (e: Error) => void;
   private initTimer: ReturnType<typeof setTimeout>;
+  private isReady = false;
   private dead = false;
   ready: Promise<void>;
   constructor(variant: "lite" | "full" = "lite") {
@@ -32,7 +88,9 @@ export class LocalEngine {
     this.worker.onerror = () =>
       this.fail(
         new Error(
-          "Stockfish gagal dimuat. Jalankan npm run prepare:engine, lalu muat ulang halaman.",
+          this.isReady
+            ? "Analisis gagal: posisi tidak didukung oleh Stockfish."
+            : "Stockfish gagal dimuat. Jalankan npm run prepare:engine, lalu muat ulang halaman.",
         ),
       );
     this.initTimer = setTimeout(
@@ -68,6 +126,7 @@ export class LocalEngine {
     }
     if (text === "readyok") {
       clearTimeout(this.initTimer);
+      this.isReady = true;
       this.readyResolve();
     }
     const p = this.pending;
@@ -98,6 +157,8 @@ export class LocalEngine {
     const run = async () => {
       await this.ready;
       if (this.dead) throw new Error("Engine sudah dihentikan.");
+      const invalid = validateEngineFen(fen);
+      if (invalid) throw new Error(invalid);
       const chess = new Chess(fen);
       if (chess.isGameOver())
         return {

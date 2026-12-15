@@ -13,6 +13,18 @@ export const ENGLISH: Record<string, string> = {
   "Analisis batch": "Batch Analysis",
   "Dalam antrean": "Queued",
   "Analisis gagal. Coba lagi.": "Analysis failed. Try again.",
+  "Analisis gagal: posisi tidak didukung oleh Stockfish.":
+    "Analysis failed: this position is not supported by Stockfish.",
+  "Posisi FEN tidak valid.": "Invalid FEN position.",
+  "Pion tidak boleh berada di baris 1 atau 8.":
+    "Pawns cannot be placed on rank 1 or 8.",
+  "Setiap sisi harus memiliki tepat satu raja.":
+    "Each side must have exactly one king.",
+  "Kedua raja tidak boleh bersebelahan.": "The two kings cannot be adjacent.",
+  "Raja lawan tidak boleh sedang skak saat bukan gilirannya.":
+    "The side not to move cannot be in check.",
+  "Posisi kustom melebihi batas buah catur standar (maks. 16 buah per sisi, termasuk promosi dari pion yang hilang) sehingga tidak dapat dianalisis Stockfish.":
+    "Custom position exceeds standard chess piece limits (max 16 pieces per side, including promotions from missing pawns) and cannot be analyzed by Stockfish.",
   Menganalisis: "Analyzing",
   "Gunakan petunjuk?": "Use a Hint?",
   "Gunakan petunjuk": "Use Hint",
